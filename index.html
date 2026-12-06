@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FAROUK LUXURY | قائمة الطعام الزجاجية • Menu Royal</title>
+  <title id="pageDocTitle">Menu Royal | قائمة الطعام</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -899,7 +899,6 @@
       pointer-events: none;
     }
 
-    /* Admin single-dish mode */
     .single-dish-stage {
       max-width: 540px;
       margin: 0 auto;
@@ -917,7 +916,6 @@
       box-shadow: inset 0 1px 10px rgba(244, 235, 208, 0.08), 0 8px 18px rgba(1, 1, 2, 0.65);
     }
 
-    /* Client full-menu grid mode */
     .client-full-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1430,10 +1428,10 @@
           </svg>
         </div>
         <div style="min-width: 0;">
-          <div class="gold-gradient-text" style="font-size: 0.94rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
+          <div id="topBrandTitle" class="gold-gradient-text" style="font-size: 0.94rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
             FAROUK LUXURY
           </div>
-          <div style="font-size: 0.74rem; color: var(--text-muted);">
+          <div id="topBrandSubtitle" style="font-size: 0.74rem; color: var(--text-muted);">
             تصميم الهويات وقوائم الطعام الزجاجية • <span dir="ltr">Identités &amp; Menus Verre</span>
           </div>
         </div>
@@ -1464,14 +1462,14 @@
 
       <div class="glass-pill hero-eyebrow">
         <span style="color: var(--accent-gold);">♛</span>
-        <span class="gold-gradient-text" dir="ltr">FAROUK LUXURY ROYAL EDITION</span>
+        <span id="heroEyebrowText" class="gold-gradient-text" dir="ltr">FAROUK LUXURY ROYAL EDITION</span>
       </div>
 
       <h1 id="restaurantTitleDisplay" class="font-amiri hero-title">
         FAROUK LUXURY PALACE
       </h1>
 
-      <p class="hero-subtitle">
+      <p id="heroSubtitleText" class="hero-subtitle">
         واجهة زجاجية رسمية باللون الأسود الملكي الفاخر مع لمسات ذهبية هادئة، وكل مطعم أو سناك يفتح برابط قصير من GitHub ويعرض أطباقه الرسمية تلقائياً.
         <span class="fr-sub" dir="ltr">
           Une interface vitrée formelle au noir royal avec éclats dorés, chaque restaurant ou snack s'ouvre via un lien court GitHub avec sa carte officielle.
@@ -1675,26 +1673,26 @@
       </div>
 
       <h2 id="lockedShopTitle" class="font-amiri" style="margin: 0 0 10px; font-size: clamp(1.6rem, 3.8vw, 2.4rem);">
-        FAROUK LUXURY PALACE
+        المطعم أو السناك
       </h2>
 
       <p id="lockedShopMessage" style="margin: 0 auto 24px; max-width: 560px; font-size: 0.9rem; color: var(--text-muted);">
-        تم إيقاف عرض هذه القائمة مؤقتاً لحين تجديد الدفع. تواصل مع إدارة <strong class="gold-gradient-text" dir="ltr">FAROUK LUXURY</strong> لإعادة تفعيل الرابط بنفس عنوانه الحالي.
+        تم إيقاف عرض هذه القائمة مؤقتاً لحين تجديد الاشتراك.
         <span class="fr-sub" dir="ltr">
-          L'accès à ce menu est suspendu en attente du renouvellement. Contactez FAROUK LUXURY pour réactiver le lien actuel.
+          L'accès à ce menu est temporairement suspendu en attente du renouvellement.
         </span>
       </p>
 
       <a
         id="lockedRenewWhatsAppBtn"
-        href="https://wa.me/212630473498"
+        href="#"
         target="_blank"
         rel="noopener noreferrer"
         class="royal-glass-btn"
         style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 26px; text-decoration: none; font-size: 0.88rem;"
       >
-        <span>تواصل لتجديد الاشتراك • <span dir="ltr">Renouveler via WhatsApp</span></span>
-        <span dir="ltr">+212 630-473498</span>
+        <span>تواصل عبر واتساب • <span dir="ltr">Contacter via WhatsApp</span></span>
+        <span id="lockedRenewPhoneText" dir="ltr"></span>
       </a>
     </section>
 
@@ -1741,8 +1739,8 @@
           لم نجد طبقاً أو مشروباً مطابقاً لبحثك • <span dir="ltr">Aucun plat trouvé</span>
         </h3>
         <p style="margin: 0 0 18px; font-size: 0.86rem; color: var(--text-muted);">
-          جرّب البحث بكلمة أخرى أو استعرض أصناف السناك المحدد.
-          <span class="fr-sub" dir="ltr">Essayez un autre mot-clé ou affichez la carte du snack.</span>
+          جرّب البحث بكلمة أخرى أو استعرض أصناف القائمة كاملة.
+          <span class="fr-sub" dir="ltr">Essayez un autre mot-clé ou affichez toute la carte.</span>
         </p>
         <button type="button" class="royal-glass-btn" style="padding: 10px 24px; font-size: 0.86rem;" onclick="resetFilters()">
           عرض القائمة كاملة • <span dir="ltr">Tout afficher</span>
@@ -1750,42 +1748,69 @@
       </div>
     </main>
 
-    <footer class="glass-surface luxury-footer">
-      <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;">
-        <span style="color: var(--accent-gold);">✦</span>
-        <span class="gold-gradient-text" style="font-size: 0.9rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
-          Designed &amp; Crafted by FAROUK LUXURY
-        </span>
-        <span style="color: var(--accent-gold);">✦</span>
-      </div>
-
-      <p style="margin: 0 auto 20px; max-width: 580px; font-size: 0.85rem; color: var(--text-muted);">
-        نصمم قوائم طعام زجاجية وهويات بصرية فاخرة مخصصة بالكامل لألوان وديكور مطعمك أو سناكك الراقي.
-        <span class="fr-sub" dir="ltr">
-          Conception de menus vitrés et d'identités visuelles sur mesure, parfaitement adaptés aux couleurs et au prestige de votre établissement.
-        </span>
-      </p>
-
-      <div>
-        <a
-          id="footerWhatsAppLink"
-          href="https://wa.me/212630473498?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20FAROUK%20LUXURY%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%B7%D8%B9%D8%A7%D9%85%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="royal-glass-btn"
-          style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; text-decoration: none; font-size: 0.86rem;"
-        >
-          <span>اطلب تصميم مطعمك الآن • <span dir="ltr">Commander votre design</span></span>
-          <span dir="ltr">+212 630-473498</span>
-        </a>
-      </div>
-
-      <div class="copyright-pill">
-        <div>
-          © <span id="copyrightYear">2026</span> <strong class="gold-gradient-text" dir="ltr">FAROUK LUXURY</strong> — جميع الحقوق محفوظة.
+    <footer id="luxuryFooterSection" class="glass-surface luxury-footer">
+      <div id="adminFooterContent">
+        <div style="display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+          <span style="color: var(--accent-gold);">✦</span>
+          <span class="gold-gradient-text" style="font-size: 0.9rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
+            Designed &amp; Crafted by FAROUK LUXURY
+          </span>
+          <span style="color: var(--accent-gold);">✦</span>
         </div>
-        <div dir="ltr" style="font-size: 0.74rem; opacity: 0.85;">
-          © <span id="copyrightYearFr">2026</span> <strong>FAROUK LUXURY</strong> — Tous droits réservés.
+
+        <p style="margin: 0 auto 20px; max-width: 580px; font-size: 0.85rem; color: var(--text-muted);">
+          نصمم قوائم طعام زجاجية وهويات بصرية فاخرة مخصصة بالكامل لألوان وديكور مطعمك أو سناكك الراقي.
+          <span class="fr-sub" dir="ltr">
+            Conception de menus vitrés et d'identités visuelles sur mesure, parfaitement adaptés aux couleurs et au prestige de votre établissement.
+          </span>
+        </p>
+
+        <div>
+          <a
+            id="footerWhatsAppLink"
+            href="https://wa.me/212630473498?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20FAROUK%20LUXURY%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%B7%D8%B9%D8%A7%D9%85%20%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-glass-btn"
+            style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 26px; text-decoration: none; font-size: 0.86rem;"
+          >
+            <span>اطلب تصميم مطعمك الآن • <span dir="ltr">Commander votre design</span></span>
+            <span dir="ltr">+212 630-473498</span>
+          </a>
+        </div>
+
+        <div class="copyright-pill">
+          <div>
+            © <span id="copyrightYear">2026</span> <strong class="gold-gradient-text" dir="ltr">FAROUK LUXURY</strong> — جميع الحقوق محفوظة.
+          </div>
+          <div dir="ltr" style="font-size: 0.74rem; opacity: 0.85;">
+            © <span id="copyrightYearFr">2026</span> <strong>FAROUK LUXURY</strong> — Tous droits réservés.
+          </div>
+        </div>
+      </div>
+
+      <div id="clientFooterContent" style="display: none;">
+        <div id="clientFooterShopTitle" class="gold-gradient-text" style="font-size: 1rem; font-weight: 900; letter-spacing: 0.12em; margin-bottom: 8px;">
+          المطعم
+        </div>
+        <div id="clientFooterShopHeader" style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;"></div>
+        <div id="clientFooterWaWrap" style="margin-bottom: 14px; display: none;">
+          <a
+            id="clientFooterWaLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="royal-glass-btn"
+            style="display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; text-decoration: none; font-size: 0.84rem;"
+          >
+            <span>تواصل مباشرة عبر واتساب • <span dir="ltr">WhatsApp Direct</span></span>
+            <span id="clientFooterWaPhone" dir="ltr"></span>
+          </a>
+        </div>
+        <div class="copyright-pill">
+          <div>
+            © <span id="clientCopyrightYear">2026</span> <strong id="clientCopyrightName">المطعم</strong> — جميع الحقوق محفوظة.
+          </div>
         </div>
       </div>
     </footer>
@@ -2018,7 +2043,7 @@
       </div>
 
       <div class="share-note-banner">
-        الرابط المولّد قصير ومبني مباشرة على رابطك الأساسي على GitHub (<code>?client=1&amp;shop=...</code>) ويعرض كامل أطباق ومشروبات السناك للزبون. الكود أدناه يعرض بيانات السناك الحالي كاملة بعد أي إضافة أو تعديل.
+        رابط الزبون المولّد أدناه يعرض اسم المطعم أو السناك وأطباقه ورقم واتساب الخاص به فقط، ويخفي تماماً اسم <strong>FAROUK LUXURY</strong> وأطباقه ورقم هاتفه.
       </div>
 
       <label class="field-label" for="adminBaseUrlInput">الرابط الأساسي للأدمن على GitHub</label>
@@ -2096,7 +2121,7 @@
     <div class="modal-sheet">
       <div class="modal-header">
         <div>
-          <div class="gold-gradient-text" style="font-size: 0.72rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
+          <div id="orderModalBrandLabel" class="gold-gradient-text" style="font-size: 0.72rem; font-weight: 900; letter-spacing: 0.14em;" dir="ltr">
             FAROUK LUXURY CONCIERGE
           </div>
           <h2 style="margin: 2px 0 0; font-size: 1.14rem; font-weight: 800;">
@@ -2106,7 +2131,7 @@
         <button type="button" class="close-circle" onclick="closeModalById('orderModalOverlay')" aria-label="إغلاق">✕</button>
       </div>
 
-      <div style="padding: 12px 15px; border-radius: 18px; background: rgba(212, 175, 55, 0.09); margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+      <div id="orderReceiverPhoneRow" style="padding: 12px 15px; border-radius: 18px; background: rgba(212, 175, 55, 0.09); margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
         <div style="font-size: 0.78rem; color: var(--text-muted);">
           إرسال إلى واتساب المطعم / السناك:
         </div>
@@ -2161,6 +2186,7 @@
 
   <script>
     const STORAGE_KEY = 'FAROUK_LUXURY_OFFICIAL_SHOPS_V2';
+    const ADMIN_OWNER_PHONE = '212630473498';
 
     const CURRENCY_CONFIG = {
       MAD: { rate: 1, symbol: 'MAD', prefix: false },
@@ -2329,16 +2355,59 @@
     let draftDishImage = '';
     let isClientOnlyView = false;
 
+    function isOwnerBrandText(str) {
+      return /farouk\s*luxury/i.test(String(str || ''));
+    }
+
+    function sanitizeClientVisibleTitle(rawTitle, shopId) {
+      const clean = String(rawTitle || '').trim();
+      if (!clean || isOwnerBrandText(clean)) {
+        const readableId = String(shopId || '')
+          .replace(/^royal-palace$/i, 'MENU ROYAL')
+          .replace(/-/g, ' ')
+          .trim()
+          .toUpperCase();
+        return readableId || 'MENU ROYAL';
+      }
+      return clean;
+    }
+
+    function sanitizeClientVisibleItems(items, shopId) {
+      const list = Array.isArray(items) ? items : [];
+      if (shopId === 'royal-palace') {
+        return [];
+      }
+      return list
+        .filter(item => {
+          const joined = `${item.nameAr || ''} ${item.nameFr || ''} ${item.descAr || ''} ${item.descFr || ''} ${item.badge || ''}`;
+          return !isOwnerBrandText(joined) && !/برغر\s*فاروق|burger\s*farouk/i.test(joined);
+        })
+        .map(item => ({
+          ...item,
+          nameAr: String(item.nameAr || '').replace(/فاروق/gi, 'الشيف'),
+          nameFr: String(item.nameFr || '').replace(/farouk/gi, 'Chef'),
+          badge: isOwnerBrandText(item.badge) ? 'توقيع الشيف • Signature' : item.badge
+        }));
+    }
+
+    function getSafeShopWhatsApp(shop) {
+      const digits = String((shop && shop.whatsapp) || '').replace(/\D/g, '');
+      if (!digits || digits === ADMIN_OWNER_PHONE) {
+        return '';
+      }
+      return digits;
+    }
+
     function getCurrentShop() {
       if (!shopsRegistry[activeShopId]) {
         shopsRegistry[activeShopId] = {
           id: activeShopId,
-          title: 'FAROUK LUXURY PALACE',
+          title: isClientOnlyView ? sanitizeClientVisibleTitle('', activeShopId) : 'FAROUK LUXURY PALACE',
           header: '',
-          whatsapp: '212630473498',
+          whatsapp: isClientOnlyView ? '' : ADMIN_OWNER_PHONE,
           expiresAt: '',
           suspended: false,
-          items: JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS))
+          items: isClientOnlyView ? [] : JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS))
         };
       }
       return shopsRegistry[activeShopId];
@@ -2355,7 +2424,7 @@
     function getShopLockStatus(shop) {
       if (!shop) return { locked: false, reason: '' };
       if (shop.suspended === true) {
-        return { locked: true, reason: 'محظور من OFFICIAL_SHOPS_CODE' };
+        return { locked: true, reason: isClientOnlyView ? 'القائمة غير متاحة حالياً' : 'محظور من OFFICIAL_SHOPS_CODE' };
       }
       if (shop.expiresAt && /^\d{4}-\d{2}-\d{2}$/.test(shop.expiresAt)) {
         if (getTodayDateString() > shop.expiresAt) {
@@ -2369,9 +2438,11 @@
       const currentYear = new Date().getFullYear();
       document.getElementById('copyrightYear').textContent = currentYear;
       document.getElementById('copyrightYearFr').textContent = currentYear;
+      document.getElementById('clientCopyrightYear').textContent = currentYear;
 
       initShopsFromCodeAndStorage();
       applyUrlParamsIfPresent();
+      applyClientBrandingIsolation();
       syncInputsFromState();
       updateClientShareLink();
 
@@ -2384,7 +2455,58 @@
       resetDishForm();
     });
 
+    function applyClientBrandingIsolation() {
+      if (!isClientOnlyView) return;
+
+      const shop = getCurrentShop();
+      const safeTitle = sanitizeClientVisibleTitle(shop.title, shop.id);
+      const safeWa = getSafeShopWhatsApp(shop);
+
+      shop.title = safeTitle;
+      shop.whatsapp = safeWa;
+      shop.items = sanitizeClientVisibleItems(shop.items, shop.id);
+
+      document.title = `${safeTitle} | قائمة الطعام • Menu`;
+      document.getElementById('topBrandTitle').textContent = safeTitle;
+      document.getElementById('topBrandSubtitle').innerHTML = shop.header && shop.header.trim()
+        ? shop.header.trim()
+        : 'قائمة الطعام الرقمية • <span dir="ltr">Menu Digital</span>';
+
+      document.getElementById('heroEyebrowText').textContent = 'MENU ROYAL EDITION';
+      document.getElementById('restaurantTitleDisplay').textContent = safeTitle;
+      document.getElementById('heroSubtitleText').innerHTML = `
+        اكتشف تشكيلتنا المختارة بعناية واطلب وجبتك أو مشروبك المفضل مباشرة.
+        <span class="fr-sub" dir="ltr">
+          Découvrez notre sélection gastronomique et commandez directement vos plats et boissons préférés.
+        </span>
+      `;
+
+      document.getElementById('orderModalBrandLabel').textContent = safeTitle;
+      document.getElementById('adminFooterContent').style.display = 'none';
+      document.getElementById('clientFooterContent').style.display = 'block';
+      document.getElementById('clientFooterShopTitle').textContent = safeTitle;
+      document.getElementById('clientCopyrightName').textContent = safeTitle;
+
+      if (shop.header && shop.header.trim()) {
+        document.getElementById('clientFooterShopHeader').textContent = shop.header.trim();
+      } else {
+        document.getElementById('clientFooterShopHeader').textContent = 'نرحب بطلباتكم بكل سرور • Bienvenue';
+      }
+
+      if (safeWa) {
+        document.getElementById('clientFooterWaWrap').style.display = 'block';
+        document.getElementById('clientFooterWaPhone').textContent = `+${safeWa}`;
+        document.getElementById('clientFooterWaLink').href = `https://wa.me/${safeWa}`;
+        document.getElementById('orderReceiverPhoneRow').style.display = 'flex';
+        document.getElementById('modalReceiverPhoneBadge').textContent = `+${safeWa}`;
+      } else {
+        document.getElementById('clientFooterWaWrap').style.display = 'none';
+        document.getElementById('orderReceiverPhoneRow').style.display = 'none';
+      }
+    }
+
     function createFallbackDataURI(title) {
+      const brandWatermark = isClientOnlyView ? sanitizeClientVisibleTitle(getCurrentShop().title, getCurrentShop().id) : 'FAROUK LUXURY';
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
           <defs>
@@ -2401,7 +2523,7 @@
           <rect width="600" height="400" fill="url(#bg)"/>
           <circle cx="300" cy="175" r="56" fill="rgba(212,175,55,0.10)"/>
           <path d="M275 190 L268 152 L288 170 L300 148 L312 170 L332 152 L325 190 Z" fill="url(#gold)"/>
-          <text x="300" y="265" fill="#f4ebd0" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">FAROUK LUXURY</text>
+          <text x="300" y="265" fill="#f4ebd0" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">${brandWatermark}</text>
           <text x="300" y="298" fill="#b5b2a8" font-family="sans-serif" font-size="15" text-anchor="middle">${title}</text>
         </svg>
       `;
@@ -2641,9 +2763,18 @@
         if (lockedCard) {
           lockedCard.style.display = 'block';
           document.getElementById('lockedReasonBadge').textContent = status.reason || 'الرابط محظور';
-          document.getElementById('lockedShopTitle').textContent = shop.title;
-          const renewHref = `https://wa.me/${shop.whatsapp || '212630473498'}?text=${encodeURIComponent(`مرحباً FAROUK LUXURY، أرغب في تجديد اشتراك ورابط (${shop.title} / ${shop.id}).`)}`;
-          document.getElementById('lockedRenewWhatsAppBtn').href = renewHref;
+          const displayTitle = isClientOnlyView ? sanitizeClientVisibleTitle(shop.title, shop.id) : shop.title;
+          document.getElementById('lockedShopTitle').textContent = displayTitle;
+
+          const waToUse = isClientOnlyView ? getSafeShopWhatsApp(shop) : (shop.whatsapp || ADMIN_OWNER_PHONE);
+          const renewBtn = document.getElementById('lockedRenewWhatsAppBtn');
+          if (waToUse) {
+            renewBtn.style.display = 'inline-flex';
+            document.getElementById('lockedRenewPhoneText').textContent = `+${waToUse}`;
+            renewBtn.href = `https://wa.me/${waToUse}?text=${encodeURIComponent(`مرحباً، بخصوص قائمة (${displayTitle}).`)}`;
+          } else {
+            renewBtn.style.display = 'none';
+          }
         }
         if (filterSec) filterSec.style.display = 'none';
         if (mainSec) mainSec.style.display = 'none';
@@ -2697,6 +2828,8 @@
     }
 
     function persistState(openOfficialCodeModal = false) {
+      if (isClientOnlyView) return;
+
       const current = getCurrentShop();
       OFFICIAL_SHOPS_CODE[current.id] = JSON.parse(JSON.stringify(current));
 
@@ -2740,17 +2873,28 @@
       const waParam = params.get('wa');
       const clientViewParam = params.get('client');
 
+      if (clientViewParam === '1') {
+        isClientOnlyView = true;
+        document.getElementById('adminToggleBtn').style.display = 'none';
+        document.getElementById('previewToggleBtn').style.display = 'none';
+        document.getElementById('adminPanel').style.display = 'none';
+        document.getElementById('clientPreviewDrawer').style.display = 'none';
+      }
+
       if (shopParam) {
         const cleanShopId = shopParam.trim();
         if (!shopsRegistry[cleanShopId]) {
+          const cleanWa = waParam ? waParam.replace(/\D/g, '') : '';
           shopsRegistry[cleanShopId] = {
             id: cleanShopId,
-            title: cleanShopId.replace(/-/g, ' ').toUpperCase(),
+            title: sanitizeClientVisibleTitle('', cleanShopId),
             header: '',
-            whatsapp: waParam ? waParam.replace(/\D/g, '') || '212630473498' : '212630473498',
+            whatsapp: isClientOnlyView
+              ? (cleanWa && cleanWa !== ADMIN_OWNER_PHONE ? cleanWa : '')
+              : (cleanWa || ADMIN_OWNER_PHONE),
             expiresAt: '',
             suspended: false,
-            items: JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS))
+            items: isClientOnlyView ? [] : JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS))
           };
         }
         activeShopId = cleanShopId;
@@ -2758,17 +2902,11 @@
 
       if (waParam) {
         const cleanDigits = waParam.replace(/\D/g, '');
-        if (cleanDigits) {
+        if (isClientOnlyView) {
+          getCurrentShop().whatsapp = (cleanDigits && cleanDigits !== ADMIN_OWNER_PHONE) ? cleanDigits : '';
+        } else if (cleanDigits) {
           getCurrentShop().whatsapp = cleanDigits;
         }
-      }
-
-      if (clientViewParam === '1') {
-        isClientOnlyView = true;
-        document.getElementById('adminToggleBtn').style.display = 'none';
-        document.getElementById('previewToggleBtn').style.display = 'none';
-        document.getElementById('adminPanel').style.display = 'none';
-        document.getElementById('clientPreviewDrawer').style.display = 'none';
       }
     }
 
@@ -2811,10 +2949,10 @@
         id: newId,
         title: cleanName,
         header: '',
-        whatsapp: '212630473498',
+        whatsapp: '',
         expiresAt: '',
         suspended: false,
-        items: JSON.parse(JSON.stringify(DEFAULT_MENU_ITEMS))
+        items: []
       };
 
       shopsRegistry[newId] = newProfile;
@@ -2829,7 +2967,7 @@
       renderMenuGrid();
       renderAdminDishesList();
       syncCartUI();
-      showToast(`تم إضافة وتفعيل السناك الجديد : ${cleanName}`);
+      showToast(`تم إنشاء السناك الجديد (${cleanName}) بقائمة نظيفة جاهزة لأطباقه`);
     }
 
     function syncInputsFromState() {
@@ -2837,8 +2975,8 @@
       renderShopSelector();
       document.getElementById('restaurantTitleDisplay').textContent = shop.title;
       document.getElementById('liveRestaurantInput').value = shop.title;
-      document.getElementById('liveWhatsappInput').value = '+' + shop.whatsapp;
-      document.getElementById('receiverWhatsappInput').value = '+' + shop.whatsapp;
+      document.getElementById('liveWhatsappInput').value = shop.whatsapp ? '+' + shop.whatsapp : '';
+      document.getElementById('receiverWhatsappInput').value = shop.whatsapp ? '+' + shop.whatsapp : '';
       document.getElementById('receiverShopNote').value = shop.header || '';
       document.getElementById('adminBaseUrlInput').value = adminBaseUrl;
 
@@ -2877,18 +3015,20 @@
         }
       }
       if (waCard) {
+        const waLabel = shop.whatsapp ? `+${shop.whatsapp}` : 'بدون رقم واتساب';
         waCard.textContent = shop.header && shop.header.trim()
-          ? `+${shop.whatsapp} • ${shop.header.trim()}`
-          : `+${shop.whatsapp}`;
+          ? `${waLabel} • ${shop.header.trim()}`
+          : waLabel;
       }
       if (countCard) {
-        countCard.textContent = `${shop.items.length} أطباق رسمية`;
+        countCard.textContent = `${(shop.items || []).length} أطباق رسمية`;
       }
       if (shopIdCard) {
         shopIdCard.textContent = `shop=${shop.id}`;
       }
       if (modalPhone) {
-        modalPhone.textContent = '+' + shop.whatsapp;
+        const displayWa = isClientOnlyView ? getSafeShopWhatsApp(shop) : shop.whatsapp;
+        modalPhone.textContent = displayWa ? '+' + displayWa : '';
       }
     }
 
@@ -2897,7 +3037,7 @@
         id: shop.id,
         title: shop.title,
         header: shop.header || '',
-        whatsapp: shop.whatsapp || '212630473498',
+        whatsapp: shop.whatsapp || '',
         expiresAt: shop.expiresAt || '',
         suspended: Boolean(shop.suspended),
         items: shop.items || []
@@ -2915,8 +3055,10 @@
       const url = new URL(cleanBase, 'https://example.github.io/');
       url.searchParams.set('client', '1');
       url.searchParams.set('shop', shop.id);
-      if (shop.whatsapp) {
-        url.searchParams.set('wa', shop.whatsapp);
+
+      const safeShopWa = getSafeShopWhatsApp(shop);
+      if (safeShopWa) {
+        url.searchParams.set('wa', safeShopWa);
       }
 
       const output = document.getElementById('clientShareLinkOutput');
@@ -3031,9 +3173,9 @@
     function updateWhatsAppNumber(value) {
       const shop = getCurrentShop();
       const digits = value.replace(/\D/g, '');
-      shop.whatsapp = digits || '212630473498';
-      document.getElementById('liveWhatsappInput').value = '+' + shop.whatsapp;
-      document.getElementById('receiverWhatsappInput').value = '+' + shop.whatsapp;
+      shop.whatsapp = digits;
+      document.getElementById('liveWhatsappInput').value = digits ? '+' + digits : '';
+      document.getElementById('receiverWhatsappInput').value = digits ? '+' + digits : '';
       persistState(false);
     }
 
@@ -3109,7 +3251,7 @@
       document.getElementById('dishImageUrl').value = '';
       document.getElementById('dishImageFile').value = '';
       draftDishImage = '';
-      document.getElementById('dishImagePreview').src = createFallbackDataURI('FAROUK LUXURY');
+      document.getElementById('dishImagePreview').src = createFallbackDataURI(shop.title || 'MENU');
     }
 
     function editDishItem(dishId) {
@@ -3144,10 +3286,6 @@
 
     function deleteDishItem(dishId) {
       const shop = getCurrentShop();
-      if (shop.items.length <= 1) {
-        showToast('يجب الإبقاء على طبق أو مشروب واحد على الأقل في السناك');
-        return;
-      }
       shop.items = shop.items.filter(d => d.id !== dishId);
       if (OFFICIAL_SHOPS_CODE[shop.id]) {
         OFFICIAL_SHOPS_CODE[shop.id].items = JSON.parse(JSON.stringify(shop.items));
@@ -3248,7 +3386,7 @@
       const listShopTitle = document.getElementById('adminDishesShopName');
       if (listShopTitle) listShopTitle.textContent = shop.title;
 
-      const filteredAdmin = shop.items.filter(item => {
+      const filteredAdmin = (shop.items || []).filter(item => {
         const catMatch = adminDishCategoryFilter === 'الكل' || item.category === adminDishCategoryFilter;
         const textMatch = !adminDishSearch ||
           item.nameAr.toLowerCase().includes(adminDishSearch) ||
@@ -3260,7 +3398,7 @@
       if (filteredAdmin.length === 0) {
         container.innerHTML = `
           <div style="text-align: center; padding: 22px; color: var(--text-muted); font-size: 0.84rem; background: rgba(14,14,20,0.55); border-radius: 18px;">
-            لا توجد أطباق أو مشروبات مطابقة للبحث في ${shop.title}
+            لا توجد أطباق أو مشروبات مسجلة حالياً في ${shop.title}
           </div>
         `;
         return;
@@ -3307,7 +3445,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `farouk-luxury-${shop.id}-backup.json`;
+      a.download = `menu-${shop.id}-backup.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('تم تصدير ملف النسخة الاحتياطية JSON');
@@ -3425,7 +3563,8 @@
     }
 
     function getFilteredDishes(shop) {
-      const items = shop.items || [];
+      const rawItems = shop.items || [];
+      const items = isClientOnlyView ? sanitizeClientVisibleItems(rawItems, shop.id) : rawItems;
       return items.filter(item => {
         const catOk = selectedCategory === 'الكل' || item.category === selectedCategory;
         const searchOk =
@@ -3443,17 +3582,16 @@
       const qty = cart[item.id] || 0;
       const fallbackUri = createFallbackDataURI(item.nameFr || 'Item');
       const imgSrc = item.image || fallbackUri;
+      const displayShopTitle = isClientOnlyView ? sanitizeClientVisibleTitle(shop.title, shop.id) : shop.title;
 
       return `
         <article class="glass-surface glass-card-hover dish-card" style="animation-delay: ${animDelayMs}ms;">
           <div>
             <div class="snack-identity-banner">
               <span style="font-weight: 800; color: var(--accent-champagne);">
-                🏪 السناك / المطعم: <strong class="gold-gradient-text">${shop.title}</strong>
+                🏪 <strong class="gold-gradient-text">${displayShopTitle}</strong>
               </span>
-              <span style="font-size: 0.72rem; color: var(--text-muted);" dir="ltr">
-                ${shop.id}
-              </span>
+              ${isClientOnlyView ? '' : `<span style="font-size: 0.72rem; color: var(--text-muted);" dir="ltr">${shop.id}</span>`}
             </div>
 
             <div class="dish-meta-row">
@@ -3508,7 +3646,6 @@
       `;
     }
 
-    // Admin sees 1 dish with snack name; Client (?client=1) sees ALL dishes of the snack smoothly
     function renderMenuGrid() {
       const wrapper = document.getElementById('menuStageWrapper');
       const grid = document.getElementById('menuGrid');
@@ -3664,17 +3801,30 @@
         return;
       }
 
+      const targetWa = isClientOnlyView ? getSafeShopWhatsApp(shop) : shop.whatsapp;
+      if (!targetWa) {
+        showToast('لم يتم ضبط رقم واتساب لهذا المطعم بعد');
+        return;
+      }
+
       const serviceType = document.getElementById('serviceType').value;
       const tableNum = document.getElementById('tableNumber').value.trim();
       const notes = document.getElementById('deliveryNotes').value.trim();
-      const headerLabel = shop.header && shop.header.trim() ? `${shop.title} — ${shop.header.trim()}` : shop.title;
+      const safeTitle = isClientOnlyView ? sanitizeClientVisibleTitle(shop.title, shop.id) : shop.title;
+      const headerLabel = shop.header && shop.header.trim() ? `${safeTitle} — ${shop.header.trim()}` : safeTitle;
 
       const lines = [
-        `♛ *طلب جديد / Nouvelle Commande — ${headerLabel}*`,
-        `✨ _Designed & Crafted by FAROUK LUXURY_`,
+        `♛ *طلب جديد / Nouvelle Commande — ${headerLabel}*`
+      ];
+
+      if (!isClientOnlyView) {
+        lines.push(`✨ _Designed & Crafted by FAROUK LUXURY_`);
+      }
+
+      lines.push(
         `━━━━━━━━━━━━━━━━━━`,
         `• طريقة التقديم / Service : ${serviceType}`
-      ];
+      );
 
       if (serviceType.includes('طاولة') && tableNum) {
         lines.push(`• رقم الطاولة / Table : ${tableNum}`);
@@ -3697,7 +3847,7 @@
       }
 
       const encoded = encodeURIComponent(lines.join('\n'));
-      window.open(`https://wa.me/${shop.whatsapp}?text=${encoded}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${targetWa}?text=${encoded}`, '_blank', 'noopener,noreferrer');
     }
 
     let toastTimer = null;
