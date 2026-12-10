@@ -239,11 +239,28 @@
       line-height: 1.25;
     }
 
+    .banner-main-title-fr {
+      margin: 2px 0 6px;
+      font-size: clamp(0.95rem, 2.2vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--accent-champagne);
+      opacity: 0.92;
+    }
+
     .banner-lead-paragraph {
       margin: 0 auto;
-      max-width: 680px;
+      max-width: 720px;
       font-size: 0.82rem;
       color: var(--text-muted);
+    }
+
+    .banner-lead-paragraph-fr {
+      margin: 3px auto 0;
+      max-width: 720px;
+      font-size: 0.76rem;
+      color: var(--accent-champagne);
+      opacity: 0.82;
     }
 
     .banner-stage-grid {
@@ -268,7 +285,7 @@
     }
 
     .service-visual-box {
-      height: 140px;
+      height: 155px;
       border-radius: 12px;
       overflow: hidden;
       position: relative;
@@ -277,7 +294,7 @@
 
     @media (min-width: 720px) {
       .service-visual-box {
-        height: 155px;
+        height: 185px;
       }
     }
 
@@ -309,6 +326,13 @@
       color: var(--accent-champagne);
     }
 
+    .service-title-fr {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-gold-bright);
+    }
+
     .service-paragraph {
       margin: 0;
       font-size: 0.8rem;
@@ -316,11 +340,27 @@
       line-height: 1.6;
     }
 
+    .service-paragraph-fr {
+      margin: 0;
+      font-size: 0.76rem;
+      color: var(--accent-champagne);
+      opacity: 0.9;
+      line-height: 1.55;
+    }
+
     .service-sub-paragraph {
       margin: 0;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
       line-height: 1.5;
+    }
+
+    .service-sub-paragraph-fr {
+      margin: 0;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      opacity: 0.9;
+      line-height: 1.45;
     }
 
     .banner-controls-row {
@@ -328,8 +368,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-top: 14px;
       position: relative;
       z-index: 2;
     }
@@ -355,24 +395,64 @@
       background: linear-gradient(90deg, var(--accent-champagne), var(--accent-gold));
     }
 
-    .whatsapp-slot-pill {
+    .luxury-whatsapp-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
+      gap: 10px;
+      padding: 8px 16px;
       border-radius: var(--radius-pill);
-      background: var(--glass-btn-bg);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(37, 211, 102, 0.22) 55%, rgba(16, 16, 22, 0.92) 100%);
       color: var(--accent-champagne);
-      font-size: 0.75rem;
-      font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 6px 14px rgba(1, 1, 2, 0.75), inset 0 1px 8px rgba(244, 235, 208, 0.16);
-      transition: all 0.2s ease;
+      box-shadow:
+        0 10px 24px -6px rgba(1, 1, 2, 0.9),
+        0 0 18px -4px rgba(212, 175, 55, 0.32),
+        inset 0 1px 10px rgba(244, 235, 208, 0.26);
+      transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .whatsapp-slot-pill:hover {
-      background: var(--glass-btn-hover);
+    .luxury-whatsapp-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, rgba(230, 195, 92, 0.38) 0%, rgba(37, 211, 102, 0.30) 55%, rgba(20, 20, 28, 0.96) 100%);
+      box-shadow:
+        0 14px 28px -6px rgba(1, 1, 2, 0.95),
+        0 0 24px -2px rgba(212, 175, 55, 0.45),
+        inset 0 1px 12px rgba(244, 235, 208, 0.35);
       color: #ffffff;
+    }
+
+    .luxury-wa-icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.38), inset 0 1px 4px rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .luxury-wa-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.25;
+    }
+
+    .luxury-wa-label {
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent-gold-bright);
+      text-transform: uppercase;
+    }
+
+    .luxury-wa-number {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--accent-champagne);
     }
 
     .suspended-box,
@@ -807,14 +887,20 @@
         </div>
       </div>
 
-      <!-- بانر الخدمات الرئيسي (يُعرض أيضاً لرابط الكتالوج المفتوح للأدمن فقط) -->
+      <!-- بانر الخدمات الرئيسي ورابط كتالوج الأدمن (بالعربية والفرنسية + أيقونة واتساب فاخرة) -->
       <div id="publicServicesBannerBlock">
         <div class="banner-heading-block">
           <h1 class="font-amiri banner-main-title gold-gradient-text">
             خدماتنا وما نقدمه للعملاء والتجار
           </h1>
+          <div class="banner-main-title-fr" dir="ltr">
+            Nos Services & Solutions Digitales pour Clients et Commerçants
+          </div>
           <p class="banner-lead-paragraph">
             حلول رقمية وتطبيقات واشتراكات ومتاجر إلكترونية وإدارة منظمة للعملاء والتجار.
+          </p>
+          <p class="banner-lead-paragraph-fr" dir="ltr">
+            Solutions numériques, applications, abonnements, boutiques en ligne et gestion structurée pour clients et commerçants.
           </p>
         </div>
 
@@ -830,29 +916,35 @@
                 1 / 4
               </div>
               <h2 id="serviceSlideTitle" class="service-title"></h2>
+              <div id="serviceSlideTitleFr" class="service-title-fr" dir="ltr"></div>
             </div>
 
-            <p id="serviceSlideParagraph" class="service-paragraph"></p>
-            <p id="serviceSlideExtraParagraph" class="service-sub-paragraph"></p>
+            <div>
+              <p id="serviceSlideParagraph" class="service-paragraph"></p>
+              <p id="serviceSlideParagraphFr" class="service-paragraph-fr" dir="ltr"></p>
+            </div>
+
+            <div>
+              <p id="serviceSlideExtraParagraph" class="service-sub-paragraph"></p>
+              <p id="serviceSlideExtraParagraphFr" class="service-sub-paragraph-fr" dir="ltr"></p>
+            </div>
           </div>
         </div>
 
         <div id="bannerControlsRow" class="banner-controls-row">
           <div id="serviceBannerDots" class="banner-dots"></div>
 
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
-            <a id="bannerWhatsappNumberBtn" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="whatsapp-slot-pill" dir="ltr">
-              <span>WhatsApp</span>
-              <span id="bannerWhatsappNumberText">+212630473498</span>
-            </a>
-
-            <button type="button" id="bannerPrevBtn" class="soft-glass-btn" style="padding: 6px 11px; font-size: 0.74rem;" onclick="stepServiceBanner(-1)">
-              السابق
-            </button>
-            <button type="button" id="bannerNextBtn" class="royal-glass-btn" style="padding: 6px 11px; font-size: 0.74rem;" onclick="stepServiceBanner(1)">
-              التالي
-            </button>
-          </div>
+          <a id="bannerWhatsappNumberBtn" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="luxury-whatsapp-btn" dir="ltr" aria-label="WhatsApp Direct">
+            <span class="luxury-wa-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+              </svg>
+            </span>
+            <span class="luxury-wa-text-stack">
+              <span class="luxury-wa-label">WhatsApp • تواصل مباشر</span>
+              <span id="bannerWhatsappNumberText" class="luxury-wa-number">+212630473498</span>
+            </span>
+          </a>
         </div>
       </div>
 
@@ -1046,10 +1138,10 @@
             <div class="admin-action-card" onclick="openServiceEditorModal(-1)">
               <div>
                 <div class="admin-card-icon">✦</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">شرائح الخدمات</div>
+                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">شرائح الخدمات (عربي / فرنسي)</div>
                 <div id="adminSlidesCountMeta" class="admin-card-meta">4 شرائح</div>
               </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">تعديل أو إضافة خدمة.</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">تعديل أو إضافة خدمة بالعربية والفرنسية.</div>
             </div>
 
             <div class="admin-action-card" onclick="openModal('backupModal')">
@@ -1114,7 +1206,7 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة/تعديل شريحة خدمة -->
+  <!-- نافذة إضافة/تعديل شريحة خدمة بالعربية والفرنسية -->
   <div id="serviceEditorModal" class="modal-overlay" onclick="handleBackdropClose(event, 'serviceEditorModal')">
     <div class="modal-sheet">
       <div class="modal-header">
@@ -1124,16 +1216,28 @@
       <form onsubmit="saveServiceSlide(event)">
         <input type="hidden" id="editSlideIndex" value="-1" />
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideTitleInput">عنوان الخدمة *</label>
+          <label class="field-label" for="slideTitleInput">عنوان الخدمة (بالعربية) *</label>
           <input type="text" id="slideTitleInput" class="glass-input field-control" required />
         </div>
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideParagraphInput">الفقرة الرئيسية *</label>
+          <label class="field-label" for="slideTitleFrInput">Titre du service (بالفرنسية) *</label>
+          <input type="text" id="slideTitleFrInput" class="glass-input field-control" dir="ltr" required />
+        </div>
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="slideParagraphInput">الفقرة الرئيسية (بالعربية) *</label>
           <textarea id="slideParagraphInput" class="glass-input field-control" rows="2" required style="resize: vertical;"></textarea>
         </div>
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideExtraInput">فقرة إضافية</label>
+          <label class="field-label" for="slideParagraphFrInput">Paragraphe principal (بالفرنسية) *</label>
+          <textarea id="slideParagraphFrInput" class="glass-input field-control" dir="ltr" rows="2" required style="resize: vertical;"></textarea>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="slideExtraInput">فقرة إضافية (بالعربية)</label>
           <textarea id="slideExtraInput" class="glass-input field-control" rows="2" style="resize: vertical;"></textarea>
+        </div>
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="slideExtraFrInput">Paragraphe supplémentaire (بالفرنسية)</label>
+          <textarea id="slideExtraFrInput" class="glass-input field-control" dir="ltr" rows="2" style="resize: vertical;"></textarea>
         </div>
         <div style="margin-bottom: 10px;">
           <label class="field-label" for="slideImageUrlInput">رابط صورة مصغرة أو رفع من الجهاز</label>
@@ -1230,26 +1334,38 @@
     const DEFAULT_SERVICE_SLIDES = [
       {
         title: 'تطوير وتجهيز التطبيقات والمنصات الرقمية',
+        titleFr: 'Développement d’Applications et Plateformes Numériques',
         paragraph: 'بناء تطبيقات ومنصات رقمية متكاملة بواجهات عصرية وسريعة الاستجابة تناسب الهواتف والحواسب.',
+        paragraphFr: 'Création d’applications et de plateformes digitales complètes avec des interfaces modernes et fluides sur mobile et ordinateur.',
         extraParagraph: 'وضوح في الأداء واستقرار في التشغيل وسهولة في الاستخدام.',
+        extraParagraphFr: 'Performance optimale, stabilité garantie et prise en main intuitive.',
         image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=60'
       },
       {
         title: 'إدارة الاشتراكات والتفعيلات والخدمات الرقمية',
+        titleFr: 'Gestion des Abonnements, Activations et Services Digitaux',
         paragraph: 'تنظيم ومتابعة الاشتراكات والتفعيلات للعملاء والشركاء بدقة ووضوح وسرعة إنجاز.',
+        paragraphFr: 'Organisation et suivi précis des abonnements et activations pour vos clients et partenaires avec rapidité.',
         extraParagraph: 'متابعة منظمة للباقات والعملاء دون تعقيد.',
+        extraParagraphFr: 'Suivi structuré des offres et des clients sans complexité.',
         image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=60'
       },
       {
         title: 'تصميم الواجهات والهويات الرقمية للمشاريع',
+        titleFr: 'Design d’Interfaces et Identités Visuelles de Projets',
         paragraph: 'تصميم واجهات عرض متاجر وخدمات بهوية منظمة تبرز قيمة المشروع وتعرض منتجاته بوضوح.',
+        paragraphFr: 'Conception de vitrines et boutiques digitales élégantes mettant en valeur vos produits et services.',
         extraParagraph: 'توافق كامل على الهواتف والحواسب.',
+        extraParagraphFr: 'Compatibilité totale sur smartphones, tablettes et ordinateurs.',
         image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
       },
       {
         title: 'تنظيم المبيعات والفواتير وسجلات العملاء',
+        titleFr: 'Gestion des Ventes, Factures et Registres Clients',
         paragraph: 'أدوات لتنظيم عمليات البيع، متابعة الكميات، إصدار الفواتير، وحفظ سجلات العملاء والطلبات.',
+        paragraphFr: 'Outils dédiés pour gérer les ventes, suivre les stocks, éditer les factures et archiver les dossiers clients.',
         extraParagraph: 'بيانات منظمة وواضحة للعمل اليومي.',
+        extraParagraphFr: 'Données claires et structurées pour votre activité quotidienne.',
         image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=60'
       }
     ];
@@ -1536,6 +1652,24 @@
       return false;
     }
 
+    function normalizeSlidesArray(slidesArr) {
+      if (!Array.isArray(slidesArr) || !slidesArr.length) {
+        return JSON.parse(JSON.stringify(DEFAULT_SERVICE_SLIDES));
+      }
+      return slidesArr.map((sl, idx) => {
+        const def = DEFAULT_SERVICE_SLIDES[idx % DEFAULT_SERVICE_SLIDES.length];
+        return {
+          title: sl.title || def.title,
+          titleFr: sl.titleFr || def.titleFr,
+          paragraph: sl.paragraph || def.paragraph,
+          paragraphFr: sl.paragraphFr || def.paragraphFr,
+          extraParagraph: sl.extraParagraph ?? def.extraParagraph,
+          extraParagraphFr: sl.extraParagraphFr ?? def.extraParagraphFr,
+          image: sl.image || def.image || SMALL_FALLBACK_IMAGE
+        };
+      });
+    }
+
     function applyBundleObject(bundle) {
       if (!bundle || typeof bundle !== 'object') return;
       const nextState = bundle.state && typeof bundle.state === 'object' ? bundle.state : bundle;
@@ -1544,7 +1678,9 @@
       if (nextState.rootUsername) state.rootUsername = String(nextState.rootUsername);
       if (nextState.rootPassword) state.rootPassword = String(nextState.rootPassword);
       if (nextState.currency && CURRENCY_CONFIG[nextState.currency]) state.currency = nextState.currency;
-      if (Array.isArray(nextState.slides) && nextState.slides.length > 0) state.slides = nextState.slides;
+      if (Array.isArray(nextState.slides) && nextState.slides.length > 0) {
+        state.slides = normalizeSlidesArray(nextState.slides);
+      }
 
       if (nextState.shops && typeof nextState.shops === 'object') {
         Object.keys(nextState.shops).forEach(id => {
@@ -1619,6 +1755,7 @@
         } catch (_) {}
       }
 
+      state.slides = normalizeSlidesArray(state.slides);
       Object.keys(state.shops).forEach(id => ensureShopEntry(id));
       ensureShopEntry(state.activeShopId);
     }
@@ -1771,11 +1908,7 @@
           if (bannerStageGrid) bannerStageGrid.style.display = 'grid';
           if (bannerControlsRow) bannerControlsRow.style.display = 'flex';
           const dotsEl = document.getElementById('serviceBannerDots');
-          const prevBtn = document.getElementById('bannerPrevBtn');
-          const nextBtn = document.getElementById('bannerNextBtn');
           if (dotsEl) dotsEl.style.display = 'flex';
-          if (prevBtn) prevBtn.style.display = 'inline-block';
-          if (nextBtn) nextBtn.style.display = 'inline-block';
         }
         startServiceBannerTimer();
         return;
@@ -1785,11 +1918,7 @@
       if (bannerStageGrid) bannerStageGrid.style.display = 'grid';
       if (bannerControlsRow) bannerControlsRow.style.display = 'flex';
       const dotsEl = document.getElementById('serviceBannerDots');
-      const prevBtn = document.getElementById('bannerPrevBtn');
-      const nextBtn = document.getElementById('bannerNextBtn');
       if (dotsEl) dotsEl.style.display = 'flex';
-      if (prevBtn) prevBtn.style.display = 'inline-block';
-      if (nextBtn) nextBtn.style.display = 'inline-block';
 
       if (secretBtn) secretBtn.style.display = 'inline-block';
       if (currGroup) currGroup.style.display = 'inline-flex';
@@ -1969,9 +2098,12 @@
         img.src = item.image || SMALL_FALLBACK_IMAGE;
         img.alt = item.title;
       }
-      document.getElementById('serviceSlideTitle').textContent = item.title;
-      document.getElementById('serviceSlideParagraph').textContent = item.paragraph;
+      document.getElementById('serviceSlideTitle').textContent = item.title || '';
+      document.getElementById('serviceSlideTitleFr').textContent = item.titleFr || '';
+      document.getElementById('serviceSlideParagraph').textContent = item.paragraph || '';
+      document.getElementById('serviceSlideParagraphFr').textContent = item.paragraphFr || '';
       document.getElementById('serviceSlideExtraParagraph').textContent = item.extraParagraph || '';
+      document.getElementById('serviceSlideExtraParagraphFr').textContent = item.extraParagraphFr || '';
       document.getElementById('serviceSlideCounter').textContent = `${serviceIndex + 1} / ${slides.length}`;
 
       document.getElementById('serviceBannerDots').innerHTML = slides.map((_, i) => `
@@ -1980,10 +2112,6 @@
     }
 
     function selectServiceSlide(i) { serviceIndex = i; renderServiceBanner(); }
-    function stepServiceBanner(delta) {
-      const len = (state.slides || []).length;
-      if (len) { serviceIndex = (serviceIndex + delta + len) % len; renderServiceBanner(); }
-    }
     function pauseServiceBanner(paused) {
       servicePaused = paused;
       if (paused && serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
@@ -2274,15 +2402,21 @@
         const s = state.slides[idx];
         document.getElementById('serviceEditorHeading').textContent = 'تعديل شريحة خدمة';
         document.getElementById('slideTitleInput').value = s.title || '';
+        document.getElementById('slideTitleFrInput').value = s.titleFr || '';
         document.getElementById('slideParagraphInput').value = s.paragraph || '';
+        document.getElementById('slideParagraphFrInput').value = s.paragraphFr || '';
         document.getElementById('slideExtraInput').value = s.extraParagraph || '';
+        document.getElementById('slideExtraFrInput').value = s.extraParagraphFr || '';
         document.getElementById('slideImageUrlInput').value = (s.image && !s.image.startsWith('data:image')) ? s.image : '';
         draftSlideImage = (s.image && s.image.startsWith('data:image')) ? s.image : '';
       } else {
         document.getElementById('serviceEditorHeading').textContent = 'إضافة شريحة خدمة';
         document.getElementById('slideTitleInput').value = '';
+        document.getElementById('slideTitleFrInput').value = '';
         document.getElementById('slideParagraphInput').value = '';
+        document.getElementById('slideParagraphFrInput').value = '';
         document.getElementById('slideExtraInput').value = '';
+        document.getElementById('slideExtraFrInput').value = '';
         document.getElementById('slideImageUrlInput').value = '';
       }
       openModal('serviceEditorModal');
@@ -2302,8 +2436,11 @@
       const idx = parseInt(document.getElementById('editSlideIndex').value, 10);
       const entry = {
         title: document.getElementById('slideTitleInput').value.trim(),
+        titleFr: document.getElementById('slideTitleFrInput').value.trim(),
         paragraph: document.getElementById('slideParagraphInput').value.trim(),
+        paragraphFr: document.getElementById('slideParagraphFrInput').value.trim(),
         extraParagraph: document.getElementById('slideExtraInput').value.trim(),
+        extraParagraphFr: document.getElementById('slideExtraFrInput').value.trim(),
         image: document.getElementById('slideImageUrlInput').value.trim() || draftSlideImage || SMALL_FALLBACK_IMAGE
       };
       if (idx >= 0 && state.slides[idx]) { state.slides[idx] = entry; serviceIndex = idx; }
@@ -2332,6 +2469,7 @@
         <div class="admin-dish-row">
           <div style="min-width:0; flex:1;">
             <div style="font-weight:800; font-size:0.78rem;">${idx + 1}. ${s.title}</div>
+            <div style="font-size:0.72rem; color:var(--accent-gold-bright);" dir="ltr">${s.titleFr || ''}</div>
             <div style="font-size:0.7rem; color:var(--text-muted);">${s.paragraph}</div>
           </div>
           <div style="display:flex; gap:5px;">
@@ -2410,6 +2548,7 @@
           const nextState = p && p.state ? p.state : p;
           if (nextState && nextState.shops && Array.isArray(nextState.slides)) {
             state = nextState;
+            state.slides = normalizeSlidesArray(state.slides);
             if (p && p.shopWorkLogs && typeof p.shopWorkLogs === 'object') {
               shopWorkLogs = p.shopWorkLogs;
             }
@@ -2453,6 +2592,7 @@
           } catch (_) {}
         }
       }
+      state.slides = normalizeSlidesArray(state.slides);
       Object.keys(state.shops).forEach(id => ensureShopEntry(id));
       ensureShopEntry(state.activeShopId);
       serviceIndex = 0;
