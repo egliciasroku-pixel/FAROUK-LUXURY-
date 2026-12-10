@@ -76,7 +76,7 @@
     .sole-banner-wrapper {
       position: relative;
       z-index: 2;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       min-height: 100vh;
       padding: 14px 10px 64px;
@@ -273,6 +273,8 @@
       padding: 10px;
       background: rgba(9, 9, 13, 0.8);
       box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.07), 0 10px 22px rgba(1, 1, 2, 0.78);
+      cursor: pointer;
+      user-select: none;
     }
 
     @media (min-width: 720px) {
@@ -361,6 +363,45 @@
       color: var(--text-muted);
       opacity: 0.9;
       line-height: 1.45;
+    }
+
+    .catalog-showcase-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(11, 11, 16, 0.86);
+      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.08), 0 8px 18px rgba(1, 1, 2, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .catalog-showcase-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .catalog-showcase-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent-champagne);
+    }
+
+    .catalog-showcase-wa {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent-gold-bright);
+    }
+
+    .catalog-showcase-url {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
     }
 
     .banner-controls-row {
@@ -455,6 +496,21 @@
       color: var(--accent-champagne);
     }
 
+    .copyright-footer-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .copyright-footer-bar span.gold-year {
+      color: var(--accent-gold-bright);
+      font-weight: 800;
+    }
+
     .suspended-box,
     .credentials-gate-box,
     .work-station-box {
@@ -469,6 +525,108 @@
 
     .work-station-box {
       text-align: right;
+    }
+
+    /* شبكة كتالوج المنتجات في واجهة عمل التاجر/العميل بدون واتساب */
+    .work-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .work-product-card {
+      border-radius: 14px;
+      background: rgba(15, 15, 21, 0.94);
+      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.08), 0 8px 18px rgba(1, 1, 2, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .work-product-card:hover {
+      transform: translateY(-2px);
+      background: rgba(21, 21, 30, 0.98);
+    }
+
+    .work-product-img-wrap {
+      height: 118px;
+      background: #08080c;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .work-product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-product-stock-tag {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.84);
+      color: var(--accent-champagne);
+      font-size: 0.64rem;
+      font-weight: 800;
+    }
+
+    .work-product-body {
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .work-product-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-champagne);
+      line-height: 1.35;
+    }
+
+    .work-product-price {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--accent-gold-bright);
+    }
+
+    .work-cart-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.08) 0%, rgba(11, 11, 16, 0.94) 100%);
+      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.09);
+      margin-bottom: 12px;
+    }
+
+    .work-cart-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(18, 18, 26, 0.9);
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+    }
+
+    .work-mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     #hiddenAdminDrawer {
@@ -711,11 +869,12 @@
     }
 
     .work-invoice-card {
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       color: #151519;
       border-radius: 16px;
       padding: 14px;
       margin-top: 12px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
 
     .customer-record-item {
@@ -887,33 +1046,33 @@
         </div>
       </div>
 
-      <!-- بانر الخدمات الرئيسي ورابط كتالوج الأدمن (بالعربية والفرنسية + أيقونة واتساب فاخرة) -->
+      <!-- بانر الخدمات والإشهارات للعملاء والتجار ورابط كتالوج الأدمن -->
       <div id="publicServicesBannerBlock">
         <div class="banner-heading-block">
           <h1 class="font-amiri banner-main-title gold-gradient-text">
-            خدماتنا وما نقدمه للعملاء والتجار
+            خدماتنا وإشهاراتنا للعملاء والتجار
           </h1>
           <div class="banner-main-title-fr" dir="ltr">
-            Nos Services & Solutions Digitales pour Clients et Commerçants
+            Nos Services & Annonces Exclusives pour Clients et Commerçants
           </div>
           <p class="banner-lead-paragraph">
-            حلول رقمية وتطبيقات واشتراكات ومتاجر إلكترونية وإدارة منظمة للعملاء والتجار.
+            حلول رقمية وإشهارات احترافية وتطبيقات واشتراكات ومتاجر إلكترونية وإدارة منظمة للعملاء والتجار.
           </p>
           <p class="banner-lead-paragraph-fr" dir="ltr">
-            Solutions numériques, applications, abonnements, boutiques en ligne et gestion structurée pour clients et commerçants.
+            Solutions digitales, annonces professionnelles, applications, abonnements et gestion structurée pour clients et commerçants.
           </p>
         </div>
 
-        <div id="bannerStageGrid" class="banner-stage-grid">
+        <div id="bannerStageGrid" class="banner-stage-grid" onclick="handleBannerStageTouch()">
           <div class="service-visual-box">
-            <img id="serviceBannerImg" src="" alt="صورة الخدمة" loading="lazy" />
+            <img id="serviceBannerImg" src="" alt="صورة الخدمة والإشهار" loading="lazy" />
             <div class="service-visual-shade"></div>
           </div>
 
           <div class="service-paragraphs-box">
             <div>
               <div id="serviceSlideCounter" style="font-size: 0.7rem; color: var(--accent-gold-bright); font-weight: 800; margin-bottom: 3px;" dir="ltr">
-                1 / 4
+                1 / 6
               </div>
               <h2 id="serviceSlideTitle" class="service-title"></h2>
               <div id="serviceSlideTitleFr" class="service-title-fr" dir="ltr"></div>
@@ -931,13 +1090,30 @@
           </div>
         </div>
 
+        <!-- بطاقة رابط كتالوج الأدمن فقط -->
+        <div id="adminCatalogShowcaseBox" class="catalog-showcase-box" style="display: none;">
+          <div class="catalog-showcase-meta">
+            <div id="showcaseBrandNameText" class="catalog-showcase-name" dir="ltr">FAROUK LUXURY</div>
+            <div id="showcaseWhatsappText" class="catalog-showcase-wa" dir="ltr">WhatsApp: +212630473498</div>
+            <div id="showcaseCatalogUrlText" class="catalog-showcase-url" dir="ltr"></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+            <a id="showcaseOpenCatalogLink" href="#" class="royal-glass-btn" style="padding: 7px 13px; font-size: 0.74rem; text-decoration: none;">
+              فتح رابط الكتالوج
+            </a>
+            <button type="button" class="soft-glass-btn" style="padding: 7px 12px; font-size: 0.74rem;" onclick="copyShowcaseCatalogUrl()">
+              نسخ رابط الكتالوج
+            </button>
+          </div>
+        </div>
+
         <div id="bannerControlsRow" class="banner-controls-row">
           <div id="serviceBannerDots" class="banner-dots"></div>
 
           <a id="bannerWhatsappNumberBtn" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="luxury-whatsapp-btn" dir="ltr" aria-label="WhatsApp Direct">
             <span class="luxury-wa-icon-badge" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 201-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
               </svg>
             </span>
             <span class="luxury-wa-text-stack">
@@ -948,54 +1124,137 @@
         </div>
       </div>
 
-      <!-- واجهة إدارة العمل للمتجر (?client=...&work) -->
+      <!-- واجهة إدارة العمل للمتجر (?client=...&work) — كتالوج منتجات بدون واتساب + مكان التفعيل والاشتراك -->
       <div id="workStationBox" class="work-station-box">
         <div style="text-align: center; margin-bottom: 14px;">
           <div class="gold-gradient-text" style="font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em;" dir="ltr">
-            WORK LINK • <span id="workShopIdText"></span>
+            WORK SPACE • <span id="workShopIdText"></span>
           </div>
           <h2 id="workShopTitleText" class="font-amiri gold-gradient-text" style="margin: 2px 0 4px; font-size: clamp(1.35rem, 3.2vw, 1.95rem);"></h2>
-          <span id="workActiveModeBadge" class="glass-pill" style="display: inline-block; padding: 3px 10px; font-size: 0.72rem; color: var(--accent-champagne);"></span>
+          <span id="workActiveModeBadge" class="glass-pill" style="display: inline-block; padding: 3px 12px; font-size: 0.72rem; color: var(--accent-champagne);"></span>
         </div>
 
-        <div class="shop-details-panel" style="margin-bottom: 12px;">
-          <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
-            <div>
-              <label class="field-label" for="workCustomerName">اسم الزبون</label>
-              <input type="text" id="workCustomerName" class="glass-input field-control" placeholder="اسم الزبون" />
+        <!-- أزرار التبديل بين كتالوج المنتجات وقسم التفعيل والاشتراك عند تفعيلهما معاً -->
+        <div id="workDualModeTabs" class="work-mode-tabs" style="display: none;">
+          <button type="button" id="tabWorkCatalogBtn" class="soft-glass-btn pill-active" style="padding: 7px 14px; font-size: 0.76rem;" onclick="switchWorkWorkspaceTab('catalog')">
+            🛍️ كتالوج المنتجات والفاتورة
+          </button>
+          <button type="button" id="tabWorkActivationBtn" class="soft-glass-btn" style="padding: 7px 14px; font-size: 0.76rem;" onclick="switchWorkWorkspaceTab('activation')">
+            ⚡ التفعيلات والاشتراكات (Activation / Abonnement)
+          </button>
+        </div>
+
+        <!-- قسم 1: كتالوج المنتجات للعميل/التاجر بدون أي واتساب + إضافة/تعديل من الجهاز + تجهيز الفاتورة -->
+        <div id="workCatalogSection" style="display: none;">
+          <div class="shop-details-panel" style="margin-bottom: 12px;">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+              <div>
+                <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--accent-champagne);">
+                  كتالوج المنتجات — اختر المنتج لتجهيزه في الفاتورة
+                </h3>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">
+                  اضغط على أي منتج لإضافته للفاتورة مباشرة، أو أضف وعدّل منتجاتك من جهازك.
+                </div>
+              </div>
+              <button type="button" class="royal-glass-btn" style="padding: 7px 13px; font-size: 0.74rem;" onclick="openWorkProductEditorModal(-1)">
+                + إضافة منتج من الجهاز
+              </button>
             </div>
-            <div>
-              <label class="field-label" for="workCustomerPhone">رقم الزبون / واتساب</label>
-              <input type="text" id="workCustomerPhone" class="glass-input field-control" dir="ltr" placeholder="2126..." />
-            </div>
-            <div>
-              <label class="field-label" for="workActionModeSelect">نوع العملية</label>
-              <select id="workActionModeSelect" class="glass-input field-control" onchange="populateWorkItemsDropdown()"></select>
-            </div>
-            <div>
-              <label class="field-label" for="workItemSelect">المنتج / الاشتراك</label>
-              <select id="workItemSelect" class="glass-input field-control" onchange="syncWorkAmountFromSelection()"></select>
-            </div>
-            <div>
-              <label class="field-label" for="workAmountInput">المبلغ (MAD)</label>
-              <input type="number" id="workAmountInput" class="glass-input field-control" dir="ltr" min="0" />
-            </div>
-            <div>
-              <label class="field-label" for="workNoteInput">تفاصيل التفعيل / الملاحظة</label>
-              <input type="text" id="workNoteInput" class="glass-input field-control" placeholder="معرّف التفعيل أو ملاحظة" />
-            </div>
+
+            <div id="workCatalogProductsGrid" class="work-catalog-grid"></div>
           </div>
 
-          <button type="button" class="royal-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;" onclick="submitWorkOperation()">
-            تنفيذ واستخراج الفاتورة وتسجيل الزبون
-          </button>
+          <!-- سلة تجهيز الفاتورة من الكتالوج -->
+          <div class="work-cart-box">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+              <h3 style="margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--accent-gold-bright);">
+                🧾 الفاتورة الجاهزة (<span id="workCartCountBadge">0</span>)
+              </h3>
+              <button type="button" class="soft-glass-btn" style="padding: 4px 10px; font-size: 0.7rem; color: #f3b5b5;" onclick="clearWorkCart()">
+                تفريغ الفاتورة
+              </button>
+            </div>
 
-          <div id="workInvoiceResult"></div>
+            <div id="workCartItemsContainer" style="margin-bottom: 10px;"></div>
+
+            <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
+              <div>
+                <label class="field-label" for="workCatalogCustomerName">اسم الزبون</label>
+                <input type="text" id="workCatalogCustomerName" class="glass-input field-control" placeholder="اسم الزبون" />
+              </div>
+              <div>
+                <label class="field-label" for="workCatalogNoteInput">ملاحظة الفاتورة (اختياري)</label>
+                <input type="text" id="workCatalogNoteInput" class="glass-input field-control" placeholder="ملاحظة إضافية" />
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 0.84rem; font-weight: 800; color: var(--accent-champagne);">
+                المجموع الإجمالي: <span id="workCartTotalMad" style="color: var(--accent-gold-bright);">0</span> MAD
+              </span>
+            </div>
+
+            <button type="button" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;" onclick="finalizeCatalogInvoice()">
+              إصدار الفاتورة وحفظها في السجل
+            </button>
+          </div>
         </div>
 
-        <div class="shop-details-panel">
+        <!-- قسم 2: مكان التفعيل والاشتراك (Activation / Abonnement) -->
+        <div id="workActivationSection" style="display: none;">
+          <div class="shop-details-panel" style="margin-bottom: 12px;">
+            <div style="margin-bottom: 10px;">
+              <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--accent-champagne);">
+                ⚡ التفعيلات واشتراكات التطبيقات (Activation / Abonnement)
+              </h3>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">
+                اختر نوع العملية (Activation أو Abonnement) والباقة وأدخل بيانات التفعيل لاستخراج الفاتورة.
+              </div>
+            </div>
+
+            <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
+              <div>
+                <label class="field-label" for="actServiceTypeSelect">نوع العملية</label>
+                <select id="actServiceTypeSelect" class="glass-input field-control" dir="ltr">
+                  <option value="Activation">Activation — تفعيل تطبيق</option>
+                  <option value="Abonnement">Abonnement — اشتراك تطبيق</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="actAppNameInput">اسم التطبيق / الباقة</label>
+                <input type="text" id="actAppNameInput" class="glass-input field-control" placeholder="مثال: IBO Player / اشتراك 12 شهر" />
+              </div>
+              <div>
+                <label class="field-label" for="actPlanSelect">المدة / الباقة الجاهزة</label>
+                <select id="actPlanSelect" class="glass-input field-control" onchange="syncActivationPlanPrice()"></select>
+              </div>
+              <div>
+                <label class="field-label" for="actAmountInput">المبلغ (MAD)</label>
+                <input type="number" id="actAmountInput" class="glass-input field-control" dir="ltr" min="0" value="45" />
+              </div>
+              <div>
+                <label class="field-label" for="actDeviceCodeInput">معرّف الجهاز / الكود (MAC / ID)</label>
+                <input type="text" id="actDeviceCodeInput" class="glass-input field-control" dir="ltr" placeholder="MAC / Device Key" />
+              </div>
+              <div>
+                <label class="field-label" for="actCustomerNameInput">اسم الزبون</label>
+                <input type="text" id="actCustomerNameInput" class="glass-input field-control" placeholder="اسم الزبون" />
+              </div>
+            </div>
+
+            <button type="button" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;" onclick="submitActivationOrAbonnement()">
+              تأكيد التفعيل / الاشتراك واستخراج الفاتورة
+            </button>
+          </div>
+        </div>
+
+        <!-- عرض الفاتورة المستخرجة -->
+        <div id="workInvoiceResult"></div>
+
+        <!-- سجل الزبناء والفواتير الخاص بالمتجر -->
+        <div class="shop-details-panel" style="margin-top: 12px;">
           <h3 style="margin: 0 0 8px; font-size: 0.84rem; font-weight: 800; color: var(--accent-champagne);">
-            سجل الزبناء
+            سجل الزبناء والفواتير
           </h3>
           <div id="workCustomersList"></div>
         </div>
@@ -1047,10 +1306,10 @@
             <select id="shopSelectorDropdown" class="glass-input" style="flex: 1; min-width: 170px; padding: 7px 10px; font-size: 0.75rem;" onchange="switchActiveShop(this.value)"></select>
           </div>
 
-          <!-- تفعيل خدمات المتجر الحالي: البيع / التفعيلات والاشتراكات / كلاهما -->
+          <!-- تفعيل خدمات المتجر الحالي: بيع المنتجات / التفعيلات والاشتراكات / كلاهما -->
           <div class="service-flags-row">
-            <label><input type="checkbox" id="activeShopEnableSales" onchange="updateActiveShopServiceFlags()" /> بيع المنتجات</label>
-            <label><input type="checkbox" id="activeShopEnableActivations" onchange="updateActiveShopServiceFlags()" /> تفعيلات واشتراكات التطبيقات</label>
+            <label><input type="checkbox" id="activeShopEnableSales" onchange="updateActiveShopServiceFlags()" /> بيع المنتجات (كتالوج + فاتورة)</label>
+            <label><input type="checkbox" id="activeShopEnableActivations" onchange="updateActiveShopServiceFlags()" /> تفعيلات واشتراكات التطبيقات (Activation / Abonnement)</label>
           </div>
 
           <div class="admin-form-grid two-col" style="margin-bottom: 12px;">
@@ -1138,10 +1397,10 @@
             <div class="admin-action-card" onclick="openServiceEditorModal(-1)">
               <div>
                 <div class="admin-card-icon">✦</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">شرائح الخدمات (عربي / فرنسي)</div>
-                <div id="adminSlidesCountMeta" class="admin-card-meta">4 شرائح</div>
+                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">شرائح الخدمات والإشهارات</div>
+                <div id="adminSlidesCountMeta" class="admin-card-meta">6 شرائح</div>
               </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">تعديل أو إضافة خدمة بالعربية والفرنسية.</div>
+              <div style="font-size: 0.7rem; color: var(--text-muted);">تعديل أو إضافة خدمة أو إشهار بالعربية والفرنسية.</div>
             </div>
 
             <div class="admin-action-card" onclick="openModal('backupModal')">
@@ -1154,29 +1413,45 @@
             </div>
           </div>
 
-          <h3 style="margin: 10px 0 4px; font-size: 0.84rem; font-weight: 800;">شرائح الخدمات</h3>
+          <h3 style="margin: 10px 0 4px; font-size: 0.84rem; font-weight: 800;">شرائح الخدمات والإشهارات</h3>
           <div id="adminServicesManageList" class="admin-items-list"></div>
         </section>
       </div>
+
+      <!-- حقوق الحفظ والسنة في أسفل الواجهة -->
+      <footer class="copyright-footer-bar">
+        © <span class="gold-year" id="copyrightYearText">2026</span> <span id="copyrightBrandText" dir="ltr">FAROUK LUXURY</span> — جميع الحقوق محفوظة • Tous droits réservés
+      </footer>
     </section>
   </div>
 
-  <!-- نافذة إضافة متجر جديد: تحديد نهاية صلاحية المتجر ورابط العمل معاً -->
+  <!-- نافذة إضافة متجر جديد: تحديد نوع العمل (منتجات / تفعيلات واشتراكات / كلاهما) ونهاية الصلاحية ورابط العمل -->
   <div id="newShopSetupModal" class="modal-overlay" onclick="handleBackdropClose(event, 'newShopSetupModal')">
-    <div class="modal-sheet" style="max-width: 440px;">
+    <div class="modal-sheet" style="max-width: 460px;">
       <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة متجر جديد — نهاية الصلاحية ورابط العمل</h3>
+        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة متجر جديد — نوع العمل والصلاحية والرابط</h3>
         <button type="button" class="close-circle" onclick="closeModal('newShopSetupModal')">✕</button>
       </div>
       <form onsubmit="confirmCreateShopWithExpiryAndLink(event)">
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="newShopNameInput">اسم المتجر *</label>
+          <label class="field-label" for="newShopNameInput">اسم المتجر / التاجر *</label>
           <input type="text" id="newShopNameInput" class="glass-input field-control" required placeholder="مثال: متجر النخبة" oninput="previewNewShopWorkLink()" />
         </div>
+
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="newShopServiceModeSelect">مجال عمل المتجر *</label>
+          <select id="newShopServiceModeSelect" class="glass-input field-control">
+            <option value="both">بيع المنتجات + التفعيلات والاشتراكات معاً (الكل)</option>
+            <option value="sales_only">بيع المنتجات فقط (كتالوج + فاتورة)</option>
+            <option value="activations_only">التفعيلات والاشتراكات فقط (Activation / Abonnement)</option>
+          </select>
+        </div>
+
         <div style="margin-bottom: 8px;">
           <label class="field-label" for="newShopExpiryInput">نهاية صلاحية المتجر (يتوقف العمل تلقائياً بعد هذا التاريخ)</label>
           <input type="date" id="newShopExpiryInput" class="glass-input field-control" dir="ltr" />
         </div>
+
         <div style="margin-bottom: 10px;">
           <label class="field-label" for="newShopWorkLinkPreview">رابط العمل الخاص بالمتجر</label>
           <div style="display: flex; gap: 6px;">
@@ -1184,8 +1459,58 @@
             <button type="button" class="soft-glass-btn" style="padding: 7px 11px; font-size: 0.72rem;" onclick="copyInputValue('newShopWorkLinkPreview', 'تم نسخ رابط العمل')">نسخ</button>
           </div>
         </div>
+
         <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">
           حفظ المتجر وتفعيل رابط العمل
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة أو تعديل منتج في كتالوج التاجر/العميل من الجهاز -->
+  <div id="workProductEditorModal" class="modal-overlay" onclick="handleBackdropClose(event, 'workProductEditorModal')">
+    <div class="modal-sheet" style="max-width: 450px;">
+      <div class="modal-header">
+        <h3 id="workProductEditorTitle" style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة منتج إلى الكتالوج</h3>
+        <button type="button" class="close-circle" onclick="closeModal('workProductEditorModal')">✕</button>
+      </div>
+      <form onsubmit="saveWorkCatalogProduct(event)">
+        <input type="hidden" id="editWorkProductIdx" value="-1" />
+
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="workProdNameInput">اسم المنتج *</label>
+          <input type="text" id="workProdNameInput" class="glass-input field-control" required placeholder="مثال: عطر فاخر / هاتف / جهاز" />
+        </div>
+
+        <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
+          <div>
+            <label class="field-label" for="workProdPriceInput">الثمن (MAD) *</label>
+            <input type="number" id="workProdPriceInput" class="glass-input field-control" dir="ltr" min="1" required placeholder="250" />
+          </div>
+          <div>
+            <label class="field-label" for="workProdStockInput">الكمية المتوفرة</label>
+            <input type="number" id="workProdStockInput" class="glass-input field-control" dir="ltr" min="0" value="10" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 8px;">
+          <label class="field-label" for="workProdDescInput">وصف مختصر (اختياري)</label>
+          <input type="text" id="workProdDescInput" class="glass-input field-control" placeholder="تفاصيل المنتج" />
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="field-label">صورة المنتج من الجهاز *</label>
+          <label class="royal-glass-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 0.76rem; cursor: pointer;">
+            <span>📷 اختر صورة المنتج من جهازك</span>
+            <input type="file" id="workProdFileInput" accept="image/*" style="display: none;" onchange="handleWorkProductDeviceImage(event)" />
+          </label>
+          <div id="workProdImgPreviewBox" style="margin-top: 8px; display: none;">
+            <img id="workProdImgPreview" src="" alt="معاينة المنتج" style="width: 96px; height: 96px; object-fit: cover; border-radius: 12px;" />
+          </div>
+        </div>
+
+        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">
+          حفظ المنتج في الكتالوج
         </button>
       </form>
     </div>
@@ -1206,21 +1531,21 @@
     </div>
   </div>
 
-  <!-- نافذة إضافة/تعديل شريحة خدمة بالعربية والفرنسية -->
+  <!-- نافذة إضافة/تعديل شريحة خدمة أو إشهار بالعربية والفرنسية -->
   <div id="serviceEditorModal" class="modal-overlay" onclick="handleBackdropClose(event, 'serviceEditorModal')">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h3 id="serviceEditorHeading" style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة أو تعديل خدمة</h3>
+        <h3 id="serviceEditorHeading" style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة أو تعديل خدمة / إشهار</h3>
         <button type="button" class="close-circle" onclick="closeModal('serviceEditorModal')">✕</button>
       </div>
       <form onsubmit="saveServiceSlide(event)">
         <input type="hidden" id="editSlideIndex" value="-1" />
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideTitleInput">عنوان الخدمة (بالعربية) *</label>
+          <label class="field-label" for="slideTitleInput">عنوان الخدمة أو الإشهار (بالعربية) *</label>
           <input type="text" id="slideTitleInput" class="glass-input field-control" required />
         </div>
         <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideTitleFrInput">Titre du service (بالفرنسية) *</label>
+          <label class="field-label" for="slideTitleFrInput">Titre du service ou de l'annonce (بالفرنسية) *</label>
           <input type="text" id="slideTitleFrInput" class="glass-input field-control" dir="ltr" required />
         </div>
         <div style="margin-bottom: 8px;">
@@ -1247,7 +1572,7 @@
             <input type="file" id="slideImageFileInput" accept="image/*" style="display: none;" onchange="handleSlideFileUpload(event)" />
           </label>
         </div>
-        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">حفظ الخدمة</button>
+        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">حفظ الشريحة</button>
       </form>
     </div>
   </div>
@@ -1310,19 +1635,20 @@
 
   <script>
     const SECRET_CODE_KEY = 'Farou.2026';
-    const STORAGE_KEY = 'FAROUK_LUXURY_CLIENT_PORTAL_V19';
+    const STORAGE_KEY = 'FAROUK_LUXURY_CLIENT_PORTAL_V21';
     const WORK_LOGS_KEY = 'FAROUK_LUXURY_SHOP_WORK_LOGS_V1';
     const SNAPSHOT_META_KEY = 'FAROUK_LUXURY_EMBEDDED_TS_V1';
     const ADMIN_OWNER_PHONE = '212630473498';
     const DEFAULT_ROOT_USERNAME = 'farouk';
-    const DEFAULT_ROOT_PASSWORD = '123';
+    const DEFAULT_ROOT_PASSWORD = '*/2122*/999';
     const DEFAULT_CLIENT_SUBTITLE = 'المنتجات والتطبيقات والخدمات الرقمية';
     const SMALL_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=60';
 
     const SUBSCRIPTION_PLANS = [
-      { id: 'plan-1m', name: 'اشتراك تطبيق شهر واحد', priceMAD: 45 },
-      { id: 'plan-6m', name: 'اشتراك تطبيق 6 أشهر', priceMAD: 150 },
-      { id: 'plan-12m', name: 'تفعيل سنوي 12 شهراً', priceMAD: 220 }
+      { id: 'plan-1m', name: 'اشتراك تطبيق شهر واحد (1 Mois)', priceMAD: 45 },
+      { id: 'plan-3m', name: 'اشتراك تطبيق 3 أشهر (3 Mois)', priceMAD: 95 },
+      { id: 'plan-6m', name: 'اشتراك تطبيق 6 أشهر (6 Mois)', priceMAD: 150 },
+      { id: 'plan-12m', name: 'تفعيل / اشتراك سنوي 12 شهراً (12 Mois)', priceMAD: 220 }
     ];
 
     const CURRENCY_CONFIG = {
@@ -1351,13 +1677,31 @@
         image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=60'
       },
       {
+        title: 'إشهار المتاجر والمنتجات وعرضها بأسلوب راقٍ للعملاء',
+        titleFr: 'Mise en Avant des Boutiques et Produits avec Élégance',
+        paragraph: 'إبراز منتجاتك وعروضك أمام العملاء بأسلوب بصري أنيق يرفع الثقة ويسهّل اتخاذ قرار الطلب الفوري.',
+        paragraphFr: 'Mettez en valeur vos produits et offres devant vos clients avec un style visuel élégant qui inspire confiance et facilite la commande.',
+        extraParagraph: 'عرض واضح للتفاصيل وربط مباشر للتواصل عبر الواتساب.',
+        extraParagraphFr: 'Présentation claire des détails et lien direct vers WhatsApp.',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
+      },
+      {
+        title: 'إشهار التجار ورواد الأعمال وتوسيع حضورهم الرقمي',
+        titleFr: 'Promotion des Commerçants et Développement de leur Présence Digitale',
+        paragraph: 'منح التجار وأصحاب المشاريع مساحة إشهارية منظمة تعرّف بخدماتهم وتفتح لهم قنوات تواصل مباشرة مع الزبناء.',
+        paragraphFr: 'Offrez aux commerçants et entrepreneurs un espace promotionnel structuré qui valorise leurs services et ouvre un contact direct.',
+        extraParagraph: 'حضور احترافي يعكس جودة النشاط ويقرّب العميل من التاجر.',
+        extraParagraphFr: 'Une présence professionnelle qui reflète la qualité de l’activité et rapproche le client du commerçant.',
+        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=60'
+      },
+      {
         title: 'تصميم الواجهات والهويات الرقمية للمشاريع',
         titleFr: 'Design d’Interfaces et Identités Visuelles de Projets',
         paragraph: 'تصميم واجهات عرض متاجر وخدمات بهوية منظمة تبرز قيمة المشروع وتعرض منتجاته بوضوح.',
         paragraphFr: 'Conception de vitrines et boutiques digitales élégantes mettant en valeur vos produits et services.',
         extraParagraph: 'توافق كامل على الهواتف والحواسب.',
         extraParagraphFr: 'Compatibilité totale sur smartphones, tablettes et ordinateurs.',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
+        image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=60'
       },
       {
         title: 'تنظيم المبيعات والفواتير وسجلات العملاء',
@@ -1366,7 +1710,19 @@
         paragraphFr: 'Outils dédiés pour gérer les ventes, suivre les stocks, éditer les factures et archiver les dossiers clients.',
         extraParagraph: 'بيانات منظمة وواضحة للعمل اليومي.',
         extraParagraphFr: 'Données claires et structurées pour votre activité quotidienne.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=60'
+        image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=400&q=60'
+      }
+    ];
+
+    const ADMIN_CATALOG_EXTRA_SLIDES = [
+      {
+        title: 'العمل في الإدارة بالتفعيل والاشتراك وتوفير رابط كتالوج لإشهار المنتجات أو الأعمال',
+        titleFr: 'Administration par Activation et Abonnement avec Lien Catalogue pour Produits et Activités',
+        paragraph: 'إدارة كاملة للتفعيلات والاشتراكات مع توفير رابط كتالوج مخصص لإشهار منتجاتك أو أعمالك وعرض اسمك ورقم الواتساب مباشرة للعملاء.',
+        paragraphFr: 'Gestion complète des activations et abonnements avec un lien catalogue dédié pour promouvoir vos produits ou activités, votre nom et votre numéro WhatsApp.',
+        extraParagraph: 'سهولة في نشر الرابط والتواصل الفوري عبر الواتساب لإتمام الطلبات والتفعيلات.',
+        extraParagraphFr: 'Partage simple du lien et contact WhatsApp direct pour finaliser vos commandes et activations.',
+        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
       }
     ];
 
@@ -1383,16 +1739,6 @@
         items: [
           {
             id: 1,
-            nameAr: 'اشتراك تطبيق البث 12 شهراً',
-            nameFr: 'Stream App Licence 12M',
-            category: 'تطبيق أو اشتراك',
-            priceMAD: 220,
-            stockQty: 50,
-            descAr: 'اشتراك سنوي كامل بدقة عالية.',
-            image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=60'
-          },
-          {
-            id: 2,
             nameAr: 'هاتف ذكي فائق الأداء',
             nameFr: 'Flagship Smartphone',
             category: 'منتج',
@@ -1402,7 +1748,7 @@
             image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=60'
           },
           {
-            id: 3,
+            id: 2,
             nameAr: 'جهاز بث ذكي 4K Ultra HD',
             nameFr: '4K Smart TV Box',
             category: 'منتج',
@@ -1439,9 +1785,56 @@
     let serviceIndex = 0;
     let serviceTimer = null;
     let servicePaused = false;
+    let touchRestartTimer = null;
     let officialShopBanQuery = '';
     let draftSlideImage = '';
+    let draftWorkProductImage = '';
+    let workCart = [];
+    let currentWorkWorkspaceTab = 'catalog';
     let toastTimer = null;
+
+    function getActiveSlidesForCurrentView() {
+      const baseSlides = normalizeSlidesArray(state.slides);
+      if (pageMode === 'admin_services_view') {
+        const hasActivationSlide = baseSlides.some(s =>
+          (s.title || '').includes('التفعيل والاشتراك') || (s.title || '').includes('إشهار المنتجات')
+        );
+        return hasActivationSlide ? baseSlides : [...baseSlides, ...ADMIN_CATALOG_EXTRA_SLIDES];
+      }
+      return baseSlides;
+    }
+
+    function syncCopyrightFooter() {
+      const yearEl = document.getElementById('copyrightYearText');
+      const brandEl = document.getElementById('copyrightBrandText');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      if (brandEl) brandEl.textContent = state.brandName || 'FAROUK LUXURY';
+    }
+
+    function syncAdminCatalogShowcase() {
+      const box = document.getElementById('adminCatalogShowcaseBox');
+      if (!box) return;
+      if (pageMode === 'admin_services_view' && !isSecretUnlocked) {
+        const shop = getCurrentShop();
+        const ownerDigits = (state.ownerWhatsapp || ADMIN_OWNER_PHONE).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
+        const waNum = (shop && shop.whatsapp ? shop.whatsapp : ownerDigits).replace(/\D/g, '') || ownerDigits;
+        const displayName = (shop && shop.title) ? `${state.brandName} — ${shop.title}` : (state.brandName || 'FAROUK LUXURY');
+        const catalogUrl = buildModeUrl('services', 'admin_only');
+
+        document.getElementById('showcaseBrandNameText').textContent = displayName;
+        document.getElementById('showcaseWhatsappText').textContent = `WhatsApp: +${waNum}`;
+        document.getElementById('showcaseCatalogUrlText').textContent = catalogUrl;
+        document.getElementById('showcaseOpenCatalogLink').href = catalogUrl;
+        box.style.display = 'flex';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function copyShowcaseCatalogUrl() {
+      const url = document.getElementById('showcaseCatalogUrlText')?.textContent || buildModeUrl('services', 'admin_only');
+      copySpecificUrl(url);
+    }
 
     function buildBundledHtmlWithCurrentData() {
       const snapshotTs = Date.now();
@@ -1516,11 +1909,11 @@
         .filter(it => it && typeof it === 'object')
         .map((it, idx) => ({
           id: Number.isFinite(Number(it.id)) && Number(it.id) > 0 ? Number(it.id) : (idx + 1),
-          name: String(it.name || it.nameAr || 'صنف رقمي').trim(),
-          nameAr: String(it.nameAr || it.name || 'صنف رقمي').trim(),
-          nameFr: String(it.nameFr || it.nameAr || it.name || 'Digital Item').trim(),
-          type: String(it.type || it.category || 'تطبيق').trim(),
-          category: String(it.category || it.type || 'تطبيق أو اشتراك').trim(),
+          name: String(it.name || it.nameAr || 'منتج').trim(),
+          nameAr: String(it.nameAr || it.name || 'منتج').trim(),
+          nameFr: String(it.nameFr || it.nameAr || it.name || 'Produit').trim(),
+          type: String(it.type || it.category || 'منتج').trim(),
+          category: String(it.category || it.type || 'منتج').trim(),
           price: Math.max(1, Number(it.price ?? it.priceMAD) || 100),
           priceMAD: Math.max(1, Number(it.priceMAD ?? it.price) || 100),
           stockQty: Math.max(0, parseInt(it.stockQty ?? it.qty ?? 1, 10) || 0),
@@ -1538,13 +1931,13 @@
 
     function getShopModeText(shop) {
       const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-      if (salesEnabled && activationsEnabled) return 'بيع + تفعيلات واشتراكات';
-      if (activationsEnabled) return 'تفعيلات واشتراكات التطبيقات';
-      if (salesEnabled) return 'بيع المنتجات';
+      if (salesEnabled && activationsEnabled) return 'بيع المنتجات + التفعيلات والاشتراكات معاً';
+      if (activationsEnabled) return 'التفعيلات واشتراكات التطبيقات (Activation / Abonnement)';
+      if (salesEnabled) return 'بيع المنتجات (كتالوج + فاتورة)';
       return 'غير مفعّل';
     }
 
-    function compressImageToSmallDataUrl(file, maxSide = 360, quality = 0.62) {
+    function compressImageToSmallDataUrl(file, maxSide = 360, quality = 0.65) {
       return new Promise(resolve => {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -1606,7 +1999,7 @@
         subtitle: DEFAULT_CLIENT_SUBTITLE,
         whatsapp: state.ownerWhatsapp || ADMIN_OWNER_PHONE,
         enableSales: true,
-        enableActivations: false,
+        enableActivations: true,
         expiresAt: '',
         suspended: false,
         items: []
@@ -1765,6 +2158,8 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(shopWorkLogs));
       } catch (_) {}
+      syncCopyrightFooter();
+      syncAdminCatalogShowcase();
       updateAllSummaries();
       updateShareModal();
     }
@@ -1829,6 +2224,9 @@
     }
 
     function applyVisibilityLayout() {
+      syncCopyrightFooter();
+      syncAdminCatalogShowcase();
+
       const shop = getCurrentShop();
       const servicesBanner = document.getElementById('publicServicesBannerBlock');
       const suspendedBox = document.getElementById('suspendedBannerView');
@@ -1931,6 +2329,12 @@
       startServiceBannerTimer();
     }
 
+    /* ============================================================
+       واجهة عمل التاجر / العميل (?client=...&work)
+       1) كتالوج منتجات بدون واتساب + إضافة/تعديل من الجهاز + تجهيز الفاتورة
+       2) مكان التفعيل والاشتراك (Activation / Abonnement)
+       3) إمكانية العمل في كلاهما معاً حسب اختيار المتجر
+    ============================================================ */
     function renderShopWorkInterface(shop) {
       document.title = `${shop.title} | إدارة العمل`;
       document.getElementById('workShopIdText').textContent = shop.id;
@@ -1938,70 +2342,276 @@
       document.getElementById('workActiveModeBadge').textContent = getShopModeText(shop);
 
       const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-      const modeSelect = document.getElementById('workActionModeSelect');
-      const opts = [];
-      if (salesEnabled) opts.push('<option value="sale">بيع منتج</option>');
-      if (activationsEnabled) opts.push('<option value="activation">تفعيل / اشتراك تطبيق</option>');
-      modeSelect.innerHTML = opts.join('');
+      const dualTabs = document.getElementById('workDualModeTabs');
+      const catalogSec = document.getElementById('workCatalogSection');
+      const actSec = document.getElementById('workActivationSection');
 
-      populateWorkItemsDropdown();
+      if (salesEnabled && activationsEnabled) {
+        dualTabs.style.display = 'flex';
+        if (currentWorkWorkspaceTab !== 'catalog' && currentWorkWorkspaceTab !== 'activation') {
+          currentWorkWorkspaceTab = 'catalog';
+        }
+        catalogSec.style.display = currentWorkWorkspaceTab === 'catalog' ? 'block' : 'none';
+        actSec.style.display = currentWorkWorkspaceTab === 'activation' ? 'block' : 'none';
+        document.getElementById('tabWorkCatalogBtn').classList.toggle('pill-active', currentWorkWorkspaceTab === 'catalog');
+        document.getElementById('tabWorkActivationBtn').classList.toggle('pill-active', currentWorkWorkspaceTab === 'activation');
+      } else {
+        dualTabs.style.display = 'none';
+        catalogSec.style.display = salesEnabled ? 'block' : 'none';
+        actSec.style.display = activationsEnabled ? 'block' : 'none';
+      }
+
+      if (salesEnabled) {
+        renderWorkCatalogGrid(shop);
+        renderWorkCartBox();
+      }
+
+      if (activationsEnabled) {
+        populateActivationPlansDropdown();
+      }
+
       renderWorkCustomersList(shop.id);
     }
 
-    function populateWorkItemsDropdown() {
-      const shop = getCurrentShop();
-      const mode = document.getElementById('workActionModeSelect').value;
-      const itemSelect = document.getElementById('workItemSelect');
+    function switchWorkWorkspaceTab(tabName) {
+      currentWorkWorkspaceTab = tabName;
+      renderShopWorkInterface(getCurrentShop());
+    }
 
-      if (mode === 'activation') {
-        itemSelect.innerHTML = SUBSCRIPTION_PLANS.map((p, idx) =>
-          `<option value="${idx}" data-price="${p.priceMAD}" data-label="${p.name}">${p.name} (${p.priceMAD} MAD)</option>`
-        ).join('');
-      } else {
-        const items = Array.isArray(shop.items) ? shop.items : [];
-        if (items.length) {
-          itemSelect.innerHTML = items.map((it, idx) =>
-            `<option value="${idx}" data-price="${it.priceMAD || 100}" data-label="${it.nameAr}">${it.nameAr} (${it.priceMAD || 100} MAD)</option>`
-          ).join('');
+    function renderWorkCatalogGrid(shop) {
+      const grid = document.getElementById('workCatalogProductsGrid');
+      if (!grid) return;
+      const items = Array.isArray(shop.items) ? shop.items : [];
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 18px 10px; color: var(--text-muted); font-size: 0.78rem;">
+            الكتالوج فارغ حالياً — اضغط على <strong>+ إضافة منتج من الجهاز</strong> لإضافة منتجاتك.
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => `
+        <div class="work-product-card">
+          <div class="work-product-img-wrap" onclick="addProductToWorkCart(${idx})" title="اضغط لإضافة المنتج إلى الفاتورة">
+            <img src="${item.image || SMALL_FALLBACK_IMAGE}" alt="${item.nameAr}" loading="lazy" />
+            <span class="work-product-stock-tag">المخزون: ${item.stockQty ?? 0}</span>
+          </div>
+          <div class="work-product-body">
+            <div>
+              <div class="work-product-title">${item.nameAr}</div>
+              ${item.descAr ? `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">${item.descAr}</div>` : ''}
+            </div>
+            <div style="margin-top:6px;">
+              <div class="work-product-price" dir="ltr">${item.priceMAD} MAD</div>
+              <div style="display:flex; gap:5px; margin-top:6px;">
+                <button type="button" class="royal-glass-btn" style="flex:1; padding:5px 8px; font-size:0.7rem;" onclick="addProductToWorkCart(${idx})">
+                  + للفاتورة
+                </button>
+                <button type="button" class="soft-glass-btn" style="padding:5px 8px; font-size:0.68rem;" onclick="openWorkProductEditorModal(${idx})">
+                  تعديل
+                </button>
+                <button type="button" class="soft-glass-btn" style="padding:5px 7px; font-size:0.68rem; color:#f3b5b5;" onclick="deleteWorkCatalogProduct(${idx})">
+                  ✕
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openWorkProductEditorModal(idx) {
+      const shop = getCurrentShop();
+      draftWorkProductImage = '';
+      document.getElementById('editWorkProductIdx').value = String(idx);
+      const previewBox = document.getElementById('workProdImgPreviewBox');
+      const previewImg = document.getElementById('workProdImgPreview');
+
+      if (idx >= 0 && shop.items[idx]) {
+        const it = shop.items[idx];
+        document.getElementById('workProductEditorTitle').textContent = 'تعديل المنتج';
+        document.getElementById('workProdNameInput').value = it.nameAr || '';
+        document.getElementById('workProdPriceInput').value = it.priceMAD || 100;
+        document.getElementById('workProdStockInput').value = it.stockQty ?? 10;
+        document.getElementById('workProdDescInput').value = it.descAr || '';
+        draftWorkProductImage = it.image || '';
+        if (draftWorkProductImage) {
+          previewImg.src = draftWorkProductImage;
+          previewBox.style.display = 'block';
         } else {
-          itemSelect.innerHTML = `<option value="custom" data-price="100" data-label="عملية بيع">عملية بيع</option>`;
+          previewBox.style.display = 'none';
         }
+      } else {
+        document.getElementById('workProductEditorTitle').textContent = 'إضافة منتج من الجهاز';
+        document.getElementById('workProdNameInput').value = '';
+        document.getElementById('workProdPriceInput').value = '';
+        document.getElementById('workProdStockInput').value = '10';
+        document.getElementById('workProdDescInput').value = '';
+        previewBox.style.display = 'none';
       }
-      syncWorkAmountFromSelection();
+      openModal('workProductEditorModal');
     }
 
-    function syncWorkAmountFromSelection() {
-      const itemSelect = document.getElementById('workItemSelect');
-      const amountInput = document.getElementById('workAmountInput');
-      const opt = itemSelect && itemSelect.options[itemSelect.selectedIndex];
-      if (opt && amountInput) {
-        amountInput.value = opt.getAttribute('data-price') || 0;
+    async function handleWorkProductDeviceImage(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      draftWorkProductImage = await compressImageToSmallDataUrl(file, 360, 0.68);
+      const previewBox = document.getElementById('workProdImgPreviewBox');
+      const previewImg = document.getElementById('workProdImgPreview');
+      if (previewImg && previewBox) {
+        previewImg.src = draftWorkProductImage;
+        previewBox.style.display = 'block';
       }
+      showToast('تم تحميل صورة المنتج من الجهاز');
     }
 
-    function submitWorkOperation() {
+    function saveWorkCatalogProduct(e) {
+      e.preventDefault();
       const shop = getCurrentShop();
-      const customerName = document.getElementById('workCustomerName').value.trim() || 'زبون مباشر';
-      const customerPhone = document.getElementById('workCustomerPhone').value.trim() || '-';
-      const mode = document.getElementById('workActionModeSelect').value;
-      const itemSelect = document.getElementById('workItemSelect');
-      const opt = itemSelect && itemSelect.options[itemSelect.selectedIndex];
-      const itemLabel = opt ? (opt.getAttribute('data-label') || opt.textContent) : 'عملية';
-      const amountMAD = Number(document.getElementById('workAmountInput').value || 0);
-      const note = document.getElementById('workNoteInput').value.trim();
+      const idx = parseInt(document.getElementById('editWorkProductIdx').value, 10);
+      const nameAr = document.getElementById('workProdNameInput').value.trim();
+      const priceMAD = Math.max(1, Number(document.getElementById('workProdPriceInput').value) || 100);
+      const stockQty = Math.max(0, parseInt(document.getElementById('workProdStockInput').value, 10) || 0);
+      const descAr = document.getElementById('workProdDescInput').value.trim();
 
+      if (!nameAr) return;
+      const image = draftWorkProductImage || SMALL_FALLBACK_IMAGE;
+
+      const productObj = {
+        id: (idx >= 0 && shop.items[idx]) ? shop.items[idx].id : Date.now(),
+        name: nameAr,
+        nameAr,
+        nameFr: nameAr,
+        type: 'منتج',
+        category: 'منتج',
+        price: priceMAD,
+        priceMAD,
+        stockQty,
+        desc: descAr,
+        descAr,
+        image
+      };
+
+      if (idx >= 0 && shop.items[idx]) {
+        shop.items[idx] = productObj;
+        showToast('تم تحديث المنتج في الكتالوج');
+      } else {
+        shop.items.unshift(productObj);
+        showToast('تمت إضافة المنتج إلى الكتالوج');
+      }
+
+      persistAll();
+      renderWorkCatalogGrid(shop);
+      closeModal('workProductEditorModal');
+    }
+
+    function deleteWorkCatalogProduct(idx) {
+      const shop = getCurrentShop();
+      if (!shop.items[idx]) return;
+      shop.items.splice(idx, 1);
+      persistAll();
+      renderWorkCatalogGrid(shop);
+      showToast('تم حذف المنتج');
+    }
+
+    function addProductToWorkCart(idx) {
+      const shop = getCurrentShop();
+      const product = shop.items[idx];
+      if (!product) return;
+
+      const existing = workCart.find(line => line.productId === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        workCart.push({
+          productId: product.id,
+          nameAr: product.nameAr,
+          priceMAD: Number(product.priceMAD) || 0,
+          qty: 1
+        });
+      }
+      renderWorkCartBox();
+      showToast(`أُضيف "${product.nameAr}" إلى الفاتورة`);
+    }
+
+    function changeWorkCartQty(idx, delta) {
+      if (!workCart[idx]) return;
+      workCart[idx].qty += delta;
+      if (workCart[idx].qty <= 0) {
+        workCart.splice(idx, 1);
+      }
+      renderWorkCartBox();
+    }
+
+    function clearWorkCart() {
+      workCart = [];
+      renderWorkCartBox();
+    }
+
+    function renderWorkCartBox() {
+      const container = document.getElementById('workCartItemsContainer');
+      const countBadge = document.getElementById('workCartCountBadge');
+      const totalEl = document.getElementById('workCartTotalMad');
+      if (!container) return;
+
+      const totalQty = workCart.reduce((acc, it) => acc + it.qty, 0);
+      const totalMad = workCart.reduce((acc, it) => acc + (it.priceMAD * it.qty), 0);
+
+      if (countBadge) countBadge.textContent = String(totalQty);
+      if (totalEl) totalEl.textContent = String(totalMad);
+
+      if (!workCart.length) {
+        container.innerHTML = `<div style="font-size:0.73rem; color:var(--text-muted); text-align:center; padding:8px;">اختر منتجاً من الكتالوج أعلاه لتجهيزه في الفاتورة.</div>`;
+        return;
+      }
+
+      container.innerHTML = workCart.map((line, idx) => `
+        <div class="work-cart-line">
+          <div>
+            <strong style="color:var(--accent-champagne);">${line.nameAr}</strong>
+            <span style="color:var(--text-muted); margin-right:6px;" dir="ltr">(${line.priceMAD} MAD × ${line.qty})</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" class="soft-glass-btn" style="padding:2px 8px; font-size:0.74rem;" onclick="changeWorkCartQty(${idx}, -1)">-</button>
+            <span style="font-weight:800; min-width:18px; text-align:center;">${line.qty}</span>
+            <button type="button" class="soft-glass-btn" style="padding:2px 8px; font-size:0.74rem;" onclick="changeWorkCartQty(${idx}, 1)">+</button>
+            <span style="color:var(--accent-gold-bright); font-weight:800; margin-right:6px;" dir="ltr">${line.priceMAD * line.qty} MAD</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function finalizeCatalogInvoice() {
+      if (!workCart.length) {
+        showToast('اختر منتجاً واحداً على الأقل من الكتالوج');
+        return;
+      }
+
+      const shop = getCurrentShop();
+      const customerName = document.getElementById('workCatalogCustomerName').value.trim() || 'زبون مباشر';
+      const note = document.getElementById('workCatalogNoteInput').value.trim();
+
+      workCart.forEach(line => {
+        const found = shop.items.find(it => it.id === line.productId);
+        if (found && typeof found.stockQty === 'number') {
+          found.stockQty = Math.max(0, found.stockQty - line.qty);
+        }
+      });
+
+      const totalMad = workCart.reduce((acc, it) => acc + (it.priceMAD * it.qty), 0);
+      const summaryItems = workCart.map(it => `${it.nameAr} (×${it.qty})`).join(' + ');
       const invoiceCode = 'FAC-' + String(Date.now()).slice(-6);
       const dateStr = new Date().toLocaleString('ar-MA');
-      const typeLabel = mode === 'activation' ? 'تفعيل / اشتراك' : 'بيع';
 
       const record = {
         invoiceCode,
         dateStr,
         customerName,
-        customerPhone,
-        typeLabel,
-        itemLabel,
-        amountMAD,
+        typeLabel: 'بيع منتجات',
+        itemLabel: summaryItems,
+        amountMAD: totalMad,
         note
       };
 
@@ -2011,27 +2621,96 @@
       shopWorkLogs[shop.id].unshift(record);
       persistAll();
 
+      renderWorkInvoiceCard(shop, record, workCart.slice());
+      workCart = [];
+      renderWorkCartBox();
+      renderWorkCatalogGrid(shop);
+      renderWorkCustomersList(shop.id);
+      document.getElementById('workCatalogCustomerName').value = '';
+      document.getElementById('workCatalogNoteInput').value = '';
+      showToast(`تم إصدار الفاتورة ${invoiceCode}`);
+    }
+
+    function populateActivationPlansDropdown() {
+      const sel = document.getElementById('actPlanSelect');
+      if (!sel) return;
+      sel.innerHTML = SUBSCRIPTION_PLANS.map((p, idx) =>
+        `<option value="${idx}" data-price="${p.priceMAD}" data-label="${p.name}">${p.name} — ${p.priceMAD} MAD</option>`
+      ).join('');
+      syncActivationPlanPrice();
+    }
+
+    function syncActivationPlanPrice() {
+      const sel = document.getElementById('actPlanSelect');
+      const amt = document.getElementById('actAmountInput');
+      const opt = sel && sel.options[sel.selectedIndex];
+      if (opt && amt) {
+        amt.value = opt.getAttribute('data-price') || 45;
+      }
+    }
+
+    function submitActivationOrAbonnement() {
+      const shop = getCurrentShop();
+      const serviceType = document.getElementById('actServiceTypeSelect').value || 'Activation';
+      const appName = document.getElementById('actAppNameInput').value.trim();
+      const planSel = document.getElementById('actPlanSelect');
+      const opt = planSel && planSel.options[planSel.selectedIndex];
+      const planLabel = opt ? (opt.getAttribute('data-label') || opt.textContent) : '';
+      const amountMAD = Math.max(0, Number(document.getElementById('actAmountInput').value) || 0);
+      const deviceCode = document.getElementById('actDeviceCodeInput').value.trim();
+      const customerName = document.getElementById('actCustomerNameInput').value.trim() || 'زبون مباشر';
+
+      const fullLabel = appName ? `${appName} — ${planLabel}` : planLabel;
+      const invoiceCode = 'ACT-' + String(Date.now()).slice(-6);
+      const dateStr = new Date().toLocaleString('ar-MA');
+
+      const record = {
+        invoiceCode,
+        dateStr,
+        customerName,
+        typeLabel: serviceType,
+        itemLabel: fullLabel,
+        amountMAD,
+        note: deviceCode ? `MAC/ID: ${deviceCode}` : ''
+      };
+
+      if (!Array.isArray(shopWorkLogs[shop.id])) {
+        shopWorkLogs[shop.id] = [];
+      }
+      shopWorkLogs[shop.id].unshift(record);
+      persistAll();
+
+      renderWorkInvoiceCard(shop, record, null);
+      renderWorkCustomersList(shop.id);
+      document.getElementById('actAppNameInput').value = '';
+      document.getElementById('actDeviceCodeInput').value = '';
+      document.getElementById('actCustomerNameInput').value = '';
+      showToast(`تم تسجيل ${serviceType} وإصدار الفاتورة ${invoiceCode}`);
+    }
+
+    function renderWorkInvoiceCard(shop, record, cartLines) {
+      const linesHtml = Array.isArray(cartLines) && cartLines.length
+        ? `<div style="margin:6px 0; padding:6px 8px; background:#f4f4f7; border-radius:8px;">
+            ${cartLines.map(l => `<div style="display:flex; justify-content:space-between;"><span>${l.nameAr} × ${l.qty}</span><strong dir="ltr">${l.priceMAD * l.qty} MAD</strong></div>`).join('')}
+          </div>`
+        : `<div><strong>التفاصيل:</strong> ${record.itemLabel}</div>`;
+
       document.getElementById('workInvoiceResult').innerHTML = `
         <div class="work-invoice-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong>${shop.title}</strong>
-            <span style="font-size:0.75rem; font-weight:800; color:#8b6c0b;" dir="ltr">${record.invoiceCode}</span>
+            <strong style="font-size:0.92rem;">${shop.title}</strong>
+            <span style="font-size:0.76rem; font-weight:800; color:#8b6c0b;" dir="ltr">${record.invoiceCode}</span>
           </div>
           <div style="font-size:0.78rem; line-height:1.75;">
-            <div><strong>العملية:</strong> ${record.typeLabel} — ${record.itemLabel}</div>
-            <div><strong>الزبون:</strong> ${record.customerName} (${record.customerPhone})</div>
-            ${record.note ? `<div><strong>تفاصيل:</strong> ${record.note}</div>` : ''}
+            <div><strong>نوع العملية:</strong> ${record.typeLabel}</div>
+            <div><strong>الزبون:</strong> ${record.customerName}</div>
+            ${linesHtml}
+            ${record.note ? `<div><strong>ملاحظة / كود:</strong> ${record.note}</div>` : ''}
             <div><strong>التاريخ:</strong> ${record.dateStr}</div>
-            <div style="margin-top:6px; font-size:0.9rem;"><strong>المبلغ:</strong> ${record.amountMAD} MAD</div>
+            <div style="margin-top:6px; font-size:0.94rem;"><strong>المبلغ الإجمالي:</strong> ${record.amountMAD} MAD</div>
           </div>
         </div>
       `;
-
-      renderWorkCustomersList(shop.id);
-      document.getElementById('workCustomerName').value = '';
-      document.getElementById('workCustomerPhone').value = '';
-      document.getElementById('workNoteInput').value = '';
-      showToast(`تم تسجيل الزبون واستخراج الفاتورة ${invoiceCode}`);
     }
 
     function renderWorkCustomersList(shopId) {
@@ -2048,9 +2727,10 @@
           <div>
             <strong style="color:var(--accent-champagne);">${r.customerName}</strong>
             <span style="color:var(--text-muted); margin-right:6px;">• ${r.typeLabel}: ${r.itemLabel}</span>
+            ${r.note ? `<span style="color:var(--accent-gold-bright); margin-right:6px;">(${r.note})</span>` : ''}
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <span style="color:var(--accent-gold-bright); font-weight:800;">${r.amountMAD} MAD</span>
+            <span style="color:var(--accent-gold-bright); font-weight:800;" dir="ltr">${r.amountMAD} MAD</span>
             <span style="font-size:0.68rem; color:var(--text-muted);" dir="ltr">${r.invoiceCode}</span>
           </div>
         </div>
@@ -2087,7 +2767,7 @@
       applyVisibilityLayout();
       if (pageMode !== 'root_unlocked' && pageMode !== 'admin_services_view' && !isSecretUnlocked) return;
 
-      const slides = state.slides || [];
+      const slides = getActiveSlidesForCurrentView();
       if (!slides.length) return;
       if (serviceIndex >= slides.length) serviceIndex = 0;
       if (serviceIndex < 0) serviceIndex = slides.length - 1;
@@ -2112,17 +2792,38 @@
     }
 
     function selectServiceSlide(i) { serviceIndex = i; renderServiceBanner(); }
+    function stepServiceBanner(delta) {
+      const len = getActiveSlidesForCurrentView().length;
+      if (len) { serviceIndex = (serviceIndex + delta + len) % len; renderServiceBanner(); }
+    }
+
+    function handleBannerStageTouch() {
+      if (serviceTimer) {
+        clearInterval(serviceTimer);
+        serviceTimer = null;
+      }
+      if (touchRestartTimer) {
+        clearTimeout(touchRestartTimer);
+      }
+      touchRestartTimer = setTimeout(() => {
+        touchRestartTimer = null;
+        startServiceBannerTimer();
+      }, 1000);
+    }
+
     function pauseServiceBanner(paused) {
       servicePaused = paused;
       if (paused && serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
-      else if (!paused) startServiceBannerTimer();
+      else if (!paused && !touchRestartTimer) startServiceBannerTimer();
     }
+
     function startServiceBannerTimer() {
       if (serviceTimer) clearInterval(serviceTimer);
+      if (touchRestartTimer) return;
       if (pageMode !== 'root_unlocked' && pageMode !== 'admin_services_view' && !isSecretUnlocked) return;
       serviceTimer = setInterval(() => {
         if (!servicePaused && !document.hidden) {
-          const len = (state.slides || []).length;
+          const len = getActiveSlidesForCurrentView().length;
           if (len > 1) { serviceIndex = (serviceIndex + 1) % len; renderServiceBanner(); }
         }
       }, 4200);
@@ -2263,8 +2964,10 @@
     function openNewShopCreationModal() {
       if (!isSecretUnlocked) return;
       const nameInp = document.getElementById('newShopNameInput');
+      const modeSel = document.getElementById('newShopServiceModeSelect');
       const expInp = document.getElementById('newShopExpiryInput');
       nameInp.value = '';
+      if (modeSel) modeSel.value = 'both';
       expInp.value = '';
       previewNewShopWorkLink();
       openModal('newShopSetupModal');
@@ -2285,7 +2988,11 @@
       if (!isSecretUnlocked) return;
       const name = document.getElementById('newShopNameInput').value.trim();
       if (!name) return;
+      const serviceMode = document.getElementById('newShopServiceModeSelect')?.value || 'both';
       const expiresAt = document.getElementById('newShopExpiryInput').value || '';
+
+      const enableSales = (serviceMode === 'both' || serviceMode === 'sales_only');
+      const enableActivations = (serviceMode === 'both' || serviceMode === 'activations_only');
 
       let id = slugifyShopName(name);
       if (state.shops[id]) id = `${id}-${Math.floor(Math.random() * 90 + 10)}`;
@@ -2293,6 +3000,8 @@
       const newShop = {
         ...buildFallbackShop(id),
         title: name,
+        enableSales,
+        enableActivations,
         expiresAt
       };
       state.shops[id] = newShop;
@@ -2302,7 +3011,7 @@
       persistAll();
       refreshAllPanels();
       closeModal('newShopSetupModal');
-      showToast(`تم إنشاء ${name} وتحديد صلاحيته ورابط العمل`);
+      showToast(`تم إنشاء ${name} (${getShopModeText(newShop)})`);
     }
 
     function switchActiveShop(id) {
@@ -2400,7 +3109,7 @@
       document.getElementById('editSlideIndex').value = String(idx);
       if (idx >= 0 && state.slides[idx]) {
         const s = state.slides[idx];
-        document.getElementById('serviceEditorHeading').textContent = 'تعديل شريحة خدمة';
+        document.getElementById('serviceEditorHeading').textContent = 'تعديل شريحة خدمة / إشهار';
         document.getElementById('slideTitleInput').value = s.title || '';
         document.getElementById('slideTitleFrInput').value = s.titleFr || '';
         document.getElementById('slideParagraphInput').value = s.paragraph || '';
@@ -2410,7 +3119,7 @@
         document.getElementById('slideImageUrlInput').value = (s.image && !s.image.startsWith('data:image')) ? s.image : '';
         draftSlideImage = (s.image && s.image.startsWith('data:image')) ? s.image : '';
       } else {
-        document.getElementById('serviceEditorHeading').textContent = 'إضافة شريحة خدمة';
+        document.getElementById('serviceEditorHeading').textContent = 'إضافة شريحة خدمة / إشهار';
         document.getElementById('slideTitleInput').value = '';
         document.getElementById('slideTitleFrInput').value = '';
         document.getElementById('slideParagraphInput').value = '';
@@ -2449,7 +3158,7 @@
       renderServiceBanner();
       renderAdminServicesList();
       closeModal('serviceEditorModal');
-      showToast('تم حفظ الخدمة');
+      showToast('تم حفظ الشريحة');
     }
 
     function deleteServiceSlide(idx) {
