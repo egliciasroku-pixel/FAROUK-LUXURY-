@@ -214,13 +214,65 @@
       background-clip: text;
     }
 
+    /* التوقيع الملكي الفاخر في أعلى الواجهة */
+    .luxury-royal-header-crest {
+      text-align: center;
+      margin: 0 auto 14px;
+      padding: 6px 14px 10px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .luxury-crest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(16, 16, 22, 0.88) 50%, rgba(212, 175, 55, 0.14) 100%);
+      box-shadow:
+        0 10px 28px -8px rgba(1, 1, 2, 0.92),
+        0 0 24px -6px rgba(212, 175, 55, 0.34),
+        inset 0 1px 12px rgba(244, 235, 208, 0.24);
+    }
+
+    .luxury-crest-crown {
+      color: var(--accent-gold-bright);
+      font-size: 1.05rem;
+      filter: drop-shadow(0 0 8px rgba(230, 195, 92, 0.55));
+    }
+
+    .luxury-crest-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.35rem, 3.4vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent-champagne) 30%, var(--accent-gold-bright) 68%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .luxury-crest-ornament {
+      width: min(240px, 68%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.22) 20%, rgba(244, 235, 208, 0.72) 50%, rgba(212, 175, 55, 0.22) 80%, transparent 100%);
+      margin-top: 3px;
+    }
+
     .banner-top-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 2;
     }
@@ -365,45 +417,6 @@
       line-height: 1.45;
     }
 
-    .catalog-showcase-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(11, 11, 16, 0.86);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.08), 0 8px 18px rgba(1, 1, 2, 0.65);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .catalog-showcase-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .catalog-showcase-name {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--accent-champagne);
-    }
-
-    .catalog-showcase-wa {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--accent-gold-bright);
-    }
-
-    .catalog-showcase-url {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      word-break: break-all;
-    }
-
     .banner-controls-row {
       display: flex;
       flex-wrap: wrap;
@@ -527,7 +540,6 @@
       text-align: right;
     }
 
-    /* شبكة كتالوج المنتجات في واجهة عمل التاجر/العميل بدون واتساب */
     .work-catalog-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
@@ -996,6 +1008,16 @@
 
   <div class="sole-banner-wrapper">
     <section class="sole-service-banner" onmouseenter="pauseServiceBanner(true)" onmouseleave="pauseServiceBanner(false)">
+      <!-- التوقيع الملكي الفاخر FAROUK LUXURY في الأعلى -->
+      <header class="luxury-royal-header-crest">
+        <div class="luxury-crest-pill" dir="ltr">
+          <span class="luxury-crest-crown" aria-hidden="true">♛</span>
+          <span id="royalHeaderBrandTitle" class="luxury-crest-title">FAROUK LUXURY</span>
+          <span class="luxury-crest-crown" aria-hidden="true">♛</span>
+        </div>
+        <div class="luxury-crest-ornament" aria-hidden="true"></div>
+      </header>
+
       <div id="topBarRow" class="banner-top-row">
         <div id="topBrandPill" class="glass-pill" style="padding: 4px 12px; font-size: 0.72rem; font-weight: 800; color: var(--accent-champagne);">
           ♛ <span id="brandBadgeName" class="gold-gradient-text" dir="ltr">FAROUK LUXURY</span> • <span>خدماتنا</span>
@@ -1090,23 +1112,6 @@
           </div>
         </div>
 
-        <!-- بطاقة رابط كتالوج الأدمن فقط -->
-        <div id="adminCatalogShowcaseBox" class="catalog-showcase-box" style="display: none;">
-          <div class="catalog-showcase-meta">
-            <div id="showcaseBrandNameText" class="catalog-showcase-name" dir="ltr">FAROUK LUXURY</div>
-            <div id="showcaseWhatsappText" class="catalog-showcase-wa" dir="ltr">WhatsApp: +212630473498</div>
-            <div id="showcaseCatalogUrlText" class="catalog-showcase-url" dir="ltr"></div>
-          </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-            <a id="showcaseOpenCatalogLink" href="#" class="royal-glass-btn" style="padding: 7px 13px; font-size: 0.74rem; text-decoration: none;">
-              فتح رابط الكتالوج
-            </a>
-            <button type="button" class="soft-glass-btn" style="padding: 7px 12px; font-size: 0.74rem;" onclick="copyShowcaseCatalogUrl()">
-              نسخ رابط الكتالوج
-            </button>
-          </div>
-        </div>
-
         <div id="bannerControlsRow" class="banner-controls-row">
           <div id="serviceBannerDots" class="banner-dots"></div>
 
@@ -1134,7 +1139,6 @@
           <span id="workActiveModeBadge" class="glass-pill" style="display: inline-block; padding: 3px 12px; font-size: 0.72rem; color: var(--accent-champagne);"></span>
         </div>
 
-        <!-- أزرار التبديل بين كتالوج المنتجات وقسم التفعيل والاشتراك عند تفعيلهما معاً -->
         <div id="workDualModeTabs" class="work-mode-tabs" style="display: none;">
           <button type="button" id="tabWorkCatalogBtn" class="soft-glass-btn pill-active" style="padding: 7px 14px; font-size: 0.76rem;" onclick="switchWorkWorkspaceTab('catalog')">
             🛍️ كتالوج المنتجات والفاتورة
@@ -1164,7 +1168,6 @@
             <div id="workCatalogProductsGrid" class="work-catalog-grid"></div>
           </div>
 
-          <!-- سلة تجهيز الفاتورة من الكتالوج -->
           <div class="work-cart-box">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
               <h3 style="margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--accent-gold-bright);">
@@ -1248,10 +1251,8 @@
           </div>
         </div>
 
-        <!-- عرض الفاتورة المستخرجة -->
         <div id="workInvoiceResult"></div>
 
-        <!-- سجل الزبناء والفواتير الخاص بالمتجر -->
         <div class="shop-details-panel" style="margin-top: 12px;">
           <h3 style="margin: 0 0 8px; font-size: 0.84rem; font-weight: 800; color: var(--accent-champagne);">
             سجل الزبناء والفواتير
@@ -1306,7 +1307,6 @@
             <select id="shopSelectorDropdown" class="glass-input" style="flex: 1; min-width: 170px; padding: 7px 10px; font-size: 0.75rem;" onchange="switchActiveShop(this.value)"></select>
           </div>
 
-          <!-- تفعيل خدمات المتجر الحالي: بيع المنتجات / التفعيلات والاشتراكات / كلاهما -->
           <div class="service-flags-row">
             <label><input type="checkbox" id="activeShopEnableSales" onchange="updateActiveShopServiceFlags()" /> بيع المنتجات (كتالوج + فاتورة)</label>
             <label><input type="checkbox" id="activeShopEnableActivations" onchange="updateActiveShopServiceFlags()" /> تفعيلات واشتراكات التطبيقات (Activation / Abonnement)</label>
@@ -1425,7 +1425,7 @@
     </section>
   </div>
 
-  <!-- نافذة إضافة متجر جديد: تحديد نوع العمل (منتجات / تفعيلات واشتراكات / كلاهما) ونهاية الصلاحية ورابط العمل -->
+  <!-- نافذة إضافة متجر جديد -->
   <div id="newShopSetupModal" class="modal-overlay" onclick="handleBackdropClose(event, 'newShopSetupModal')">
     <div class="modal-sheet" style="max-width: 460px;">
       <div class="modal-header">
@@ -1804,36 +1804,14 @@
       return baseSlides;
     }
 
-    function syncCopyrightFooter() {
+    function syncRoyalBrandHeaderAndFooter() {
+      const brandTitle = state.brandName || 'FAROUK LUXURY';
+      const headerBrandEl = document.getElementById('royalHeaderBrandTitle');
       const yearEl = document.getElementById('copyrightYearText');
       const brandEl = document.getElementById('copyrightBrandText');
+      if (headerBrandEl) headerBrandEl.textContent = brandTitle;
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-      if (brandEl) brandEl.textContent = state.brandName || 'FAROUK LUXURY';
-    }
-
-    function syncAdminCatalogShowcase() {
-      const box = document.getElementById('adminCatalogShowcaseBox');
-      if (!box) return;
-      if (pageMode === 'admin_services_view' && !isSecretUnlocked) {
-        const shop = getCurrentShop();
-        const ownerDigits = (state.ownerWhatsapp || ADMIN_OWNER_PHONE).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
-        const waNum = (shop && shop.whatsapp ? shop.whatsapp : ownerDigits).replace(/\D/g, '') || ownerDigits;
-        const displayName = (shop && shop.title) ? `${state.brandName} — ${shop.title}` : (state.brandName || 'FAROUK LUXURY');
-        const catalogUrl = buildModeUrl('services', 'admin_only');
-
-        document.getElementById('showcaseBrandNameText').textContent = displayName;
-        document.getElementById('showcaseWhatsappText').textContent = `WhatsApp: +${waNum}`;
-        document.getElementById('showcaseCatalogUrlText').textContent = catalogUrl;
-        document.getElementById('showcaseOpenCatalogLink').href = catalogUrl;
-        box.style.display = 'flex';
-      } else {
-        box.style.display = 'none';
-      }
-    }
-
-    function copyShowcaseCatalogUrl() {
-      const url = document.getElementById('showcaseCatalogUrlText')?.textContent || buildModeUrl('services', 'admin_only');
-      copySpecificUrl(url);
+      if (brandEl) brandEl.textContent = brandTitle;
     }
 
     function buildBundledHtmlWithCurrentData() {
@@ -2158,8 +2136,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(shopWorkLogs));
       } catch (_) {}
-      syncCopyrightFooter();
-      syncAdminCatalogShowcase();
+      syncRoyalBrandHeaderAndFooter();
       updateAllSummaries();
       updateShareModal();
     }
@@ -2224,8 +2201,7 @@
     }
 
     function applyVisibilityLayout() {
-      syncCopyrightFooter();
-      syncAdminCatalogShowcase();
+      syncRoyalBrandHeaderAndFooter();
 
       const shop = getCurrentShop();
       const servicesBanner = document.getElementById('publicServicesBannerBlock');
@@ -2329,12 +2305,6 @@
       startServiceBannerTimer();
     }
 
-    /* ============================================================
-       واجهة عمل التاجر / العميل (?client=...&work)
-       1) كتالوج منتجات بدون واتساب + إضافة/تعديل من الجهاز + تجهيز الفاتورة
-       2) مكان التفعيل والاشتراك (Activation / Abonnement)
-       3) إمكانية العمل في كلاهما معاً حسب اختيار المتجر
-    ============================================================ */
     function renderShopWorkInterface(shop) {
       document.title = `${shop.title} | إدارة العمل`;
       document.getElementById('workShopIdText').textContent = shop.id;
