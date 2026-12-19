@@ -1,1052 +1,1089 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجري الرسمي | متجر التطبيقات</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Font: Tajawal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجري الرسمي | My Official Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #01875f;
+      --primary-dark: #016849;
+      --primary-soft: rgba(1, 135, 95, 0.12);
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                    },
-                    colors: {
-                        play: {
-                            green: '#01875f',
-                            'green-hover': '#017351',
-                            'green-light': '#e6f3ef',
-                            text: '#202124',
-                            muted: '#5f6368',
-                            border: '#dadce0',
-                            surface: '#f8f9fa'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #f8f9fa;
-            color: #202124;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.96) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .modal-animate {
-            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes toastSlide {
-            from { opacity: 0; transform: translate(-50%, 16px); }
-            to { opacity: 1; transform: translate(-50%, 0); }
-        }
-        .toast-animate {
-            animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-    </style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+
+    .hidden { display: none !important; }
+    .bi-sub { display: block; font-size: 0.78em; font-weight: 600; opacity: 0.85; }
+    .bi-inline { font-size: 0.85em; opacity: 0.88; margin-inline-start: 4px; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #00b074);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.22);
+    }
+    .brand-title { font-size: 15px; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); display: block; }
+
+    .search-box {
+      flex: 1 1 210px;
+      max-width: 360px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .search-box input:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+    .btn.row-btn { flex-direction: row; gap: 5px; padding: 8px 13px; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-dark:hover { background: #1f2937; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    /* Compact Hero */
+    .hero {
+      background: linear-gradient(135deg, #06281e, var(--primary));
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 18px; font-weight: 800; margin-bottom: 2px; }
+    .hero p { color: rgba(255, 255, 255, 0.9); font-size: 12px; max-width: 640px; }
+    .badge-mode {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Compact Responsive Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: 0.18s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(1, 135, 95, 0.35); }
+    .card-top { display: flex; gap: 10px; align-items: center; }
+
+    .app-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #eef2f7;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-icon svg { width: 26px; height: 26px; }
+
+    .app-name { font-size: 14px; font-weight: 800; cursor: pointer; line-height: 1.2; }
+    .app-name:hover { color: var(--primary); }
+    .app-meta { font-size: 10.5px; color: var(--muted); display: flex; gap: 4px; flex-wrap: wrap; margin-top: 2px; }
+    .app-desc {
+      font-size: 11.5px;
+      color: #374151;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    /* Screenshots Gallery */
+    .shot-preview-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0;
+      display: grid;
+      place-items: center;
+    }
+    .shot-preview {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .shots-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .shot-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #f3f4f6;
+      transition: 0.15s;
+    }
+    .shot-thumb.active, .shot-thumb:hover { border-color: var(--primary); }
+    .install-banner {
+      background: var(--primary-soft);
+      border: 1px solid rgba(1, 135, 95, 0.25);
+      color: var(--primary-dark);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Login Gate */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 375px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+    .login-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 4px; text-align: center; }
+    .login-card p { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 16px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .error-msg {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h3 { font-size: 15.5px; font-weight: 800; }
+    .close-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 120;
+      background: #111827;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 8px 12px; }
+      .search-box { order: 3; flex: 1 1 100%; max-width: 100%; }
+      .hero { padding: 14px 16px; }
+      .hero h1 { font-size: 16px; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .card { padding: 11px; gap: 8px; }
+      .card-top { flex-direction: column; align-items: flex-start; gap: 7px; }
+      .app-icon { width: 44px; height: 44px; }
+      .app-name { font-size: 13px; }
+      .card-footer .btn { flex: 1 1 auto; }
+      .shots-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <!-- ===================== HEADER / NAVBAR ===================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-play-border shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+  <!-- 1) بوابة الدخول للإدارة (بدون إظهار بيانات الدخول) -->
+  <section id="adminLoginGate" class="login-wrap hidden">
+    <form id="loginForm" class="login-card">
+      <div class="brand-logo" style="margin: 0 auto 12px;">م</div>
+      <h2>بوابة دخول الإدارة <span class="bi-sub">Admin Login Gate</span></h2>
+      <p>متجري الرسمي • My Official Store</p>
+      <div id="loginError" class="error-msg hidden">بيانات الدخول غير صحيحة • Invalid credentials.</div>
+      <div class="field">
+        <label for="loginUser">اسم المستخدم • Username</label>
+        <input id="loginUser" type="text" required="" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="loginPass">كلمة المرور • Password</label>
+        <input id="loginPass" type="password" required="" autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px;">
+        دخول إلى الإدارة <span class="bi-sub">Sign In to Admin</span>
+      </button>
+    </form>
+  </section>
 
-                <!-- Logo & Store Title -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
-                    <div class="w-10 h-10 rounded-xl bg-play-green flex items-center justify-center shadow-md shadow-play-green/25 text-white shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h1 id="headerStoreName" class="text-lg sm:text-xl font-extrabold text-play-text leading-tight">متجري الرسمي</h1>
-                            <!-- Admin Badge (Hidden in Client Mode) -->
-                            <span id="adminBadge" class="hidden text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">
-                                وضع الإدارة
-                            </span>
-                        </div>
-                        <p id="headerSubtitle" class="text-[11px] font-medium text-play-muted">
-                            تنزيل التطبيقات الرسمية مباشرة وبأمان
-                        </p>
-                    </div>
-                </div>
+  <!-- 2) واجهة المتجر -->
+  <div id="storeShell" class="">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" id="brandLink">
+          <div class="brand-logo">م</div>
+          <div>
+            <span class="brand-title">متجري الرسمي • My Official Store</span>
+            <span class="brand-sub">متجر التطبيقات الموثوقة • Trusted App Store</span>
+          </div>
+        </a>
 
-                <!-- Search Bar (Desktop) -->
-                <div class="hidden md:flex flex-1 max-w-md mx-4">
-                    <div class="relative w-full">
-                        <input
-                            type="text"
-                            id="searchInputDesktop"
-                            placeholder="ابحث عن تطبيقات، ألعاب، أو أدوات..."
-                            class="w-full bg-gray-100 hover:bg-gray-200/70 focus:bg-white border border-transparent focus:border-play-green rounded-full py-2.5 pr-11 pl-4 text-sm outline-none transition-all"
-                            oninput="handleSearch(this.value)"
-                        >
-                        <i data-lucide="search" class="w-4 h-4 text-play-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    </div>
-                </div>
-
-                <!-- Admin Actions (COMPLETELY REMOVED / HIDDEN in Client Mode) -->
-                <div id="adminControlsBar" class="hidden items-center gap-2">
-                    <button
-                        onclick="openAddAppModal()"
-                        class="flex items-center gap-1.5 bg-play-green-light hover:bg-play-green text-play-green hover:text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-full transition-all active:scale-95"
-                    >
-                        <i data-lucide="plus" class="w-4 h-4"></i>
-                        <span>إضافة تطبيق</span>
-                    </button>
-                    <button
-                        onclick="openClientLinkModal()"
-                        class="flex items-center gap-1.5 bg-play-green hover:bg-play-green-hover text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-full shadow-md shadow-play-green/25 transition-all active:scale-95"
-                    >
-                        <i data-lucide="link-2" class="w-4 h-4"></i>
-                        <span>توليد رابط العميل</span>
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- Mobile Search Bar -->
-            <div class="md:hidden pb-3">
-                <div class="relative w-full">
-                    <input
-                        type="text"
-                        id="searchInputMobile"
-                        placeholder="ابحث عن تطبيق أو لعبة..."
-                        class="w-full bg-gray-100 focus:bg-white border border-transparent focus:border-play-green rounded-full py-2.5 pr-10 pl-4 text-sm outline-none transition-all"
-                        oninput="handleSearch(this.value)"
-                    >
-                    <i data-lucide="search" class="w-4 h-4 text-play-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                </div>
-            </div>
-
-            <!-- Category Filter Chips -->
-            <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1">
-                <!-- Populated dynamically -->
-            </div>
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="ابحث عن تطبيق أو فئة • Search app or category...">
         </div>
+
+        <div id="adminToolbar" class="admin-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="btnAddApp">+ إضافة <span class="bi-sub">+ Add App</span></button>
+          <button type="button" class="btn btn-dark btn-sm" id="btnCopyFullCode">نسخ الكود (GitHub) <span class="bi-sub">Copy Full Code</span></button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnGenClientLink">رابط العميل <span class="bi-sub">Client Link</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnChangePass">كلمة المرور <span class="bi-sub">Password</span></button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnResetDefaults">استعادة <span class="bi-sub">Reset</span></button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnLogout">خروج <span class="bi-sub">Logout</span></button>
+        </div>
+      </div>
     </header>
 
-    <!-- ===================== MAIN CONTENT ===================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1>حمّل أحدث التطبيقات الرسمية بأمان • Download Official Apps Safely</h1>
+          <p>اضغط على «تحميل / Download» لعرض تفاصيل التطبيق وصوره، ثم أكمل التثبيت • View details &amp; screenshots before installing.</p>
+        </div>
+        <span class="badge-mode" id="modeBadge">لوحة الإدارة <span class="bi-sub">Admin Panel</span></span>
+      </section>
 
-        <!-- Section Heading -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="categories" id="categoriesBar">
+        <button type="button" class="chip active" data-cat="الكل • All">الكل • All</button>
+      
+        <button type="button" class="chip " data-cat="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</button>
+      </div>
+      <div class="grid" id="appsGrid">
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon"><img src="https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp" alt="TOD PLAYER • مشغل تود" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+                <span style="display:none;width:100%;height:100%;place-items:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M8 12h8M12 8v8"></path></svg></span></div>
             <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-play-text flex items-center gap-2">
-                    <span id="sectionTitle">جميع التطبيقات</span>
-                    <span id="appsCountBadge" class="text-xs font-bold bg-play-green-light text-play-green px-2.5 py-1 rounded-full">0</span>
-                </h2>
-                <p id="sectionHint" class="text-sm text-play-muted mt-0.5">تطبيقات موثوقة وجاهزة للتثبيت المباشر</p>
-            </div>
-        </div>
-
-        <!-- Apps Grid -->
-        <section id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-            <!-- Populated dynamically -->
-        </section>
-
-        <!-- Empty State -->
-        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center bg-white rounded-3xl border border-dashed border-gray-300">
-            <div class="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400 mb-4">
-                <i data-lucide="package-search" class="w-8 h-8"></i>
-            </div>
-            <h3 class="text-lg font-bold text-play-text">لا توجد تطبيقات مطابقة</h3>
-            <p class="text-sm text-play-muted mt-1 max-w-sm">جرب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً من الأعلى.</p>
-            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-play-green text-white text-sm font-bold rounded-full hover:bg-play-green-hover transition-colors">
-                عرض كل التطبيقات
-            </button>
-        </div>
-    </main>
-
-    <!-- ===================== FOOTER ===================== -->
-    <footer class="bg-white border-t border-play-border mt-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-play-muted">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-play-text" id="footerStoreName">متجري الرسمي</span>
+              <div class="app-name" data-detail="tod-player" data-from-download="0">TOD PLAYER • مشغل تود</div>
+              <div class="app-meta">
+                <span>ترفيه ورياضة • Entertainment &amp; Sports</span>
                 <span>•</span>
-                <span>جميع الحقوق محفوظة © 2026</span>
+                <span>v3.4.0</span>
+                <span>•</span>
+                <span>58 MB</span>
+              </div>
             </div>
-            <div id="footerRightText" class="flex items-center gap-1.5 text-xs font-semibold text-play-green">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                <span>المتجر الرسمي للعملاء - روابط تحميل مباشرة وآمنة</span>
-            </div>
-        </div>
-    </footer>
+          </div>
+          <p class="app-desc">مشغل TOD الرسمي لمشاهدة المباريات والأفلام والمسلسلات • Official TOD player for live sports, movies &amp; series.</p>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary btn-sm" data-detail="tod-player" data-from-download="1">تحميل <span class="bi-sub">Download</span></button>
+            <button type="button" class="btn btn-outline btn-sm" data-detail="tod-player" data-from-download="0">التفاصيل <span class="bi-sub">Details</span></button>
+            
+              <button type="button" class="btn btn-soft btn-sm" data-edit="tod-player">تعديل <span class="bi-sub">Edit</span></button>
+              <button type="button" class="btn btn-danger btn-sm" data-del="tod-player">حذف <span class="bi-sub">Delete</span></button>
+            
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
 
-    <!-- ===================== MODAL: APP DETAILS ===================== -->
-    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
-        <div class="modal-animate bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white z-10">
-                <h3 class="font-bold text-base text-play-text">تفاصيل التطبيق</h3>
-                <button onclick="closeModal('detailsModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+  <!-- نافذة تفاصيل التطبيق + الصور + إكمال التثبيت -->
+  <div id="detailsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">تفاصيل خرائط جوجل • Google Maps <span class="bi-inline">• Details</span></h3>
+        <button type="button" class="close-btn" data-close="detailsModal">×</button>
+      </div>
+      <div id="detailBody">
+        
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+          <div class="app-icon" style="width:56px;height:56px;"><svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M8 12h8M12 8v8"></path></svg></div>
+          <div>
+            <div style="font-weight:800;font-size:15.5px;">خرائط جوجل • Google Maps</div>
+            <div style="color:var(--muted);font-size:11.5px;">
+              خرائط وتنقل • Maps &amp; Navigation • v11.150 • 88 MB • 67,500 تنزيل / downloads
             </div>
-            <div id="detailsModalContent" class="p-6 overflow-y-auto space-y-6">
-                <!-- Populated dynamically -->
-            </div>
+          </div>
         </div>
+        <p style="color:#374151;font-size:13px;margin-bottom:8px;">ملاحة فورية وخرائط • Real-time navigation &amp; traffic.</p>
+        
+      </div>
+      <div class="modal-footer" id="detailFooter">
+        <button type="button" class="btn btn-outline row-btn" data-close="detailsModal">إغلاق • Close</button>
+        <a class="btn btn-primary row-btn" id="confirmInstallBtn" href="https://maps.google.com/" target="_blank" rel="noopener">
+          متابعة التحميل والتثبيت • Continue Install
+        </a>
+      </div>
     </div>
+  </div>
 
-    <!-- ===================== MODAL: ADD / EDIT APP (ADMIN ONLY) ===================== -->
-    <div id="appFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
-        <div class="modal-animate bg-white w-full max-w-xl max-h-[92vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white sticky top-0 z-10">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-play-green-light text-play-green flex items-center justify-center">
-                        <i data-lucide="app-window" class="w-5 h-5"></i>
-                    </div>
-                    <h3 id="appFormTitle" class="font-extrabold text-lg text-play-text">إضافة تطبيق جديد</h3>
-                </div>
-                <button onclick="closeModal('appFormModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <form id="appForm" onsubmit="handleAppFormSubmit(event)" class="p-6 overflow-y-auto space-y-4">
-                <input type="hidden" id="editAppId">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-play-text mb-1.5">اسم التطبيق *</label>
-                        <input type="text" id="fieldName" required placeholder="مثال: مهامي اليومية" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-play-text mb-1.5">اسم المطور *</label>
-                        <input type="text" id="fieldDeveloper" required placeholder="مثال: استوديو الإبداع" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-play-text mb-1.5">التصنيف *</label>
-                        <select id="fieldCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm bg-white">
-                            <option value="إنتاجية">إنتاجية</option>
-                            <option value="ألعاب">ألعاب</option>
-                            <option value="تسوق">تسوق</option>
-                            <option value="أدوات">أدوات</option>
-                            <option value="تواصل">تواصل</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-play-text mb-1.5">الإصدار *</label>
-                        <input type="text" id="fieldVersion" required value="1.0.0" placeholder="1.0.0" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-play-text mb-1.5">الحجم *</label>
-                        <input type="text" id="fieldSize" required placeholder="24 MB" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-play-text mb-1.5">رابط أيقونة (URL) أو إيموجي (مثال: 🚀)</label>
-                    <input type="text" id="fieldIcon" placeholder="📱 أو https://example.com/icon.png" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm text-left">
-                    <p class="text-[11px] text-play-muted mt-1">يمكنك وضع إيموجي واحد أو رابط صورة مباشرة للأيقونة.</p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-play-text mb-1.5">رابط التنزيل المباشر (APK URL) *</label>
-                    <input type="url" id="fieldDownloadUrl" required placeholder="https://example.com/app.apk" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm text-left">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-play-text mb-1.5">وصف التطبيق *</label>
-                    <textarea id="fieldDescription" required rows="3" placeholder="اكتب وصفاً مختصراً وواضحاً لمميزات التطبيق..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm resize-none"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center gap-3">
-                    <button type="submit" id="appFormSubmitBtn" class="flex-1 bg-play-green hover:bg-play-green-hover text-white font-bold py-3 rounded-xl shadow-md shadow-play-green/20 transition-all active:scale-[0.98]">
-                        حفظ التطبيق
-                    </button>
-                    <button type="button" onclick="closeModal('appFormModal')" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-xl transition-colors">
-                        إلغاء
-                    </button>
-                </div>
-            </form>
+  <!-- نافذة إضافة / تعديل تطبيق (للإدارة فقط) -->
+  <div id="appFormModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="appFormTitle">تعديل تطبيق <span class="bi-inline">• Edit App</span></h3>
+        <button type="button" class="close-btn" data-close="appFormModal">×</button>
+      </div>
+      <form id="appForm">
+        <input type="hidden" id="appId" value="youtube">
+        <div class="field">
+          <label for="appName">اسم التطبيق • App Name</label>
+          <input id="appName" type="text" required="">
         </div>
-    </div>
-
-    <!-- ===================== MODAL: GENERATE CLIENT LINK (ADMIN ONLY) ===================== -->
-    <div id="clientLinkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
-        <div class="modal-animate bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-play-green-light text-play-green flex items-center justify-center">
-                        <i data-lucide="share-2" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-extrabold text-lg text-play-text leading-tight">توليد رابط العميل</h3>
-                        <p class="text-[11px] text-play-muted">رابط نظيف للعملاء بدون أي أزرار إدارة أو إضافة</p>
-                    </div>
-                </div>
-                <button onclick="closeModal('clientLinkModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 space-y-5 overflow-y-auto max-h-[80vh]">
-                <!-- Encoded Link (Works on ANY device) -->
-                <div class="space-y-2">
-                    <label class="flex items-center justify-between text-xs font-bold text-play-text">
-                        <span>1. رابط العميل الشامل (يعمل على أي جهاز بدون سيرفر)</span>
-                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">موصى به للمشاركة</span>
-                    </label>
-                    <div class="flex items-center gap-2">
-                        <input
-                            type="text"
-                            id="encodedClientUrlInput"
-                            readonly
-                            dir="ltr"
-                            class="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 outline-none select-all"
-                        >
-                        <button
-                            onclick="copyTextById('encodedClientUrlInput', 'تم نسخ رابط العميل الشامل بنجاح!')"
-                            class="shrink-0 flex items-center gap-1.5 bg-play-green hover:bg-play-green-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all active:scale-95"
-                        >
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                            <span>نسخ</span>
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-play-muted leading-relaxed">
-                        يحتوي هذا الرابط على قائمة تطبيقاتك الحالية مشفّرة بأمان داخل <code class="bg-gray-100 px-1 rounded">#client=</code> بحيث تظهر للعميل فوراً حتى لو فتحه من هاتف آخر.
-                    </p>
-                </div>
-
-                <!-- Direct Same-Browser Link -->
-                <div class="space-y-2 pt-3 border-t border-gray-100">
-                    <label class="block text-xs font-bold text-play-text">
-                        2. رابط العميل المباشر (للمعاينة السريعة على نفس المتصفح)
-                    </label>
-                    <div class="flex items-center gap-2">
-                        <input
-                            type="text"
-                            id="directClientUrlInput"
-                            readonly
-                            dir="ltr"
-                            class="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 outline-none select-all"
-                        >
-                        <button
-                            onclick="copyTextById('directClientUrlInput', 'تم نسخ الرابط المباشر بنجاح!')"
-                            class="shrink-0 flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-play-text text-xs font-bold px-4 py-2.5 rounded-xl transition-all"
-                        >
-                            <i data-lucide="copy" class="w-4 h-4"></i>
-                            <span>نسخ الرابط</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Preview as Client Button -->
-                <div class="pt-3 flex items-center gap-3">
-                    <a
-                        id="previewClientLinkBtn"
-                        href="#"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex-1 flex items-center justify-center gap-2 bg-[#202124] hover:bg-black text-white font-bold py-3 rounded-xl transition-all active:scale-[0.98]"
-                    >
-                        <i data-lucide="external-link" class="w-4 h-4"></i>
-                        <span>معاينة كعميل في تبويب جديد</span>
-                    </a>
-                    <button
-                        onclick="closeModal('clientLinkModal')"
-                        class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-xl transition-colors"
-                    >
-                        إغلاق
-                    </button>
-                </div>
-            </div>
+        <div class="field">
+          <label for="appCategory">الفئة • Category</label>
+          <select id="appCategory">
+            <option value="ترفيه ورياضة • Entertainment &amp; Sports">ترفيه ورياضة • Entertainment &amp; Sports</option>
+            <option value="تواصل اجتماعي • Social">تواصل اجتماعي • Social</option>
+            <option value="فيديو وموسيقى • Media">فيديو وموسيقى • Media</option>
+            <option value="خرائط وتنقل • Maps &amp; Navigation">خرائط وتنقل • Maps &amp; Navigation</option>
+            <option value="أدوات • Tools">أدوات • Tools</option>
+          </select>
         </div>
+        <div class="field">
+          <label for="appVersion">الإصدار • Version</label>
+          <input id="appVersion" type="text" value="1.0.0" required="">
+        </div>
+        <div class="field">
+          <label for="appSize">الحجم • Size</label>
+          <input id="appSize" type="text" value="45 MB" required="">
+        </div>
+        <div class="field">
+          <label for="appIconUrl">رابط الأيقونة • Icon URL</label>
+          <input id="appIconUrl" type="url" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="appScreenshots">روابط الصور • Screenshots (comma separated)</label>
+          <textarea id="appScreenshots" rows="2" placeholder="https://..., https://..."></textarea>
+        </div>
+        <div class="field">
+          <label for="appUrl">رابط التحميل • Download URL</label>
+          <input id="appUrl" type="url" required="" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="appDesc">الوصف • Description</label>
+          <textarea id="appDesc" rows="3" required=""></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline row-btn" data-close="appFormModal">إلغاء • Cancel</button>
+          <button type="submit" class="btn btn-primary row-btn">حفظ • Save</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- ===================== MODAL: DELETE CONFIRMATION (ADMIN ONLY) ===================== -->
-    <div id="deleteConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
-        <div class="modal-animate bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
-                <i data-lucide="trash-2" class="w-7 h-7"></i>
-            </div>
+  <!-- نافذة رابط العميل القصير النظيف -->
+  <div id="clientLinkModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>رابط العميل القصير • Clean Client Link</h3>
+        <button type="button" class="close-btn" data-close="clientLinkModal">×</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        يفتح المتجر مباشرة بدون بوابة دخول أو أزرار حذف • Opens directly with no login gate or delete buttons.
+        بعد التعديل استخدم <strong>نسخ الكود (GitHub)</strong> والصقه في مستودعك.
+      </p>
+      <div class="field">
+        <label for="generatedClientUrl">رابط العميل • Client URL</label>
+        <input id="generatedClientUrl" type="text" readonly="">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline row-btn" id="btnPreviewClient">معاينة • Preview</button>
+        <button type="button" class="btn btn-primary row-btn" id="btnCopyClientUrl">نسخ الرابط • Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تغيير كلمة المرور (للإدارة فقط) -->
+  <div id="passModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تغيير كلمة المرور • Change Password</h3>
+        <button type="button" class="close-btn" data-close="passModal">×</button>
+      </div>
+      <form id="passForm">
+        <div class="field">
+          <label for="newPass">كلمة المرور الجديدة • New Password</label>
+          <input id="newPass" type="password" required="" minlength="4">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline row-btn" data-close="passModal">إلغاء • Cancel</button>
+          <button type="submit" class="btn btn-primary row-btn">تحديث • Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">تم حذف التطبيق • App deleted</div>
+
+  <script>
+    const FALLBACK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h8M12 8v8"/></svg>`;
+
+    const TOD_PLAYER_SCREENSHOTS = [
+      'https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp',
+      'https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp'
+    ];
+
+    /*__DEFAULT_APPS_START__*/
+    const DEFAULT_APPS = [
+  {
+    "id": "tod-player",
+    "name": "TOD PLAYER • مشغل تود",
+    "category": "ترفيه ورياضة • Entertainment & Sports",
+    "version": "3.4.0",
+    "size": "58 MB",
+    "downloads": 18420,
+    "iconUrl": "https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp",
+    "screenshots": [
+      "https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp",
+      "https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp"
+    ],
+    "svgIcon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#01875f\" stroke-width=\"2\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><path d=\"M8 12h8M12 8v8\"/></svg>",
+    "downloadUrl": "https://www.tod.tv/",
+    "description": "مشغل TOD الرسمي لمشاهدة المباريات والأفلام والمسلسلات • Official TOD player for live sports, movies & series."
+  }
+];
+    /*__DEFAULT_APPS_END__*/
+
+    const STORAGE_APPS_KEY = 'farouk_official_store_apps_bi_v1';
+    const STORAGE_AUTH_KEY = 'farouk_official_store_auth_v1';
+    const SESSION_KEY = 'farouk_official_store_session_v1';
+
+    let state = {
+      apps: [],
+      category: 'الكل • All',
+      search: '',
+      isClientMode: false,
+      isAuthenticated: false,
+      editingId: null
+    };
+
+    function getAuthCreds() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null');
+      return saved || { user: 'admin', pass: '1234' };
+    }
+
+    function loadApps() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY) || 'null');
+      if (Array.isArray(saved) && saved.length) return saved;
+      localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(DEFAULT_APPS));
+      return structuredClone(DEFAULT_APPS);
+    }
+
+    function saveApps() {
+      localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(state.apps));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function renderIconHtml(app) {
+      if (app.iconUrl && app.iconUrl.trim()) {
+        return `<img src="${app.iconUrl}" alt="${app.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+                <span style="display:none;width:100%;height:100%;place-items:center;">${app.svgIcon || FALLBACK_SVG}</span>`;
+      }
+      return app.svgIcon || FALLBACK_SVG;
+    }
+
+    function detectMode() {
+      const params = new URLSearchParams(location.search);
+      const hash = (location.hash || '').toLowerCase();
+
+      if (params.get('mode') === 'client' || hash === '#store' || hash === '#client') {
+        state.isClientMode = true;
+        state.apps = structuredClone(DEFAULT_APPS);
+        return;
+      }
+
+      state.isClientMode = false;
+      state.apps = loadApps();
+      state.isAuthenticated = sessionStorage.getItem(SESSION_KEY) === '1';
+    }
+
+    function applyLayout() {
+      const loginGate = document.getElementById('adminLoginGate');
+      const shell = document.getElementById('storeShell');
+      const toolbar = document.getElementById('adminToolbar');
+      const badge = document.getElementById('modeBadge');
+
+      if (state.isClientMode) {
+        loginGate.classList.add('hidden');
+        shell.classList.remove('hidden');
+        toolbar.classList.add('hidden');
+        badge.innerHTML = 'نسخة العملاء <span class="bi-sub">Client Mode</span>';
+        return;
+      }
+
+      if (!state.isAuthenticated) {
+        loginGate.classList.remove('hidden');
+        shell.classList.add('hidden');
+        return;
+      }
+
+      loginGate.classList.add('hidden');
+      shell.classList.remove('hidden');
+      toolbar.classList.remove('hidden');
+      badge.innerHTML = 'لوحة الإدارة <span class="bi-sub">Admin Panel</span>';
+    }
+
+    function renderCategories() {
+      const cats = ['الكل • All', ...new Set(state.apps.map((a) => a.category))];
+      const bar = document.getElementById('categoriesBar');
+      bar.innerHTML = cats.map((c) => `
+        <button type="button" class="chip ${state.category === c ? 'active' : ''}" data-cat="${c}">${c}</button>
+      `).join('');
+
+      bar.querySelectorAll('.chip').forEach((btn) => {
+        btn.onclick = () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderApps();
+        };
+      });
+    }
+
+    function renderApps() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.apps.filter((app) => {
+        const matchCat = state.category === 'الكل • All' || app.category === state.category;
+        const matchSearch = !q ||
+          app.name.toLowerCase().includes(q) ||
+          app.category.toLowerCase().includes(q) ||
+          app.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById('appsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--muted);">لا توجد تطبيقات مطابقة • No matching apps.</p>`;
+        return;
+      }
+
+      const showAdminControls = !state.isClientMode && state.isAuthenticated;
+
+      grid.innerHTML = filtered.map((app) => `
+        <article class="card">
+          <div class="card-top">
+            <div class="app-icon">${renderIconHtml(app)}</div>
             <div>
-                <h3 class="text-lg font-extrabold text-play-text">حذف التطبيق؟</h3>
-                <p id="deleteAppMessage" class="text-sm text-play-muted mt-1">هل أنت متأكد من حذف هذا التطبيق نهائياً؟</p>
+              <div class="app-name" data-detail="${app.id}" data-from-download="0">${app.name}</div>
+              <div class="app-meta">
+                <span>${app.category}</span>
+                <span>•</span>
+                <span>v${app.version}</span>
+                <span>•</span>
+                <span>${app.size}</span>
+              </div>
             </div>
-            <div class="flex items-center gap-3 pt-2">
-                <button id="confirmDeleteBtn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition-colors">
-                    نعم، احذف
-                </button>
-                <button onclick="closeModal('deleteConfirmModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-play-text font-bold py-2.5 rounded-xl transition-colors">
-                    إلغاء
-                </button>
-            </div>
-        </div>
-    </div>
+          </div>
+          <p class="app-desc">${app.description}</p>
+          <div class="card-footer">
+            <button type="button" class="btn btn-primary btn-sm" data-detail="${app.id}" data-from-download="1">تحميل <span class="bi-sub">Download</span></button>
+            <button type="button" class="btn btn-outline btn-sm" data-detail="${app.id}" data-from-download="0">التفاصيل <span class="bi-sub">Details</span></button>
+            ${showAdminControls ? `
+              <button type="button" class="btn btn-soft btn-sm" data-edit="${app.id}">تعديل <span class="bi-sub">Edit</span></button>
+              <button type="button" class="btn btn-danger btn-sm" data-del="${app.id}">حذف <span class="bi-sub">Delete</span></button>
+            ` : ''}
+          </div>
+        </article>
+      `).join('');
 
-    <!-- ===================== TOAST NOTIFICATION ===================== -->
-    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none hidden">
-        <div class="toast-animate flex items-center gap-2.5 bg-[#202124] text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl">
-            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
-            <span id="toastMessage">تمت العملية بنجاح</span>
-        </div>
-    </div>
+      grid.querySelectorAll('[data-detail]').forEach((el) => {
+        el.onclick = () => openDetails(el.dataset.detail, el.dataset.fromDownload === '1');
+      });
 
-    <script>
-        /* ===================== CONSTANTS & STATE ===================== */
-        const STORAGE_KEY = 'official_store_apps_v2';
-        const STORE_NAME = 'متجري الرسمي';
-        const CATEGORIES = ['الكل', 'إنتاجية', 'ألعاب', 'تسوق', 'أدوات', 'تواصل'];
-
-        const DEFAULT_APPS = [
-            {
-                id: 'app-1',
-                name: 'مهامي برو',
-                developer: 'تطوير العرب الرقمي',
-                category: 'إنتاجية',
-                version: '3.4.1',
-                size: '18 MB',
-                rating: 4.9,
-                downloads: '45K+',
-                icon: '📋',
-                downloadUrl: 'https://example.com/downloads/mahami-pro.apk',
-                description: 'تطبيقك الشامل لإدارة المهام اليومية وتنظيم الوقت بتقنية بومودورو. يدعم التنبيهات الذكية والمزامنة السحابية والوضع الليلي المريح للعين.'
-            },
-            {
-                id: 'app-2',
-                name: 'فرسان الصحراء 3D',
-                developer: 'استوديو رمال للألعاب',
-                category: 'ألعاب',
-                version: '2.1.0',
-                size: '145 MB',
-                rating: 4.8,
-                downloads: '120K+',
-                icon: '🏎️',
-                downloadUrl: 'https://example.com/downloads/desert-knights.apk',
-                description: 'لعبة سباق ومغامرات ثلاثية الأبعاد تدور أحداثها في قلب الصحراء العربية مع مركبات قابلة للتخصيص وتحديات جماعية مباشرة.'
-            },
-            {
-                id: 'app-3',
-                name: 'سوق إكسبرس',
-                developer: 'مجموعة التجارة الحديثة',
-                category: 'تسوق',
-                version: '2.9.0',
-                size: '29 MB',
-                rating: 4.7,
-                downloads: '95K+',
-                icon: '🛍️',
-                downloadUrl: 'https://example.com/downloads/souq-express.apk',
-                description: 'تجربة تسوق سريعة وممتعة مع توصيل فوري لباب منزلك. تصفح آلاف المنتجات الأصلية مع عروض يومية حصرية وخيارات دفع آمنة.'
-            },
-            {
-                id: 'app-4',
-                name: 'ماسح المستندات السريع',
-                developer: 'حلول ذكية للبرمجيات',
-                category: 'أدوات',
-                version: '1.8.2',
-                size: '22 MB',
-                rating: 4.9,
-                downloads: '68K+',
-                icon: '📄',
-                downloadUrl: 'https://example.com/downloads/fast-scanner.apk',
-                description: 'حوّل كاميرا هاتفك إلى ماسح ضوئي احترافي للمستندات والفواتير مع دعم استخراج النص العربي (OCR) والتصدير بصيغة PDF.'
-            }
-        ];
-
-        let isClientMode = false;
-        let apps = [];
-        let selectedCategory = 'الكل';
-        let searchQuery = '';
-        let pendingDeleteId = null;
-        let toastTimer = null;
-
-        /* ===================== UTF-8 SAFE BASE64 HELPERS ===================== */
-        function encodeDataUTF8(obj) {
-            const jsonStr = JSON.stringify(obj);
-            return btoa(unescape(encodeURIComponent(jsonStr)));
-        }
-
-        function decodeDataUTF8(base64Str) {
-            const jsonStr = decodeURIComponent(escape(atob(base64Str)));
-            return JSON.parse(jsonStr);
-        }
-
-        /* ===================== MODE DETECTION & INITIALIZATION ===================== */
-        function detectModeAndLoad() {
-            const hash = window.location.hash || '';
-            const params = new URLSearchParams(window.location.search);
-
-            if (hash.startsWith('#client=')) {
-                isClientMode = true;
-                const encodedPayload = hash.slice('#client='.length);
-                try {
-                    const payload = decodeDataUTF8(encodedPayload);
-                    if (payload && Array.isArray(payload.apps)) {
-                        apps = payload.apps;
-                        if (payload.storeName) {
-                            document.getElementById('headerStoreName').textContent = payload.storeName;
-                            document.getElementById('footerStoreName').textContent = payload.storeName;
-                            document.title = `${payload.storeName} | متجر التطبيقات`;
-                        }
-                    } else if (Array.isArray(payload)) {
-                        apps = payload;
-                    } else {
-                        apps = loadFromLocalStorage();
-                    }
-                } catch (err) {
-                    console.error('Failed to decode #client= payload:', err);
-                    apps = loadFromLocalStorage();
-                    showToast('تعذر قراءة الرابط المشفّر، تم عرض القائمة الافتراضية', 'info');
-                }
-            } else if (params.get('mode') === 'client') {
-                isClientMode = true;
-                apps = loadFromLocalStorage();
-            } else {
-                isClientMode = false;
-                apps = loadFromLocalStorage();
-            }
-
-            applyModeUI();
-            renderCategoryChips();
-            renderAppsGrid();
-            lucide.createIcons();
-        }
-
-        function loadFromLocalStorage() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
-                }
-            } catch (e) {
-                console.error('localStorage read error:', e);
-            }
-            // Pre-populate default apps on first visit
-            saveToLocalStorage(DEFAULT_APPS);
-            return [...DEFAULT_APPS];
-        }
-
-        function saveToLocalStorage(list) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-            } catch (e) {
-                console.error('localStorage write error:', e);
-            }
-        }
-
-        function applyModeUI() {
-            const adminBadge = document.getElementById('adminBadge');
-            const adminControlsBar = document.getElementById('adminControlsBar');
-            const headerSubtitle = document.getElementById('headerSubtitle');
-            const sectionHint = document.getElementById('sectionHint');
-            const footerRightText = document.getElementById('footerRightText');
-
-            if (isClientMode) {
-                // Completely hide all Admin UI in Client Mode
-                adminBadge.classList.add('hidden');
-                adminControlsBar.classList.add('hidden');
-                adminControlsBar.classList.remove('flex');
-                headerSubtitle.textContent = 'المتجر الرسمي • تنزيل مباشر وآمن للعملاء';
-                sectionHint.textContent = 'اضغط على أي تطبيق لعرض التفاصيل والتنزيل المباشر';
-                footerRightText.innerHTML = `
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>المتجر الرسمي للعملاء - روابط تحميل مباشرة وآمنة</span>
-                `;
-            } else {
-                // Show Admin UI in Admin Mode
-                adminBadge.classList.remove('hidden');
-                adminControlsBar.classList.remove('hidden');
-                adminControlsBar.classList.add('flex');
-                headerSubtitle.textContent = 'أضف تطبيقاتك ثم اضغط "توليد رابط العميل" للمشاركة';
-                sectionHint.textContent = 'يمكنك تعديل أو حذف التطبيقات ثم مشاركة رابط العميل النظيف';
-                footerRightText.innerHTML = `
-                    <i data-lucide="settings" class="w-4 h-4"></i>
-                    <span>لوحة الإدارة المحلية (البيانات محفوظة في متصفحك)</span>
-                `;
-            }
-        }
-
-        /* ===================== RENDERING ===================== */
-        function renderIconHTML(iconValue, name, sizeClass = 'w-16 h-16', textClass = 'text-3xl') {
-            const val = (iconValue || '').trim();
-            const isUrl = /^https?:\/\//i.test(val);
-            if (isUrl) {
-                const fallbackWord = encodeURIComponent((name || 'تطبيق').trim().split(' ')[0]);
-                return `
-                    <img
-                        src="${val}"
-                        alt="${escapeHtml(name)}"
-                        onerror="this.src='https://placehold.co/160x160/01875f/ffffff?text=${fallbackWord}'"
-                        class="${sizeClass} rounded-2xl object-cover shadow-sm border border-gray-100 bg-gray-50 shrink-0"
-                    >
-                `;
-            }
-            const emoji = val || '📱';
-            return `
-                <div class="${sizeClass} rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200/70 flex items-center justify-center ${textClass} shadow-sm shrink-0">
-                    ${escapeHtml(emoji)}
-                </div>
-            `;
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function renderCategoryChips() {
-            const container = document.getElementById('categoryChips');
-            container.innerHTML = CATEGORIES.map(cat => {
-                const active = selectedCategory === cat;
-                return `
-                    <button
-                        onclick="selectCategory('${cat}')"
-                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition-all ${
-                            active
-                                ? 'bg-play-green text-white shadow-sm shadow-play-green/30'
-                                : 'bg-white border border-play-border text-play-muted hover:bg-gray-50 hover:text-play-text'
-                        }"
-                    >
-                        ${cat}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function renderAppsGrid() {
-            const grid = document.getElementById('appsGrid');
-            const emptyState = document.getElementById('emptyState');
-            const sectionTitle = document.getElementById('sectionTitle');
-            const countBadge = document.getElementById('appsCountBadge');
-
-            const filtered = apps.filter(app => {
-                const matchCat = selectedCategory === 'الكل' || app.category === selectedCategory;
-                const q = searchQuery.trim().toLowerCase();
-                const matchSearch = !q ||
-                    (app.name || '').toLowerCase().includes(q) ||
-                    (app.developer || '').toLowerCase().includes(q) ||
-                    (app.description || '').toLowerCase().includes(q);
-                return matchCat && matchSearch;
-            });
-
-            sectionTitle.textContent = selectedCategory === 'الكل' ? 'جميع التطبيقات' : `تصنيف: ${selectedCategory}`;
-            countBadge.textContent = filtered.length;
-
-            if (filtered.length === 0) {
-                grid.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                emptyState.classList.add('flex');
-                return;
-            }
-
-            grid.classList.remove('hidden');
-            emptyState.classList.add('hidden');
-            emptyState.classList.remove('flex');
-
-            grid.innerHTML = filtered.map(app => `
-                <article
-                    onclick="openDetailsModal('${app.id}')"
-                    class="group relative bg-white rounded-2xl border border-gray-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-play-green/40 transition-all cursor-pointer flex flex-col justify-between gap-4"
-                >
-                    ${!isClientMode ? `
-                        <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
-                            <button
-                                onclick="openEditAppModal('${app.id}', event)"
-                                title="تعديل التطبيق"
-                                class="w-8 h-8 rounded-full bg-gray-100 hover:bg-emerald-100 text-gray-600 hover:text-play-green flex items-center justify-center transition-colors"
-                            >
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button
-                                onclick="promptDeleteApp('${app.id}', event)"
-                                title="حذف التطبيق"
-                                class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition-colors"
-                            >
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    ` : ''}
-
-                    <div class="flex items-start gap-4">
-                        ${renderIconHTML(app.icon, app.name, 'w-16 h-16', 'text-3xl')}
-                        <div class="min-w-0 flex-1 ${!isClientMode ? 'pl-16' : ''}">
-                            <h3 class="font-extrabold text-play-text text-base truncate group-hover:text-play-green transition-colors">
-                                ${escapeHtml(app.name)}
-                            </h3>
-                            <p class="text-xs font-medium text-play-muted truncate mt-0.5">${escapeHtml(app.developer)}</p>
-                            <div class="flex flex-wrap items-center gap-2 mt-2">
-                                <span class="text-[11px] font-bold bg-gray-100 text-play-text px-2 py-0.5 rounded-md">
-                                    ${escapeHtml(app.category)}
-                                </span>
-                                <span class="flex items-center gap-0.5 text-xs font-bold text-play-text">
-                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
-                                    ${app.rating || 4.8}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="text-xs text-play-muted line-clamp-2 leading-relaxed">
-                        ${escapeHtml(app.description)}
-                    </p>
-
-                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
-                        <div class="flex items-center gap-3 text-[11px] font-semibold text-play-muted">
-                            <span class="flex items-center gap-1">
-                                <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
-                                ${escapeHtml(app.size)}
-                            </span>
-                            <span class="flex items-center gap-1">
-                                <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
-                                ${escapeHtml(app.downloads || '1K+')}
-                            </span>
-                        </div>
-
-                        <a
-                            href="${escapeHtml(app.downloadUrl)}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onclick="event.stopPropagation(); showToast('جارٍ فتح رابط تنزيل ${escapeHtml(app.name)}...');"
-                            class="flex items-center gap-1.5 bg-play-green-light hover:bg-play-green text-play-green hover:text-white text-xs font-extrabold px-4 py-2 rounded-full transition-all active:scale-95"
-                        >
-                            <span>تثبيت</span>
-                            <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i>
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-
-            lucide.createIcons();
-        }
-
-        /* ===================== FILTERS & SEARCH ===================== */
-        function selectCategory(cat) {
-            selectedCategory = cat;
-            renderCategoryChips();
-            renderAppsGrid();
-        }
-
-        function handleSearch(val) {
-            searchQuery = val;
-            document.getElementById('searchInputDesktop').value = val;
-            document.getElementById('searchInputMobile').value = val;
-            renderAppsGrid();
-        }
-
-        function resetFilters() {
-            selectedCategory = 'الكل';
-            handleSearch('');
-            renderCategoryChips();
-        }
-
-        /* ===================== APP DETAILS MODAL ===================== */
-        function openDetailsModal(appId) {
-            const app = apps.find(a => a.id === appId);
-            if (!app) return;
-
-            const colors = ['#01875f', '#0f766e', '#0369a1'];
-            const content = document.getElementById('detailsModalContent');
-
-            content.innerHTML = `
-                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-right">
-                    ${renderIconHTML(app.icon, app.name, 'w-24 h-24', 'text-5xl')}
-                    <div class="flex-1 space-y-1">
-                        <h2 class="text-2xl font-extrabold text-play-text">${escapeHtml(app.name)}</h2>
-                        <p class="text-sm font-bold text-play-green">${escapeHtml(app.developer)}</p>
-                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
-                            <span class="text-xs font-bold bg-gray-100 text-play-text px-2.5 py-1 rounded-full">${escapeHtml(app.category)}</span>
-                            <span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full flex items-center gap-1">
-                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                                ملف آمن ومفحوص
-                            </span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Stats -->
-                <div class="grid grid-cols-3 divide-x divide-x-reverse divide-gray-200 py-4 bg-gray-50 rounded-2xl text-center">
-                    <div class="px-2">
-                        <div class="flex items-center justify-center gap-1 text-base font-extrabold text-play-text">
-                            <span>${app.rating || 4.8}</span>
-                            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
-                        </div>
-                        <p class="text-[11px] font-medium text-play-muted mt-0.5">التقييم</p>
-                    </div>
-                    <div class="px-2">
-                        <div class="text-base font-extrabold text-play-text">${escapeHtml(app.size)}</div>
-                        <p class="text-[11px] font-medium text-play-muted mt-0.5">حجم التطبيق</p>
-                    </div>
-                    <div class="px-2">
-                        <div class="text-base font-extrabold text-play-text">${escapeHtml(app.version)}</div>
-                        <p class="text-[11px] font-medium text-play-muted mt-0.5">الإصدار</p>
-                    </div>
-                </div>
-
-                <!-- Actions -->
-                <div class="flex flex-wrap items-center gap-3">
-                    <a
-                        href="${escapeHtml(app.downloadUrl)}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onclick="showToast('جارٍ فتح رابط تنزيل ${escapeHtml(app.name)}...');"
-                        class="flex-1 flex items-center justify-center gap-2 bg-play-green hover:bg-play-green-hover text-white font-extrabold py-3.5 rounded-2xl shadow-md shadow-play-green/20 transition-all active:scale-[0.98]"
-                    >
-                        <i data-lucide="download" class="w-5 h-5"></i>
-                        <span>تثبيت / تنزيل الآن (APK)</span>
-                    </a>
-                    <button
-                        onclick="shareCurrentApp('${app.id}')"
-                        class="px-5 py-3.5 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-2xl transition-colors flex items-center gap-2"
-                    >
-                        <i data-lucide="share-2" class="w-4 h-4"></i>
-                        <span>مشاركة التطبيق</span>
-                    </button>
-                </div>
-
-                <!-- Simulated Screenshots -->
-                <div>
-                    <h4 class="font-bold text-sm text-play-text mb-3">لقطات شاشة من داخل التطبيق</h4>
-                    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
-                        ${colors.map((clr, idx) => `
-                            <div class="shrink-0 w-44 h-64 rounded-2xl p-4 flex flex-col justify-between text-white shadow-sm" style="background: linear-gradient(135deg, ${clr}, #0f172a);">
-                                <div class="flex justify-between items-center opacity-75">
-                                    <div class="w-8 h-1.5 rounded-full bg-white/40"></div>
-                                    <span class="text-[10px] font-bold">واجهة ${idx + 1}</span>
-                                </div>
-                                <div class="space-y-2">
-                                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">
-                                        ${/^https?:\/\//i.test(app.icon || '') ? '📱' : escapeHtml(app.icon || '📱')}
-                                    </div>
-                                    <div class="text-xs font-bold truncate">${escapeHtml(app.name)}</div>
-                                    <div class="h-2 w-3/4 rounded-full bg-white/30"></div>
-                                    <div class="h-2 w-1/2 rounded-full bg-white/20"></div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <!-- Description -->
-                <div class="space-y-2">
-                    <h4 class="font-bold text-sm text-play-text">عن هذا التطبيق</h4>
-                    <p class="text-sm text-play-muted leading-relaxed whitespace-pre-line">${escapeHtml(app.description)}</p>
-                </div>
-            `;
-
-            openModal('detailsModal');
-            lucide.createIcons();
-        }
-
-        function shareCurrentApp(appId) {
-            const app = apps.find(a => a.id === appId);
-            if (!app) return;
-            const shareText = `${app.name} - ${app.developer}\nرابط التحميل المباشر:\n${app.downloadUrl}`;
-            copyRawText(shareText, `تم نسخ بيانات ومشاركة "${app.name}"!`);
-        }
-
-        /* ===================== ADMIN: ADD / EDIT / DELETE ===================== */
-        function openAddAppModal() {
-            if (isClientMode) return;
-            document.getElementById('appForm').reset();
-            document.getElementById('editAppId').value = '';
-            document.getElementById('fieldVersion').value = '1.0.0';
-            document.getElementById('appFormTitle').textContent = 'إضافة تطبيق جديد';
-            document.getElementById('appFormSubmitBtn').textContent = 'نشر التطبيق';
-            openModal('appFormModal');
-        }
-
-        function openEditAppModal(appId, event) {
-            if (event) event.stopPropagation();
-            if (isClientMode) return;
-            const app = apps.find(a => a.id === appId);
-            if (!app) return;
-
-            document.getElementById('editAppId').value = app.id;
-            document.getElementById('fieldName').value = app.name;
-            document.getElementById('fieldDeveloper').value = app.developer;
-            document.getElementById('fieldCategory').value = app.category;
-            document.getElementById('fieldVersion').value = app.version;
-            document.getElementById('fieldSize').value = app.size;
-            document.getElementById('fieldIcon').value = app.icon || '';
-            document.getElementById('fieldDownloadUrl').value = app.downloadUrl;
-            document.getElementById('fieldDescription').value = app.description;
-
-            document.getElementById('appFormTitle').textContent = 'تعديل بيانات التطبيق';
-            document.getElementById('appFormSubmitBtn').textContent = 'حفظ التعديلات';
-            openModal('appFormModal');
-        }
-
-        function handleAppFormSubmit(event) {
-            event.preventDefault();
-            if (isClientMode) return;
-
-            const editId = document.getElementById('editAppId').value;
-            const data = {
-                name: document.getElementById('fieldName').value.trim(),
-                developer: document.getElementById('fieldDeveloper').value.trim(),
-                category: document.getElementById('fieldCategory').value,
-                version: document.getElementById('fieldVersion').value.trim(),
-                size: document.getElementById('fieldSize').value.trim(),
-                icon: document.getElementById('fieldIcon').value.trim() || '📱',
-                downloadUrl: document.getElementById('fieldDownloadUrl').value.trim(),
-                description: document.getElementById('fieldDescription').value.trim(),
-            };
-
-            if (editId) {
-                const idx = apps.findIndex(a => a.id === editId);
-                if (idx !== -1) {
-                    apps[idx] = { ...apps[idx], ...data };
-                    showToast(`تم تحديث "${data.name}" بنجاح!`);
-                }
-            } else {
-                const newApp = {
-                    id: 'app-' + Date.now(),
-                    rating: 4.9,
-                    downloads: 'جديد',
-                    ...data
-                };
-                apps.unshift(newApp);
-                showToast(`تمت إضافة "${data.name}" بنجاح!`);
-            }
-
-            saveToLocalStorage(apps);
-            closeModal('appFormModal');
-            renderAppsGrid();
-        }
-
-        function promptDeleteApp(appId, event) {
-            if (event) event.stopPropagation();
-            if (isClientMode) return;
-            const app = apps.find(a => a.id === appId);
-            if (!app) return;
-
-            pendingDeleteId = appId;
-            document.getElementById('deleteAppMessage').textContent = `هل أنت متأكد من حذف "${app.name}" من المتجر؟`;
-            document.getElementById('confirmDeleteBtn').onclick = confirmDeleteApp;
-            openModal('deleteConfirmModal');
-        }
-
-        function confirmDeleteApp() {
-            if (!pendingDeleteId) return;
-            const app = apps.find(a => a.id === pendingDeleteId);
-            apps = apps.filter(a => a.id !== pendingDeleteId);
-            saveToLocalStorage(apps);
-            pendingDeleteId = null;
-            closeModal('deleteConfirmModal');
-            renderAppsGrid();
-            showToast(`تم حذف "${app ? app.name : 'التطبيق'}" بنجاح`, 'info');
-        }
-
-        /* ===================== ADMIN: GENERATE CLIENT LINK ===================== */
-        function openClientLinkModal() {
-            if (isClientMode) return;
-
-            const baseUrl = window.location.href.split('#')[0].split('?')[0];
-            const payload = {
-                storeName: STORE_NAME,
-                apps: apps
-            };
-            const encoded = encodeDataUTF8(payload);
-            const encodedUrl = `${baseUrl}#client=${encoded}`;
-            const directUrl = `${baseUrl}?mode=client`;
-
-            document.getElementById('encodedClientUrlInput').value = encodedUrl;
-            document.getElementById('directClientUrlInput').value = directUrl;
-            document.getElementById('previewClientLinkBtn').href = encodedUrl;
-
-            openModal('clientLinkModal');
-            lucide.createIcons();
-        }
-
-        /* ===================== CLIPBOARD & MODALS & TOAST ===================== */
-        function copyTextById(inputId, successMsg) {
-            const el = document.getElementById(inputId);
-            if (!el) return;
-            copyRawText(el.value, successMsg);
-        }
-
-        function copyRawText(text, successMsg) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMsg);
-            } catch (e) {
-                showToast('تعذر النسخ تلقائياً، يرجى النسخ يدوياً', 'info');
-            }
-            document.body.removeChild(ta);
-        }
-
-        function openModal(id) {
-            const m = document.getElementById(id);
-            m.classList.remove('hidden');
-            m.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(id) {
-            const m = document.getElementById(id);
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function showToast(msg, type = 'success') {
-            const container = document.getElementById('toastContainer');
-            const msgEl = document.getElementById('toastMessage');
-            const iconEl = document.getElementById('toastIcon');
-
-            msgEl.textContent = msg;
-            if (type === 'info') {
-                iconEl.setAttribute('data-lucide', 'info');
-                iconEl.className = 'w-4 h-4 text-sky-400';
-            } else {
-                iconEl.setAttribute('data-lucide', 'check-circle');
-                iconEl.className = 'w-4 h-4 text-emerald-400';
-            }
-            lucide.createIcons();
-
-            container.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                container.classList.add('hidden');
-            }, 3000);
-        }
-
-        window.addEventListener('click', (e) => {
-            ['detailsModal', 'appFormModal', 'clientLinkModal', 'deleteConfirmModal'].forEach(id => {
-                if (e.target.id === id) closeModal(id);
-            });
+      if (showAdminControls) {
+        grid.querySelectorAll('[data-edit]').forEach((el) => {
+          el.onclick = () => openForm(el.dataset.edit);
         });
+        grid.querySelectorAll('[data-del]').forEach((el) => {
+          el.onclick = () => {
+            state.apps = state.apps.filter((a) => a.id !== el.dataset.del);
+            saveApps();
+            renderCategories();
+            renderApps();
+            showToast('تم حذف التطبيق • App deleted');
+          };
+        });
+      }
+    }
 
-        window.addEventListener('hashchange', detectModeAndLoad);
-        window.addEventListener('DOMContentLoaded', detectModeAndLoad);
-    </script>
-</body>
-</html>
+    function openDetails(id, fromDownload = false) {
+      const app = state.apps.find((a) => a.id === id);
+      if (!app) return;
+
+      const shots = Array.isArray(app.screenshots) && app.screenshots.length
+        ? app.screenshots
+        : (app.iconUrl ? [app.iconUrl] : []);
+
+      const activeShot = shots[0] || '';
+
+      document.getElementById('detailTitle').innerHTML = fromDownload
+        ? `تحميل وتثبيت ${app.name} <span class="bi-inline">• Install</span>`
+        : `تفاصيل ${app.name} <span class="bi-inline">• Details</span>`;
+
+      document.getElementById('detailBody').innerHTML = `
+        ${fromDownload ? `
+          <div class="install-banner">
+            راجع الصور والمعلومات ثم اضغط «متابعة التحميل» • Review screenshots & info, then continue download.
+          </div>
+        ` : ''}
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+          <div class="app-icon" style="width:56px;height:56px;">${renderIconHtml(app)}</div>
+          <div>
+            <div style="font-weight:800;font-size:15.5px;">${app.name}</div>
+            <div style="color:var(--muted);font-size:11.5px;">
+              ${app.category} • v${app.version} • ${app.size} • ${(app.downloads || 0).toLocaleString()} تنزيل / downloads
+            </div>
+          </div>
+        </div>
+        <p style="color:#374151;font-size:13px;margin-bottom:8px;">${app.description}</p>
+        ${shots.length ? `
+          <div style="font-weight:800;font-size:12.5px;margin-top:6px;">صور التطبيق الرسمية • Official Screenshots</div>
+          <div class="shot-preview-wrap">
+            <img id="activeShotPreview" class="shot-preview" src="${activeShot}" alt="${app.name}" />
+          </div>
+          ${shots.length > 1 ? `
+            <div class="shots-strip">
+              ${shots.map((src, i) => `
+                <img class="shot-thumb ${i === 0 ? 'active' : ''}" src="${src}" alt="Shot ${i + 1}" data-shot="${src}" />
+              `).join('')}
+            </div>
+          ` : ''}
+        ` : ''}
+      `;
+
+      const thumbs = document.getElementById('detailBody').querySelectorAll('[data-shot]');
+      thumbs.forEach((img) => {
+        img.onclick = () => {
+          const preview = document.getElementById('activeShotPreview');
+          if (preview) preview.src = img.dataset.shot;
+          thumbs.forEach((t) => t.classList.remove('active'));
+          img.classList.add('active');
+        };
+      });
+
+      document.getElementById('detailFooter').innerHTML = `
+        <button type="button" class="btn btn-outline row-btn" data-close="detailsModal">إغلاق • Close</button>
+        <a class="btn btn-primary row-btn" id="confirmInstallBtn" href="${app.downloadUrl}" target="_blank" rel="noopener">
+          متابعة التحميل والتثبيت • Continue Install
+        </a>
+      `;
+
+      document.getElementById('confirmInstallBtn').onclick = () => {
+        app.downloads = (app.downloads || 0) + 1;
+        if (!state.isClientMode) saveApps();
+        renderApps();
+        showToast(`جاري الفتح • Opening ${app.name}...`);
+      };
+
+      document.getElementById('detailsModal').classList.remove('hidden');
+    }
+
+    function openForm(id = null) {
+      state.editingId = id;
+      const app = id ? state.apps.find((a) => a.id === id) : null;
+      document.getElementById('appFormTitle').innerHTML = app
+        ? 'تعديل تطبيق <span class="bi-inline">• Edit App</span>'
+        : 'إضافة تطبيق <span class="bi-inline">• Add App</span>';
+      document.getElementById('appId').value = app ? app.id : '';
+      document.getElementById('appName').value = app ? app.name : '';
+      document.getElementById('appCategory').value = app ? app.category : 'ترفيه ورياضة • Entertainment & Sports';
+      document.getElementById('appVersion').value = app ? app.version : '1.0.0';
+      document.getElementById('appSize').value = app ? app.size : '45 MB';
+      document.getElementById('appIconUrl').value = app ? (app.iconUrl || '') : '';
+      document.getElementById('appScreenshots').value = app && Array.isArray(app.screenshots) ? app.screenshots.join(', ') : '';
+      document.getElementById('appUrl').value = app ? app.downloadUrl : '';
+      document.getElementById('appDesc').value = app ? app.description : '';
+      document.getElementById('appFormModal').classList.remove('hidden');
+    }
+
+    function buildClientUrl() {
+      return `${location.origin}${location.pathname}?mode=client`;
+    }
+
+    function buildFullHtmlWithLocalStorage() {
+      const rawApps = loadApps();
+      const serialized = JSON.stringify(rawApps, null, 2);
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const startMarker = '/*__DEFAULT_APPS_START__*/';
+      const endMarker = '/*__DEFAULT_APPS_END__*/';
+      const startIdx = docHtml.indexOf(startMarker);
+      const endIdx = docHtml.indexOf(endMarker);
+
+      if (startIdx === -1 || endIdx === -1) return docHtml;
+
+      const replacement = `${startMarker}\n    const DEFAULT_APPS = ${serialized};\n    `;
+      return docHtml.slice(0, startIdx) + replacement + docHtml.slice(endIdx);
+    }
+
+    // Events
+    document.getElementById('loginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const creds = getAuthCreds();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      if (u === creds.user && p === creds.pass) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        state.isAuthenticated = true;
+        document.getElementById('loginError').classList.add('hidden');
+        applyLayout();
+        renderCategories();
+        renderApps();
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+      }
+    };
+
+    document.getElementById('btnLogout').onclick = () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      state.isAuthenticated = false;
+      applyLayout();
+    };
+
+    document.getElementById('btnAddApp').onclick = () => openForm(null);
+
+    document.getElementById('btnCopyFullCode').onclick = async () => {
+      const fullHtml = buildFullHtmlWithLocalStorage();
+      try {
+        await navigator.clipboard.writeText(fullHtml);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = fullHtml;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      showToast('تم نسخ الكود كاملاً • Full GitHub code copied');
+    };
+
+    document.getElementById('appForm').onsubmit = (e) => {
+      e.preventDefault();
+      const shots = document.getElementById('appScreenshots').value
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const payload = {
+        id: state.editingId || `app-${Date.now()}`,
+        name: document.getElementById('appName').value.trim(),
+        category: document.getElementById('appCategory').value,
+        version: document.getElementById('appVersion').value.trim(),
+        size: document.getElementById('appSize').value.trim(),
+        iconUrl: document.getElementById('appIconUrl').value.trim(),
+        screenshots: shots,
+        svgIcon: FALLBACK_SVG,
+        downloadUrl: document.getElementById('appUrl').value.trim(),
+        description: document.getElementById('appDesc').value.trim(),
+        downloads: state.editingId
+          ? (state.apps.find((a) => a.id === state.editingId)?.downloads || 0)
+          : 0
+      };
+
+      if (state.editingId) {
+        state.apps = state.apps.map((a) => (a.id === state.editingId ? payload : a));
+        showToast('تم التحديث • App updated');
+      } else {
+        state.apps.unshift(payload);
+        showToast('تمت الإضافة • App added');
+      }
+
+      saveApps();
+      document.getElementById('appFormModal').classList.add('hidden');
+      renderCategories();
+      renderApps();
+    };
+
+    document.getElementById('btnGenClientLink').onclick = () => {
+      document.getElementById('generatedClientUrl').value = buildClientUrl();
+      document.getElementById('clientLinkModal').classList.remove('hidden');
+    };
+
+    document.getElementById('btnCopyClientUrl').onclick = async () => {
+      const val = document.getElementById('generatedClientUrl').value;
+      try { await navigator.clipboard.writeText(val); } catch {}
+      showToast('تم نسخ الرابط • Client link copied');
+    };
+
+    document.getElementById('btnPreviewClient').onclick = () => {
+      window.open(buildClientUrl(), '_blank', 'noopener');
+    };
+
+    document.getElementById('btnChangePass').onclick = () => {
+      document.getElementById('passModal').classList.remove('hidden');
+    };
+
+    document.getElementById('passForm').onsubmit = (e) => {
+      e.preventDefault();
+      const creds = getAuthCreds();
+      creds.pass = document.getElementById('newPass').value;
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(creds));
+      document.getElementById('passModal').classList.add('hidden');
+      document.getElementById('passForm').reset();
+      showToast('تم تحديث كلمة المرور • Password updated');
+    };
+
+    document.getElementById('btnResetDefaults').onclick = () => {
+      state.apps = structuredClone(DEFAULT_APPS);
+      saveApps();
+      state.category = 'الكل • All';
+      renderCategories();
+      renderApps();
+      showToast('تمت الاستعادة • Defaults restored');
+    };
+
+    document.getElementById('searchInput').oninput = (e) => {
+      state.search = e.target.value;
+      renderApps();
+    };
+
+    document.addEventListener('click', (e) => {
+      const closeId = e.target.dataset?.close;
+      if (closeId) document.getElementById(closeId).classList.add('hidden');
+      if (e.target.classList?.contains('modal-backdrop')) e.target.classList.add('hidden');
+    });
+
+    window.addEventListener('hashchange', () => {
+      detectMode();
+      applyLayout();
+      renderCategories();
+      renderApps();
+    });
+
+    // Init
+    detectMode();
+    applyLayout();
+    renderCategories();
+    renderApps();
+  </script>
+
+
+</body></html>
