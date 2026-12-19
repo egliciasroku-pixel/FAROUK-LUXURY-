@@ -1,3297 +1,1052 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="pageDocTitle">FAROUK LUXURY | خدماتنا وما نقدمه</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --bg-void: #040406;
-      --bg-deep: #09090c;
-      --bg-charcoal: #111116;
-      --accent-gold: #d4af37;
-      --accent-gold-bright: #e6c35c;
-      --accent-champagne: #f4ebd0;
-      --gold-glow: rgba(212, 175, 55, 0.14);
-      --glass-surface: rgba(18, 18, 24, 0.68);
-      --glass-pill: rgba(255, 255, 255, 0.06);
-      --glass-btn-bg: linear-gradient(135deg, rgba(212, 175, 55, 0.24) 0%, rgba(230, 195, 92, 0.16) 55%, rgba(255, 255, 255, 0.08) 100%);
-      --glass-btn-hover: linear-gradient(135deg, rgba(212, 175, 55, 0.34) 0%, rgba(230, 195, 92, 0.24) 55%, rgba(255, 255, 255, 0.12) 100%);
-      --text-main: #f5f4f0;
-      --text-muted: #b5b2a8;
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-pill: 999px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      border: none !important;
-      outline: none !important;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.08) 0%, rgba(17, 17, 22, 0.65) 48%, var(--bg-void) 100%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-deep) 45%, var(--bg-charcoal) 80%, var(--bg-void) 100%);
-      overflow-x: hidden;
-      position: relative;
-      line-height: 1.6;
-    }
-
-    .ambient-backdrop {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 20% 20%, var(--gold-glow) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.08) 0%, transparent 48%);
-    }
-
-    .full-page-glass-veil {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      backdrop-filter: blur(14px) saturate(130%);
-      -webkit-backdrop-filter: blur(14px) saturate(130%);
-    }
-
-    .sole-banner-wrapper {
-      position: relative;
-      z-index: 2;
-      max-width: 980px;
-      margin: 0 auto;
-      min-height: 100vh;
-      padding: 14px 10px 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    @media (min-width: 768px) {
-      .sole-banner-wrapper {
-        padding: 20px 16px 72px;
-      }
-    }
-
-    .sole-service-banner {
-      width: 100%;
-      padding: 16px 12px;
-      border-radius: var(--radius-xl);
-      background: linear-gradient(145deg, var(--glass-surface) 0%, rgba(12, 12, 17, 0.78) 100%);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-      box-shadow:
-        0 18px 40px -12px rgba(1, 1, 2, 0.92),
-        0 0 24px -10px var(--gold-glow),
-        inset 0 1px 10px rgba(244, 235, 208, 0.09);
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (min-width: 768px) {
-      .sole-service-banner {
-        padding: 22px 22px;
-      }
-    }
-
-    .glass-surface {
-      background: linear-gradient(145deg, var(--glass-surface) 0%, rgba(13, 13, 18, 0.8) 100%);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border-radius: var(--radius-xl);
-      box-shadow: 0 16px 36px -12px rgba(1, 1, 2, 0.9), inset 0 1px 10px rgba(244, 235, 208, 0.08);
-    }
-
-    .glass-pill {
-      background: var(--glass-pill);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: var(--radius-pill);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.08), 0 6px 14px rgba(1, 1, 2, 0.65);
-      transition: all 0.2s ease;
-    }
-
-    .glass-pill:hover {
-      background: rgba(212, 175, 55, 0.14);
-    }
-
-    .glass-input, select.glass-input {
-      background: rgba(9, 9, 13, 0.86);
-      border-radius: 12px;
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      box-shadow: inset 0 2px 8px rgba(1, 1, 2, 0.78), 0 4px 12px rgba(1, 1, 2, 0.55);
-    }
-
-    select.glass-input option {
-      background: #0d0d12;
-      color: #f5f4f0;
-    }
-
-    .royal-glass-btn {
-      background: var(--glass-btn-bg);
-      color: var(--accent-champagne);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      border-radius: 12px;
-      box-shadow: 0 8px 18px -6px rgba(1, 1, 2, 0.85), inset 0 1px 8px rgba(244, 235, 208, 0.2);
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.22s ease, color 0.22s ease;
-    }
-
-    .royal-glass-btn:hover {
-      background: var(--glass-btn-hover);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .soft-glass-btn {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      border-radius: 11px;
-      box-shadow: inset 0 1px 6px rgba(244, 235, 208, 0.09), 0 4px 10px rgba(1, 1, 2, 0.55);
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .soft-glass-btn:hover {
-      background: rgba(212, 175, 55, 0.16);
-      color: var(--accent-champagne);
-    }
-
-    .ban-direct-btn {
-      background: linear-gradient(135deg, rgba(220, 68, 68, 0.28), rgba(140, 24, 24, 0.22));
-      color: #ffd0d0;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .unban-direct-btn {
-      background: linear-gradient(135deg, rgba(64, 185, 115, 0.24), rgba(28, 110, 65, 0.20));
-      color: #c8f7dc;
-      font-family: 'Cairo', sans-serif;
-      font-weight: 800;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .pill-active {
-      background: var(--glass-btn-hover) !important;
-      color: #ffffff !important;
-      font-weight: 800;
-    }
-
-    .font-amiri {
-      font-family: 'Amiri', serif;
-    }
-
-    .gold-gradient-text {
-      background: linear-gradient(135deg, var(--accent-champagne) 0%, var(--accent-gold-bright) 50%, var(--accent-gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* التوقيع الملكي الفاخر في أعلى الواجهة */
-    .luxury-royal-header-crest {
-      text-align: center;
-      margin: 0 auto 14px;
-      padding: 6px 14px 10px;
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .luxury-crest-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 24px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(16, 16, 22, 0.88) 50%, rgba(212, 175, 55, 0.14) 100%);
-      box-shadow:
-        0 10px 28px -8px rgba(1, 1, 2, 0.92),
-        0 0 24px -6px rgba(212, 175, 55, 0.34),
-        inset 0 1px 12px rgba(244, 235, 208, 0.24);
-    }
-
-    .luxury-crest-crown {
-      color: var(--accent-gold-bright);
-      font-size: 1.05rem;
-      filter: drop-shadow(0 0 8px rgba(230, 195, 92, 0.55));
-    }
-
-    .luxury-crest-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(1.35rem, 3.4vw, 2.05rem);
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      line-height: 1.1;
-      text-transform: uppercase;
-      background: linear-gradient(135deg, #ffffff 0%, var(--accent-champagne) 30%, var(--accent-gold-bright) 68%, var(--accent-gold) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .luxury-crest-ornament {
-      width: min(240px, 68%);
-      height: 1px;
-      background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.22) 20%, rgba(244, 235, 208, 0.72) 50%, rgba(212, 175, 55, 0.22) 80%, transparent 100%);
-      margin-top: 3px;
-    }
-
-    .banner-top-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .banner-heading-block {
-      text-align: center;
-      margin-bottom: 14px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .banner-main-title {
-      margin: 0 0 4px;
-      font-size: clamp(1.35rem, 3.2vw, 2.05rem);
-      font-weight: 700;
-      line-height: 1.25;
-    }
-
-    .banner-main-title-fr {
-      margin: 2px 0 6px;
-      font-size: clamp(0.95rem, 2.2vw, 1.28rem);
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--accent-champagne);
-      opacity: 0.92;
-    }
-
-    .banner-lead-paragraph {
-      margin: 0 auto;
-      max-width: 720px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .banner-lead-paragraph-fr {
-      margin: 3px auto 0;
-      max-width: 720px;
-      font-size: 0.76rem;
-      color: var(--accent-champagne);
-      opacity: 0.82;
-    }
-
-    .banner-stage-grid {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      border-radius: 16px;
-      padding: 10px;
-      background: rgba(9, 9, 13, 0.8);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.07), 0 10px 22px rgba(1, 1, 2, 0.78);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    @media (min-width: 720px) {
-      .banner-stage-grid {
-        grid-template-columns: 0.82fr 1.32fr;
-        align-items: center;
-        padding: 14px;
-        gap: 16px;
-      }
-    }
-
-    .service-visual-box {
-      height: 155px;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-      background: #09090d;
-    }
-
-    @media (min-width: 720px) {
-      .service-visual-box {
-        height: 185px;
-      }
-    }
-
-    .service-visual-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .service-visual-shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(4, 4, 6, 0.65) 0%, transparent 55%);
-      pointer-events: none;
-    }
-
-    .service-paragraphs-box {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .service-title {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--accent-champagne);
-    }
-
-    .service-title-fr {
-      margin: 2px 0 0;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--accent-gold-bright);
-    }
-
-    .service-paragraph {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    .service-paragraph-fr {
-      margin: 0;
-      font-size: 0.76rem;
-      color: var(--accent-champagne);
-      opacity: 0.9;
-      line-height: 1.55;
-    }
-
-    .service-sub-paragraph {
-      margin: 0;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .service-sub-paragraph-fr {
-      margin: 0;
-      font-size: 0.71rem;
-      color: var(--text-muted);
-      opacity: 0.9;
-      line-height: 1.45;
-    }
-
-    .banner-controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 14px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .banner-dots {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .banner-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .banner-dot.active {
-      width: 20px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-champagne), var(--accent-gold));
-    }
-
-    .luxury-whatsapp-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.28) 0%, rgba(37, 211, 102, 0.22) 55%, rgba(16, 16, 22, 0.92) 100%);
-      color: var(--accent-champagne);
-      text-decoration: none;
-      box-shadow:
-        0 10px 24px -6px rgba(1, 1, 2, 0.9),
-        0 0 18px -4px rgba(212, 175, 55, 0.32),
-        inset 0 1px 10px rgba(244, 235, 208, 0.26);
-      transition: transform 0.2s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .luxury-whatsapp-btn:hover {
-      transform: translateY(-2px);
-      background: linear-gradient(135deg, rgba(230, 195, 92, 0.38) 0%, rgba(37, 211, 102, 0.30) 55%, rgba(20, 20, 28, 0.96) 100%);
-      box-shadow:
-        0 14px 28px -6px rgba(1, 1, 2, 0.95),
-        0 0 24px -2px rgba(212, 175, 55, 0.45),
-        inset 0 1px 12px rgba(244, 235, 208, 0.35);
-      color: #ffffff;
-    }
-
-    .luxury-wa-icon-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.38), inset 0 1px 4px rgba(255, 255, 255, 0.4);
-      flex-shrink: 0;
-    }
-
-    .luxury-wa-text-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      line-height: 1.25;
-    }
-
-    .luxury-wa-label {
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--accent-gold-bright);
-      text-transform: uppercase;
-    }
-
-    .luxury-wa-number {
-      font-size: 0.84rem;
-      font-weight: 900;
-      color: var(--accent-champagne);
-    }
-
-    .copyright-footer-bar {
-      margin-top: 14px;
-      padding-top: 10px;
-      text-align: center;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      position: relative;
-      z-index: 2;
-    }
-
-    .copyright-footer-bar span.gold-year {
-      color: var(--accent-gold-bright);
-      font-weight: 800;
-    }
-
-    .suspended-box,
-    .credentials-gate-box,
-    .work-station-box {
-      display: none;
-      text-align: center;
-      padding: 22px 16px;
-      border-radius: 16px;
-      background: rgba(11, 11, 16, 0.88);
-      position: relative;
-      z-index: 2;
-    }
-
-    .work-station-box {
-      text-align: right;
-    }
-
-    .work-catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .work-product-card {
-      border-radius: 14px;
-      background: rgba(15, 15, 21, 0.94);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.08), 0 8px 18px rgba(1, 1, 2, 0.65);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .work-product-card:hover {
-      transform: translateY(-2px);
-      background: rgba(21, 21, 30, 0.98);
-    }
-
-    .work-product-img-wrap {
-      height: 118px;
-      background: #08080c;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .work-product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .work-product-stock-tag {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(8, 8, 12, 0.84);
-      color: var(--accent-champagne);
-      font-size: 0.64rem;
-      font-weight: 800;
-    }
-
-    .work-product-body {
-      padding: 9px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .work-product-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent-champagne);
-      line-height: 1.35;
-    }
-
-    .work-product-price {
-      font-size: 0.82rem;
-      font-weight: 900;
-      color: var(--accent-gold-bright);
-    }
-
-    .work-cart-box {
-      padding: 12px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.08) 0%, rgba(11, 11, 16, 0.94) 100%);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.09);
-      margin-bottom: 12px;
-    }
-
-    .work-cart-line {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      background: rgba(18, 18, 26, 0.9);
-      margin-bottom: 6px;
-      font-size: 0.75rem;
-    }
-
-    .work-mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    #hiddenAdminDrawer {
-      display: none;
-      margin-top: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .admin-panel {
-      padding: 14px 12px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .admin-panel {
-        padding: 18px;
-      }
-    }
-
-    .admin-header-bar {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    @media (min-width: 768px) {
-      .admin-header-bar {
-        flex-direction: row;
-        align-items: center;
-      }
-    }
-
-    .admin-cards-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 560px) {
-      .admin-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 900px) {
-      .admin-cards-grid.admin-full-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    .admin-action-card {
-      padding: 12px;
-      border-radius: 14px;
-      background: rgba(10, 10, 14, 0.76);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.07), 0 6px 14px rgba(1, 1, 2, 0.6);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 6px;
-      text-align: right;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .admin-action-card:hover {
-      transform: translateY(-2px);
-      background: rgba(18, 18, 25, 0.88);
-    }
-
-    .admin-card-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--glass-btn-bg);
-      color: var(--accent-champagne);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-
-    .admin-card-meta {
-      font-size: 0.7rem;
-      color: var(--accent-gold-bright);
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .luxury-shops-vault-card {
-      padding: 12px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.1) 0%, rgba(12, 12, 18, 0.9) 55%, rgba(9, 9, 13, 0.95) 100%);
-      box-shadow: 0 12px 24px -10px rgba(0, 0, 1, 0.9), inset 0 1px 10px rgba(244, 235, 208, 0.12);
-      margin-bottom: 14px;
-    }
-
-    .vault-trigger-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--glass-btn-bg);
-      color: var(--accent-champagne);
-      font-family: 'Cairo', sans-serif;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: right;
-    }
-
-    .vault-shops-drawer {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .shop-accordion-item {
-      border-radius: 14px;
-      padding: 10px;
-      background: rgba(11, 11, 16, 0.86);
-      box-shadow: inset 0 1px 8px rgba(244, 235, 208, 0.06);
-    }
-
-    .shop-name-btn {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      cursor: pointer;
-      text-align: right;
-    }
-
-    .shop-name-btn.expanded {
-      background: var(--glass-btn-bg);
-      color: var(--accent-champagne);
-    }
-
-    .shop-details-panel {
-      margin-top: 8px;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(8, 8, 12, 0.92);
-    }
-
-    .shop-fixed-meta-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 640px) {
-      .shop-fixed-meta-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .shop-fixed-box {
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(16, 16, 22, 0.88);
-      font-size: 0.72rem;
-    }
-
-    .official-shop-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .status-pill-banned {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      background: rgba(220, 68, 68, 0.22);
-      color: #ffb8b8;
-      font-size: 0.66rem;
-      font-weight: 800;
-    }
-
-    .status-pill-active {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      background: rgba(64, 185, 115, 0.20);
-      color: #baf5d2;
-      font-size: 0.66rem;
-      font-weight: 800;
-    }
-
-    .service-flags-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 8px 0 10px;
-      font-size: 0.74rem;
-      color: var(--accent-champagne);
-    }
-
-    .service-flags-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-    }
-
-    .admin-items-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .admin-dish-row {
-      padding: 8px 10px;
-      border-radius: 12px;
-      background: rgba(14, 14, 20, 0.82);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .work-invoice-card {
-      background: rgba(255, 255, 255, 0.97);
-      color: #151519;
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 12px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    }
-
-    .customer-record-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(15, 15, 21, 0.9);
-      margin-bottom: 6px;
-      font-size: 0.74rem;
-    }
-
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 70;
-      background: rgba(4, 4, 6, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 16px 14px;
-      border-radius: 18px;
-      background: linear-gradient(165deg, rgba(16, 16, 22, 0.98) 0%, rgba(7, 7, 10, 0.99) 100%);
-      box-shadow: 0 20px 44px rgba(0, 0, 1, 0.95), inset 0 1px 10px rgba(244, 235, 208, 0.12);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .close-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent-champagne);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-    }
-
-    .admin-form-grid.two-col {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-
-    @media (min-width: 540px) {
-      .admin-form-grid.two-col {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .field-control {
-      width: 100%;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-    }
-
-    .toast-msg {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translate(-50%, -16px);
-      z-index: 95;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: rgba(18, 18, 25, 0.95);
-      color: var(--accent-champagne);
-      font-size: 0.76rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0, 0, 1, 0.9);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-    }
-
-    .toast-msg.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-  </style>
-</head>
-<body>
-
-  <div class="ambient-backdrop"></div>
-  <div class="full-page-glass-veil"></div>
-
-  <div class="sole-banner-wrapper">
-    <section class="sole-service-banner" onmouseenter="pauseServiceBanner(true)" onmouseleave="pauseServiceBanner(false)">
-      <!-- التوقيع الملكي الفاخر FAROUK LUXURY في الأعلى -->
-      <header class="luxury-royal-header-crest">
-        <div class="luxury-crest-pill" dir="ltr">
-          <span class="luxury-crest-crown" aria-hidden="true">♛</span>
-          <span id="royalHeaderBrandTitle" class="luxury-crest-title">FAROUK LUXURY</span>
-          <span class="luxury-crest-crown" aria-hidden="true">♛</span>
-        </div>
-        <div class="luxury-crest-ornament" aria-hidden="true"></div>
-      </header>
-
-      <div id="topBarRow" class="banner-top-row">
-        <div id="topBrandPill" class="glass-pill" style="padding: 4px 12px; font-size: 0.72rem; font-weight: 800; color: var(--accent-champagne);">
-          ♛ <span id="brandBadgeName" class="gold-gradient-text" dir="ltr">FAROUK LUXURY</span> • <span>خدماتنا</span>
-        </div>
-
-        <div id="topRightControls" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
-          <div id="currencySwitcherGroup" class="glass-pill" style="padding: 2px; display: inline-flex; gap: 2px;">
-            <button type="button" class="curr-btn pill-active" data-curr="MAD" onclick="setCurrency('MAD')" style="padding: 4px 8px; border-radius: 999px; background: transparent; color: var(--accent-champagne); font-family: 'Cairo', sans-serif; font-size: 0.68rem; font-weight: 800; cursor: pointer;">MAD</button>
-            <button type="button" class="curr-btn" data-curr="EUR" onclick="setCurrency('EUR')" style="padding: 4px 8px; border-radius: 999px; background: transparent; color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.68rem; font-weight: 800; cursor: pointer;">EUR €</button>
-            <button type="button" class="curr-btn" data-curr="USD" onclick="setCurrency('USD')" style="padding: 4px 8px; border-radius: 999px; background: transparent; color: var(--text-muted); font-family: 'Cairo', sans-serif; font-size: 0.68rem; font-weight: 800; cursor: pointer;">USD $</button>
-          </div>
-
-          <button type="button" id="secretAdminTriggerBtn" class="glass-pill" style="padding: 5px 11px; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); cursor: pointer;" onclick="openSecretGate()">
-            🔒 الكود السري
-          </button>
-        </div>
-      </div>
-
-      <!-- بوابة اسم المستخدم وكلمة المرور للرابط الرئيسي ورابط العمل -->
-      <div id="credentialsGateBox" class="credentials-gate-box">
-        <div style="max-width: 340px; margin: 0 auto;">
-          <div class="gold-gradient-text" style="font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em; margin-bottom: 2px;" dir="ltr">
-            ROOT ACCESS
-          </div>
-          <h2 class="font-amiri" style="margin: 0 0 6px; font-size: 1.3rem; color: var(--accent-champagne);">
-            تسجيل الدخول
-          </h2>
-          <p id="credentialsGateSubtitle" style="margin: 0 0 12px; font-size: 0.76rem; color: var(--text-muted);">
-            أدخل اسم المستخدم وكلمة المرور للمتابعة.
-          </p>
-
-          <form onsubmit="submitCredentialsGate(event)">
-            <div style="margin-bottom: 8px; text-align: right;">
-              <label class="field-label" for="gateUsernameInput">username</label>
-              <input type="text" id="gateUsernameInput" class="glass-input field-control" dir="ltr" required autocomplete="username" placeholder="username" />
-            </div>
-            <div style="margin-bottom: 10px; text-align: right;">
-              <label class="field-label" for="gatePasswordInput">password</label>
-              <input type="password" id="gatePasswordInput" class="glass-input field-control" dir="ltr" required autocomplete="current-password" placeholder="password" />
-            </div>
-            <div id="gateErrorMsg" style="display: none; color: #f3b5b5; font-size: 0.72rem; font-weight: 700; margin-bottom: 8px;">
-              بيانات الدخول غير صحيحة.
-            </div>
-            <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.8rem;">
-              دخول
-            </button>
-          </form>
-        </div>
-      </div>
-
-      <!-- بانر الخدمات والإشهارات للعملاء والتجار ورابط كتالوج الأدمن -->
-      <div id="publicServicesBannerBlock">
-        <div class="banner-heading-block">
-          <h1 class="font-amiri banner-main-title gold-gradient-text">
-            خدماتنا وإشهاراتنا للعملاء والتجار
-          </h1>
-          <div class="banner-main-title-fr" dir="ltr">
-            Nos Services & Annonces Exclusives pour Clients et Commerçants
-          </div>
-          <p class="banner-lead-paragraph">
-            حلول رقمية وإشهارات احترافية وتطبيقات واشتراكات ومتاجر إلكترونية وإدارة منظمة للعملاء والتجار.
-          </p>
-          <p class="banner-lead-paragraph-fr" dir="ltr">
-            Solutions digitales, annonces professionnelles, applications, abonnements et gestion structurée pour clients et commerçants.
-          </p>
-        </div>
-
-        <div id="bannerStageGrid" class="banner-stage-grid" onclick="handleBannerStageTouch()">
-          <div class="service-visual-box">
-            <img id="serviceBannerImg" src="" alt="صورة الخدمة والإشهار" loading="lazy" />
-            <div class="service-visual-shade"></div>
-          </div>
-
-          <div class="service-paragraphs-box">
-            <div>
-              <div id="serviceSlideCounter" style="font-size: 0.7rem; color: var(--accent-gold-bright); font-weight: 800; margin-bottom: 3px;" dir="ltr">
-                1 / 6
-              </div>
-              <h2 id="serviceSlideTitle" class="service-title"></h2>
-              <div id="serviceSlideTitleFr" class="service-title-fr" dir="ltr"></div>
-            </div>
-
-            <div>
-              <p id="serviceSlideParagraph" class="service-paragraph"></p>
-              <p id="serviceSlideParagraphFr" class="service-paragraph-fr" dir="ltr"></p>
-            </div>
-
-            <div>
-              <p id="serviceSlideExtraParagraph" class="service-sub-paragraph"></p>
-              <p id="serviceSlideExtraParagraphFr" class="service-sub-paragraph-fr" dir="ltr"></p>
-            </div>
-          </div>
-        </div>
-
-        <div id="bannerControlsRow" class="banner-controls-row">
-          <div id="serviceBannerDots" class="banner-dots"></div>
-
-          <a id="bannerWhatsappNumberBtn" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="luxury-whatsapp-btn" dir="ltr" aria-label="WhatsApp Direct">
-            <span class="luxury-wa-icon-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 201-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
-              </svg>
-            </span>
-            <span class="luxury-wa-text-stack">
-              <span class="luxury-wa-label">WhatsApp • تواصل مباشر</span>
-              <span id="bannerWhatsappNumberText" class="luxury-wa-number">+212630473498</span>
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <!-- واجهة إدارة العمل للمتجر (?client=...&work) — كتالوج منتجات بدون واتساب + مكان التفعيل والاشتراك -->
-      <div id="workStationBox" class="work-station-box">
-        <div style="text-align: center; margin-bottom: 14px;">
-          <div class="gold-gradient-text" style="font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em;" dir="ltr">
-            WORK SPACE • <span id="workShopIdText"></span>
-          </div>
-          <h2 id="workShopTitleText" class="font-amiri gold-gradient-text" style="margin: 2px 0 4px; font-size: clamp(1.35rem, 3.2vw, 1.95rem);"></h2>
-          <span id="workActiveModeBadge" class="glass-pill" style="display: inline-block; padding: 3px 12px; font-size: 0.72rem; color: var(--accent-champagne);"></span>
-        </div>
-
-        <div id="workDualModeTabs" class="work-mode-tabs" style="display: none;">
-          <button type="button" id="tabWorkCatalogBtn" class="soft-glass-btn pill-active" style="padding: 7px 14px; font-size: 0.76rem;" onclick="switchWorkWorkspaceTab('catalog')">
-            🛍️ كتالوج المنتجات والفاتورة
-          </button>
-          <button type="button" id="tabWorkActivationBtn" class="soft-glass-btn" style="padding: 7px 14px; font-size: 0.76rem;" onclick="switchWorkWorkspaceTab('activation')">
-            ⚡ التفعيلات والاشتراكات (Activation / Abonnement)
-          </button>
-        </div>
-
-        <!-- قسم 1: كتالوج المنتجات للعميل/التاجر بدون أي واتساب + إضافة/تعديل من الجهاز + تجهيز الفاتورة -->
-        <div id="workCatalogSection" style="display: none;">
-          <div class="shop-details-panel" style="margin-bottom: 12px;">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-              <div>
-                <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--accent-champagne);">
-                  كتالوج المنتجات — اختر المنتج لتجهيزه في الفاتورة
-                </h3>
-                <div style="font-size: 0.7rem; color: var(--text-muted);">
-                  اضغط على أي منتج لإضافته للفاتورة مباشرة، أو أضف وعدّل منتجاتك من جهازك.
-                </div>
-              </div>
-              <button type="button" class="royal-glass-btn" style="padding: 7px 13px; font-size: 0.74rem;" onclick="openWorkProductEditorModal(-1)">
-                + إضافة منتج من الجهاز
-              </button>
-            </div>
-
-            <div id="workCatalogProductsGrid" class="work-catalog-grid"></div>
-          </div>
-
-          <div class="work-cart-box">
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-              <h3 style="margin: 0; font-size: 0.86rem; font-weight: 800; color: var(--accent-gold-bright);">
-                🧾 الفاتورة الجاهزة (<span id="workCartCountBadge">0</span>)
-              </h3>
-              <button type="button" class="soft-glass-btn" style="padding: 4px 10px; font-size: 0.7rem; color: #f3b5b5;" onclick="clearWorkCart()">
-                تفريغ الفاتورة
-              </button>
-            </div>
-
-            <div id="workCartItemsContainer" style="margin-bottom: 10px;"></div>
-
-            <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
-              <div>
-                <label class="field-label" for="workCatalogCustomerName">اسم الزبون</label>
-                <input type="text" id="workCatalogCustomerName" class="glass-input field-control" placeholder="اسم الزبون" />
-              </div>
-              <div>
-                <label class="field-label" for="workCatalogNoteInput">ملاحظة الفاتورة (اختياري)</label>
-                <input type="text" id="workCatalogNoteInput" class="glass-input field-control" placeholder="ملاحظة إضافية" />
-              </div>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;">
-              <span style="font-size: 0.84rem; font-weight: 800; color: var(--accent-champagne);">
-                المجموع الإجمالي: <span id="workCartTotalMad" style="color: var(--accent-gold-bright);">0</span> MAD
-              </span>
-            </div>
-
-            <button type="button" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;" onclick="finalizeCatalogInvoice()">
-              إصدار الفاتورة وحفظها في السجل
-            </button>
-          </div>
-        </div>
-
-        <!-- قسم 2: مكان التفعيل والاشتراك (Activation / Abonnement) -->
-        <div id="workActivationSection" style="display: none;">
-          <div class="shop-details-panel" style="margin-bottom: 12px;">
-            <div style="margin-bottom: 10px;">
-              <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800; color: var(--accent-champagne);">
-                ⚡ التفعيلات واشتراكات التطبيقات (Activation / Abonnement)
-              </h3>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">
-                اختر نوع العملية (Activation أو Abonnement) والباقة وأدخل بيانات التفعيل لاستخراج الفاتورة.
-              </div>
-            </div>
-
-            <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
-              <div>
-                <label class="field-label" for="actServiceTypeSelect">نوع العملية</label>
-                <select id="actServiceTypeSelect" class="glass-input field-control" dir="ltr">
-                  <option value="Activation">Activation — تفعيل تطبيق</option>
-                  <option value="Abonnement">Abonnement — اشتراك تطبيق</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="actAppNameInput">اسم التطبيق / الباقة</label>
-                <input type="text" id="actAppNameInput" class="glass-input field-control" placeholder="مثال: IBO Player / اشتراك 12 شهر" />
-              </div>
-              <div>
-                <label class="field-label" for="actPlanSelect">المدة / الباقة الجاهزة</label>
-                <select id="actPlanSelect" class="glass-input field-control" onchange="syncActivationPlanPrice()"></select>
-              </div>
-              <div>
-                <label class="field-label" for="actAmountInput">المبلغ (MAD)</label>
-                <input type="number" id="actAmountInput" class="glass-input field-control" dir="ltr" min="0" value="45" />
-              </div>
-              <div>
-                <label class="field-label" for="actDeviceCodeInput">معرّف الجهاز / الكود (MAC / ID)</label>
-                <input type="text" id="actDeviceCodeInput" class="glass-input field-control" dir="ltr" placeholder="MAC / Device Key" />
-              </div>
-              <div>
-                <label class="field-label" for="actCustomerNameInput">اسم الزبون</label>
-                <input type="text" id="actCustomerNameInput" class="glass-input field-control" placeholder="اسم الزبون" />
-              </div>
-            </div>
-
-            <button type="button" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;" onclick="submitActivationOrAbonnement()">
-              تأكيد التفعيل / الاشتراك واستخراج الفاتورة
-            </button>
-          </div>
-        </div>
-
-        <div id="workInvoiceResult"></div>
-
-        <div class="shop-details-panel" style="margin-top: 12px;">
-          <h3 style="margin: 0 0 8px; font-size: 0.84rem; font-weight: 800; color: var(--accent-champagne);">
-            سجل الزبناء والفواتير
-          </h3>
-          <div id="workCustomersList"></div>
-        </div>
-      </div>
-
-      <!-- رسالة التوقف أو الحظر أو انتهاء صلاحية رابط المتجر -->
-      <div id="suspendedBannerView" class="suspended-box">
-        <h2 class="font-amiri" style="margin: 0 0 6px; font-size: 1.3rem; color: var(--accent-champagne);">
-          الحساب متوقف حالياً
-        </h2>
-        <p style="margin: 0 0 12px; font-size: 0.78rem; color: var(--text-muted);">
-          انتهت صلاحية رابط المتجر أو تم إيقاف الحساب مؤقتاً. يرجى التواصل مع الإدارة.
-        </p>
-        <a id="suspendedWaLink" href="https://wa.me/212630473498" target="_blank" rel="noopener noreferrer" class="royal-glass-btn" style="display: inline-block; padding: 7px 16px; text-decoration: none; font-size: 0.76rem;">
-          تواصل عبر واتساب
-        </a>
-      </div>
-
-      <!-- لوحة الأدمن وخدماته -->
-      <div id="hiddenAdminDrawer">
-        <section class="glass-surface admin-panel" style="margin-bottom: 0;">
-          <div class="admin-header-bar">
-            <div>
-              <div class="gold-gradient-text" style="font-size: 0.7rem; font-weight: 900; letter-spacing: 0.1em;" dir="ltr">
-                OWNER ADMIN • <span id="dashActiveShopBadge">FAROUK LUXURY TECH</span>
-              </div>
-              <h2 style="margin: 2px 0 0; font-size: 0.96rem; font-weight: 800;">
-                إدارة الأدمن وخدمات المتاجر وإدارة العمل
-              </h2>
-            </div>
-
-            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-              <button type="button" class="royal-glass-btn" style="padding: 6px 11px; font-size: 0.72rem;" onclick="openNewShopCreationModal()">
-                + متجر جديد
-              </button>
-              <button type="button" class="royal-glass-btn" style="padding: 6px 11px; font-size: 0.72rem;" onclick="copySourceCodeWithCurrentData()">
-                📦 نسخ الكود مدمجاً بالبيانات
-              </button>
-              <button type="button" class="soft-glass-btn" style="padding: 6px 11px; font-size: 0.72rem;" onclick="copyFullSourceCode()">
-                📋 نسخ القالب فقط
-              </button>
-              <button type="button" class="soft-glass-btn" style="padding: 6px 11px; font-size: 0.72rem;" onclick="lockSecretGate()">
-                قفل 🔒
-              </button>
-            </div>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
-            <select id="shopSelectorDropdown" class="glass-input" style="flex: 1; min-width: 170px; padding: 7px 10px; font-size: 0.75rem;" onchange="switchActiveShop(this.value)"></select>
-          </div>
-
-          <div class="service-flags-row">
-            <label><input type="checkbox" id="activeShopEnableSales" onchange="updateActiveShopServiceFlags()" /> بيع المنتجات (كتالوج + فاتورة)</label>
-            <label><input type="checkbox" id="activeShopEnableActivations" onchange="updateActiveShopServiceFlags()" /> تفعيلات واشتراكات التطبيقات (Activation / Abonnement)</label>
-          </div>
-
-          <div class="admin-form-grid two-col" style="margin-bottom: 12px;">
-            <div>
-              <label class="field-label" for="liveRootUsernameInput">username الدخول</label>
-              <input type="text" id="liveRootUsernameInput" class="glass-input field-control" dir="ltr" placeholder="username" oninput="updateRootCredentials()" />
-            </div>
-            <div>
-              <label class="field-label" for="liveRootPasswordInput">password الدخول</label>
-              <input type="password" id="liveRootPasswordInput" class="glass-input field-control" dir="ltr" placeholder="password" oninput="updateRootCredentials()" />
-            </div>
-          </div>
-
-          <!-- خزينة المتاجر: إدارة العمل والحظر -->
-          <div class="luxury-shops-vault-card">
-            <button type="button" id="shopsVaultToggleBtn" class="vault-trigger-btn" onclick="toggleShopsVaultDrawer()">
-              <div>
-                <div style="font-size: 0.66rem; color: var(--accent-gold-bright); font-weight: 800;">
-                  ♛ المتاجر
-                </div>
-                <div style="font-weight: 800; font-size: 0.84rem;">
-                  عرض المتاجر (<span id="vaultShopsCountText">1</span>)
-                </div>
-              </div>
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span id="vaultStateBadge" class="glass-pill" style="padding: 3px 9px; font-size: 0.68rem; color: var(--accent-champagne);">مخفية</span>
-                <span id="vaultArrowIcon" style="font-size: 0.82rem; font-weight: 900;">▼</span>
-              </div>
-            </button>
-
-            <div id="vaultShopsDrawer" class="vault-shops-drawer" style="display: none;">
-              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;">
-                <span style="font-size: 0.72rem; color: var(--text-muted);">
-                  اختر متجراً لنسخ رابط العمل أو تعديل صلاحيته أو حظره:
-                </span>
-                <input type="text" id="officialShopBanSearchInput" class="glass-input" style="padding: 6px 10px; font-size: 0.72rem; min-width: 170px;" placeholder="بحث بالاسم..." oninput="handleOfficialShopBanSearch(this.value)" />
-              </div>
-
-              <div id="officialShopBanResults"></div>
-            </div>
-          </div>
-
-          <!-- قسم روابط الأدمن المستقلة -->
-          <div class="shop-details-panel" style="margin-bottom: 14px;">
-            <div style="font-size: 0.8rem; font-weight: 800; color: var(--accent-champagne); margin-bottom: 8px;">
-              روابط الأدمن المستقلة
-            </div>
-            <div class="admin-form-grid two-col">
-              <div>
-                <label class="field-label" for="adminRootLinkInline">الرابط الرئيسي للأدمن (username و password)</label>
-                <div style="display: flex; gap: 6px;">
-                  <input type="text" id="adminRootLinkInline" class="glass-input field-control" dir="ltr" readonly />
-                  <button type="button" class="royal-glass-btn" style="padding: 7px 11px; font-size: 0.72rem;" onclick="copyInputValue('adminRootLinkInline', 'تم نسخ الرابط الرئيسي للأدمن')">نسخ</button>
-                </div>
-              </div>
-              <div>
-                <label class="field-label" for="adminCatalogLinkInline">رابط الكتالوج المفتوح للأدمن فقط</label>
-                <div style="display: flex; gap: 6px;">
-                  <input type="text" id="adminCatalogLinkInline" class="glass-input field-control" dir="ltr" readonly />
-                  <button type="button" class="royal-glass-btn" style="padding: 7px 11px; font-size: 0.72rem;" onclick="copyInputValue('adminCatalogLinkInline', 'تم نسخ رابط الكتالوج المفتوح للأدمن')">نسخ</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="admin-cards-grid admin-full-grid">
-            <div class="admin-action-card" onclick="openModal('shareLinkModal')">
-              <div>
-                <div class="admin-card-icon">⛓</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">رابط العمل والصلاحية</div>
-                <div id="cardShopIdSummary" class="admin-card-meta" dir="ltr">?client=royal-tech&work</div>
-              </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">رابط العمل الخاص بالمتجر ونهاية صلاحيته.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openModal('licenseLockModal')">
-              <div>
-                <div class="admin-card-icon">🔒</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">نهاية صلاحية المتجر والحظر</div>
-                <div id="cardLockSummary" class="admin-card-meta">نشط</div>
-              </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">تحديد نهاية صلاحية المتجر وحالة الحظر.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openServiceEditorModal(-1)">
-              <div>
-                <div class="admin-card-icon">✦</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">شرائح الخدمات والإشهارات</div>
-                <div id="adminSlidesCountMeta" class="admin-card-meta">6 شرائح</div>
-              </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">تعديل أو إضافة خدمة أو إشهار بالعربية والفرنسية.</div>
-            </div>
-
-            <div class="admin-action-card" onclick="openModal('backupModal')">
-              <div>
-                <div class="admin-card-icon">⤓</div>
-                <div style="font-weight: 800; font-size: 0.82rem; margin-top: 6px;">النسخ الاحتياطي</div>
-                <div id="cardShopModeSummary" class="admin-card-meta">بيع + تفعيلات</div>
-              </div>
-              <div style="font-size: 0.7rem; color: var(--text-muted);">تصدير واستيراد JSON.</div>
-            </div>
-          </div>
-
-          <h3 style="margin: 10px 0 4px; font-size: 0.84rem; font-weight: 800;">شرائح الخدمات والإشهارات</h3>
-          <div id="adminServicesManageList" class="admin-items-list"></div>
-        </section>
-      </div>
-
-      <!-- حقوق الحفظ والسنة في أسفل الواجهة -->
-      <footer class="copyright-footer-bar">
-        © <span class="gold-year" id="copyrightYearText">2026</span> <span id="copyrightBrandText" dir="ltr">FAROUK LUXURY</span> — جميع الحقوق محفوظة • Tous droits réservés
-      </footer>
-    </section>
-  </div>
-
-  <!-- نافذة إضافة متجر جديد -->
-  <div id="newShopSetupModal" class="modal-overlay" onclick="handleBackdropClose(event, 'newShopSetupModal')">
-    <div class="modal-sheet" style="max-width: 460px;">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة متجر جديد — نوع العمل والصلاحية والرابط</h3>
-        <button type="button" class="close-circle" onclick="closeModal('newShopSetupModal')">✕</button>
-      </div>
-      <form onsubmit="confirmCreateShopWithExpiryAndLink(event)">
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="newShopNameInput">اسم المتجر / التاجر *</label>
-          <input type="text" id="newShopNameInput" class="glass-input field-control" required placeholder="مثال: متجر النخبة" oninput="previewNewShopWorkLink()" />
-        </div>
-
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="newShopServiceModeSelect">مجال عمل المتجر *</label>
-          <select id="newShopServiceModeSelect" class="glass-input field-control">
-            <option value="both">بيع المنتجات + التفعيلات والاشتراكات معاً (الكل)</option>
-            <option value="sales_only">بيع المنتجات فقط (كتالوج + فاتورة)</option>
-            <option value="activations_only">التفعيلات والاشتراكات فقط (Activation / Abonnement)</option>
-          </select>
-        </div>
-
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="newShopExpiryInput">نهاية صلاحية المتجر (يتوقف العمل تلقائياً بعد هذا التاريخ)</label>
-          <input type="date" id="newShopExpiryInput" class="glass-input field-control" dir="ltr" />
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label class="field-label" for="newShopWorkLinkPreview">رابط العمل الخاص بالمتجر</label>
-          <div style="display: flex; gap: 6px;">
-            <input type="text" id="newShopWorkLinkPreview" class="glass-input field-control" dir="ltr" readonly />
-            <button type="button" class="soft-glass-btn" style="padding: 7px 11px; font-size: 0.72rem;" onclick="copyInputValue('newShopWorkLinkPreview', 'تم نسخ رابط العمل')">نسخ</button>
-          </div>
-        </div>
-
-        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">
-          حفظ المتجر وتفعيل رابط العمل
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة أو تعديل منتج في كتالوج التاجر/العميل من الجهاز -->
-  <div id="workProductEditorModal" class="modal-overlay" onclick="handleBackdropClose(event, 'workProductEditorModal')">
-    <div class="modal-sheet" style="max-width: 450px;">
-      <div class="modal-header">
-        <h3 id="workProductEditorTitle" style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة منتج إلى الكتالوج</h3>
-        <button type="button" class="close-circle" onclick="closeModal('workProductEditorModal')">✕</button>
-      </div>
-      <form onsubmit="saveWorkCatalogProduct(event)">
-        <input type="hidden" id="editWorkProductIdx" value="-1" />
-
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="workProdNameInput">اسم المنتج *</label>
-          <input type="text" id="workProdNameInput" class="glass-input field-control" required placeholder="مثال: عطر فاخر / هاتف / جهاز" />
-        </div>
-
-        <div class="admin-form-grid two-col" style="margin-bottom: 8px;">
-          <div>
-            <label class="field-label" for="workProdPriceInput">الثمن (MAD) *</label>
-            <input type="number" id="workProdPriceInput" class="glass-input field-control" dir="ltr" min="1" required placeholder="250" />
-          </div>
-          <div>
-            <label class="field-label" for="workProdStockInput">الكمية المتوفرة</label>
-            <input type="number" id="workProdStockInput" class="glass-input field-control" dir="ltr" min="0" value="10" />
-          </div>
-        </div>
-
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="workProdDescInput">وصف مختصر (اختياري)</label>
-          <input type="text" id="workProdDescInput" class="glass-input field-control" placeholder="تفاصيل المنتج" />
-        </div>
-
-        <div style="margin-bottom: 10px;">
-          <label class="field-label">صورة المنتج من الجهاز *</label>
-          <label class="royal-glass-btn" style="display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 0.76rem; cursor: pointer;">
-            <span>📷 اختر صورة المنتج من جهازك</span>
-            <input type="file" id="workProdFileInput" accept="image/*" style="display: none;" onchange="handleWorkProductDeviceImage(event)" />
-          </label>
-          <div id="workProdImgPreviewBox" style="margin-top: 8px; display: none;">
-            <img id="workProdImgPreview" src="" alt="معاينة المنتج" style="width: 96px; height: 96px; object-fit: cover; border-radius: 12px;" />
-          </div>
-        </div>
-
-        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">
-          حفظ المنتج في الكتالوج
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة الكود السري -->
-  <div id="secretGateModal" class="modal-overlay" onclick="handleBackdropClose(event, 'secretGateModal')">
-    <div class="modal-sheet" style="max-width: 360px;">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">أدخل الكود السري</h3>
-        <button type="button" class="close-circle" onclick="closeModal('secretGateModal')">✕</button>
-      </div>
-      <form onsubmit="submitSecretGate(event)">
-        <input type="password" id="secretCodeField" class="glass-input field-control" dir="ltr" required placeholder="••••••••••" style="margin-bottom: 8px;" />
-        <div id="secretCodeError" style="display: none; color: #f3b5b5; font-size: 0.72rem; font-weight: 700; margin-bottom: 8px;">الكود السري غير صحيح.</div>
-        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;">دخول</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة إضافة/تعديل شريحة خدمة أو إشهار بالعربية والفرنسية -->
-  <div id="serviceEditorModal" class="modal-overlay" onclick="handleBackdropClose(event, 'serviceEditorModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="serviceEditorHeading" style="margin: 0; font-size: 0.88rem; font-weight: 800;">إضافة أو تعديل خدمة / إشهار</h3>
-        <button type="button" class="close-circle" onclick="closeModal('serviceEditorModal')">✕</button>
-      </div>
-      <form onsubmit="saveServiceSlide(event)">
-        <input type="hidden" id="editSlideIndex" value="-1" />
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideTitleInput">عنوان الخدمة أو الإشهار (بالعربية) *</label>
-          <input type="text" id="slideTitleInput" class="glass-input field-control" required />
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideTitleFrInput">Titre du service ou de l'annonce (بالفرنسية) *</label>
-          <input type="text" id="slideTitleFrInput" class="glass-input field-control" dir="ltr" required />
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideParagraphInput">الفقرة الرئيسية (بالعربية) *</label>
-          <textarea id="slideParagraphInput" class="glass-input field-control" rows="2" required style="resize: vertical;"></textarea>
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideParagraphFrInput">Paragraphe principal (بالفرنسية) *</label>
-          <textarea id="slideParagraphFrInput" class="glass-input field-control" dir="ltr" rows="2" required style="resize: vertical;"></textarea>
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideExtraInput">فقرة إضافية (بالعربية)</label>
-          <textarea id="slideExtraInput" class="glass-input field-control" rows="2" style="resize: vertical;"></textarea>
-        </div>
-        <div style="margin-bottom: 8px;">
-          <label class="field-label" for="slideExtraFrInput">Paragraphe supplémentaire (بالفرنسية)</label>
-          <textarea id="slideExtraFrInput" class="glass-input field-control" dir="ltr" rows="2" style="resize: vertical;"></textarea>
-        </div>
-        <div style="margin-bottom: 10px;">
-          <label class="field-label" for="slideImageUrlInput">رابط صورة مصغرة أو رفع من الجهاز</label>
-          <input type="text" id="slideImageUrlInput" class="glass-input field-control" dir="ltr" placeholder="https://..." style="margin-bottom: 6px;" />
-          <label class="soft-glass-btn" style="display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; font-size: 0.72rem;">
-            <span>📷 رفع صورة مصغرة</span>
-            <input type="file" id="slideImageFileInput" accept="image/*" style="display: none;" onchange="handleSlideFileUpload(event)" />
-          </label>
-        </div>
-        <button type="submit" class="royal-glass-btn" style="width: 100%; padding: 9px 12px; font-size: 0.8rem;">حفظ الشريحة</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- نافذة الصلاحية والحظر للمتجر الحالي -->
-  <div id="licenseLockModal" class="modal-overlay" onclick="handleBackdropClose(event, 'licenseLockModal')">
-    <div class="modal-sheet" style="max-width: 390px;">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">نهاية صلاحية المتجر والحظر</h3>
-        <button type="button" class="close-circle" onclick="closeModal('licenseLockModal')">✕</button>
-      </div>
-      <div style="margin-bottom: 10px;">
-        <label class="field-label" for="shopExpiresAtInput">تاريخ نهاية صلاحية المتجر ورابط العمل</label>
-        <input type="date" id="shopExpiresAtInput" class="glass-input field-control" dir="ltr" onchange="updateShopLockSettings()" />
-      </div>
-      <button type="button" id="shopSuspendedToggleBtn" class="soft-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;" onclick="toggleShopSuspendedFlag()">
-        تبديل حالة الحظر
-      </button>
-    </div>
-  </div>
-
-  <!-- نافذة رابط العمل ونهاية الصلاحية للمتجر -->
-  <div id="shareLinkModal" class="modal-overlay" onclick="handleBackdropClose(event, 'shareLinkModal')">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">رابط العمل وصلاحية المتجر</h3>
-        <button type="button" class="close-circle" onclick="closeModal('shareLinkModal')">✕</button>
-      </div>
-
-      <label class="field-label" for="workShopLinkOutput">رابط العمل الخاص بالمتجر</label>
-      <div style="display: flex; gap: 6px; margin-bottom: 10px;">
-        <input type="text" id="workShopLinkOutput" class="glass-input field-control" dir="ltr" readonly />
-        <button type="button" class="royal-glass-btn" style="padding: 7px 11px; font-size: 0.72rem;" onclick="copyInputValue('workShopLinkOutput', 'تم نسخ رابط العمل')">نسخ</button>
-      </div>
-
-      <label class="field-label" for="modalShopExpiryInput">نهاية صلاحية المتجر</label>
-      <input type="date" id="modalShopExpiryInput" class="glass-input field-control" dir="ltr" onchange="updateShopExpiryFromModal()" />
-    </div>
-  </div>
-
-  <!-- نافذة النسخ الاحتياطي -->
-  <div id="backupModal" class="modal-overlay" onclick="handleBackdropClose(event, 'backupModal')">
-    <div class="modal-sheet" style="max-width: 390px;">
-      <div class="modal-header">
-        <h3 style="margin: 0; font-size: 0.88rem; font-weight: 800;">النسخ الاحتياطي والبيانات</h3>
-        <button type="button" class="close-circle" onclick="closeModal('backupModal')">✕</button>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 8px;">
-        <button type="button" class="royal-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem;" onclick="exportMenuBackup()">تصدير نسخة احتياطية JSON</button>
-        <label class="soft-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem; text-align: center; cursor: pointer;">
-          <span>استيراد ملف JSON</span>
-          <input type="file" accept=".json,application/json" style="display: none;" onchange="importMenuBackup(event)" />
-        </label>
-        <button type="button" class="soft-glass-btn" style="width: 100%; padding: 8px 12px; font-size: 0.78rem; color: #f3b5b5;" onclick="restoreDefaultMenu()">استعادة الافتراضي</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toastMsg" class="toast-msg"></div>
-
-  <script>
-    const SECRET_CODE_KEY = 'Farou.2026';
-    const STORAGE_KEY = 'FAROUK_LUXURY_CLIENT_PORTAL_V21';
-    const WORK_LOGS_KEY = 'FAROUK_LUXURY_SHOP_WORK_LOGS_V1';
-    const SNAPSHOT_META_KEY = 'FAROUK_LUXURY_EMBEDDED_TS_V1';
-    const ADMIN_OWNER_PHONE = '212630473498';
-    const DEFAULT_ROOT_USERNAME = 'farouk';
-    const DEFAULT_ROOT_PASSWORD = '*/2122*/999';
-    const DEFAULT_CLIENT_SUBTITLE = 'المنتجات والتطبيقات والخدمات الرقمية';
-    const SMALL_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=60';
-
-    const SUBSCRIPTION_PLANS = [
-      { id: 'plan-1m', name: 'اشتراك تطبيق شهر واحد (1 Mois)', priceMAD: 45 },
-      { id: 'plan-3m', name: 'اشتراك تطبيق 3 أشهر (3 Mois)', priceMAD: 95 },
-      { id: 'plan-6m', name: 'اشتراك تطبيق 6 أشهر (6 Mois)', priceMAD: 150 },
-      { id: 'plan-12m', name: 'تفعيل / اشتراك سنوي 12 شهراً (12 Mois)', priceMAD: 220 }
-    ];
-
-    const CURRENCY_CONFIG = {
-      MAD: { rate: 1, symbol: 'MAD', prefix: false },
-      EUR: { rate: 0.093, symbol: '€', prefix: true },
-      USD: { rate: 0.10, symbol: '$', prefix: true }
-    };
-
-    const DEFAULT_SERVICE_SLIDES = [
-      {
-        title: 'تطوير وتجهيز التطبيقات والمنصات الرقمية',
-        titleFr: 'Développement d’Applications et Plateformes Numériques',
-        paragraph: 'بناء تطبيقات ومنصات رقمية متكاملة بواجهات عصرية وسريعة الاستجابة تناسب الهواتف والحواسب.',
-        paragraphFr: 'Création d’applications et de plateformes digitales complètes avec des interfaces modernes et fluides sur mobile et ordinateur.',
-        extraParagraph: 'وضوح في الأداء واستقرار في التشغيل وسهولة في الاستخدام.',
-        extraParagraphFr: 'Performance optimale, stabilité garantie et prise en main intuitive.',
-        image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=400&q=60'
-      },
-      {
-        title: 'إدارة الاشتراكات والتفعيلات والخدمات الرقمية',
-        titleFr: 'Gestion des Abonnements, Activations et Services Digitaux',
-        paragraph: 'تنظيم ومتابعة الاشتراكات والتفعيلات للعملاء والشركاء بدقة ووضوح وسرعة إنجاز.',
-        paragraphFr: 'Organisation et suivi précis des abonnements et activations pour vos clients et partenaires avec rapidité.',
-        extraParagraph: 'متابعة منظمة للباقات والعملاء دون تعقيد.',
-        extraParagraphFr: 'Suivi structuré des offres et des clients sans complexité.',
-        image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=60'
-      },
-      {
-        title: 'إشهار المتاجر والمنتجات وعرضها بأسلوب راقٍ للعملاء',
-        titleFr: 'Mise en Avant des Boutiques et Produits avec Élégance',
-        paragraph: 'إبراز منتجاتك وعروضك أمام العملاء بأسلوب بصري أنيق يرفع الثقة ويسهّل اتخاذ قرار الطلب الفوري.',
-        paragraphFr: 'Mettez en valeur vos produits et offres devant vos clients avec un style visuel élégant qui inspire confiance et facilite la commande.',
-        extraParagraph: 'عرض واضح للتفاصيل وربط مباشر للتواصل عبر الواتساب.',
-        extraParagraphFr: 'Présentation claire des détails et lien direct vers WhatsApp.',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
-      },
-      {
-        title: 'إشهار التجار ورواد الأعمال وتوسيع حضورهم الرقمي',
-        titleFr: 'Promotion des Commerçants et Développement de leur Présence Digitale',
-        paragraph: 'منح التجار وأصحاب المشاريع مساحة إشهارية منظمة تعرّف بخدماتهم وتفتح لهم قنوات تواصل مباشرة مع الزبناء.',
-        paragraphFr: 'Offrez aux commerçants et entrepreneurs un espace promotionnel structuré qui valorise leurs services et ouvre un contact direct.',
-        extraParagraph: 'حضور احترافي يعكس جودة النشاط ويقرّب العميل من التاجر.',
-        extraParagraphFr: 'Une présence professionnelle qui reflète la qualité de l’activité et rapproche le client du commerçant.',
-        image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=60'
-      },
-      {
-        title: 'تصميم الواجهات والهويات الرقمية للمشاريع',
-        titleFr: 'Design d’Interfaces et Identités Visuelles de Projets',
-        paragraph: 'تصميم واجهات عرض متاجر وخدمات بهوية منظمة تبرز قيمة المشروع وتعرض منتجاته بوضوح.',
-        paragraphFr: 'Conception de vitrines et boutiques digitales élégantes mettant en valeur vos produits et services.',
-        extraParagraph: 'توافق كامل على الهواتف والحواسب.',
-        extraParagraphFr: 'Compatibilité totale sur smartphones, tablettes et ordinateurs.',
-        image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=60'
-      },
-      {
-        title: 'تنظيم المبيعات والفواتير وسجلات العملاء',
-        titleFr: 'Gestion des Ventes, Factures et Registres Clients',
-        paragraph: 'أدوات لتنظيم عمليات البيع، متابعة الكميات، إصدار الفواتير، وحفظ سجلات العملاء والطلبات.',
-        paragraphFr: 'Outils dédiés pour gérer les ventes, suivre les stocks, éditer les factures et archiver les dossiers clients.',
-        extraParagraph: 'بيانات منظمة وواضحة للعمل اليومي.',
-        extraParagraphFr: 'Données claires et structurées pour votre activité quotidienne.',
-        image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=400&q=60'
-      }
-    ];
-
-    const ADMIN_CATALOG_EXTRA_SLIDES = [
-      {
-        title: 'العمل في الإدارة بالتفعيل والاشتراك وتوفير رابط كتالوج لإشهار المنتجات أو الأعمال',
-        titleFr: 'Administration par Activation et Abonnement avec Lien Catalogue pour Produits et Activités',
-        paragraph: 'إدارة كاملة للتفعيلات والاشتراكات مع توفير رابط كتالوج مخصص لإشهار منتجاتك أو أعمالك وعرض اسمك ورقم الواتساب مباشرة للعملاء.',
-        paragraphFr: 'Gestion complète des activations et abonnements avec un lien catalogue dédié pour promouvoir vos produits ou activités, votre nom et votre numéro WhatsApp.',
-        extraParagraph: 'سهولة في نشر الرابط والتواصل الفوري عبر الواتساب لإتمام الطلبات والتفعيلات.',
-        extraParagraphFr: 'Partage simple du lien et contact WhatsApp direct pour finaliser vos commandes et activations.',
-        image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=60'
-      }
-    ];
-
-    const OFFICIAL_SHOPS_CODE = {
-      'royal-tech': {
-        id: 'royal-tech',
-        title: 'FAROUK LUXURY TECH',
-        subtitle: DEFAULT_CLIENT_SUBTITLE,
-        whatsapp: '212630473498',
-        enableSales: true,
-        enableActivations: true,
-        expiresAt: '',
-        suspended: false,
-        items: [
-          {
-            id: 1,
-            nameAr: 'هاتف ذكي فائق الأداء',
-            nameFr: 'Flagship Smartphone',
-            category: 'منتج',
-            priceMAD: 3890,
-            stockQty: 8,
-            descAr: 'أداء سريع واستقرار عالٍ.',
-            image: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=400&q=60'
-          },
-          {
-            id: 2,
-            nameAr: 'جهاز بث ذكي 4K Ultra HD',
-            nameFr: '4K Smart TV Box',
-            category: 'منتج',
-            priceMAD: 640,
-            stockQty: 14,
-            descAr: 'جهاز بث منزلي ذكي بدقة 4K.',
-            image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=400&q=60'
-          }
-        ]
-      }
-    };
-
-    /* EMBEDDED_SNAPSHOT_START */
-    const EMBEDDED_SNAPSHOT_DATA = null;
-    /* EMBEDDED_SNAPSHOT_END */
-
-    let state = {
-      brandName: 'FAROUK LUXURY',
-      ownerWhatsapp: ADMIN_OWNER_PHONE,
-      rootUsername: DEFAULT_ROOT_USERNAME,
-      rootPassword: DEFAULT_ROOT_PASSWORD,
-      currency: 'MAD',
-      activeShopId: 'royal-tech',
-      slides: JSON.parse(JSON.stringify(DEFAULT_SERVICE_SLIDES)),
-      shops: {}
-    };
-
-    let shopWorkLogs = {};
-    let pageMode = 'root_auth';
-    let isWorkLinkAuthenticated = false;
-    let isSecretUnlocked = false;
-    let isShopsVaultOpen = false;
-    let expandedShopId = '';
-    let serviceIndex = 0;
-    let serviceTimer = null;
-    let servicePaused = false;
-    let touchRestartTimer = null;
-    let officialShopBanQuery = '';
-    let draftSlideImage = '';
-    let draftWorkProductImage = '';
-    let workCart = [];
-    let currentWorkWorkspaceTab = 'catalog';
-    let toastTimer = null;
-
-    function getActiveSlidesForCurrentView() {
-      const baseSlides = normalizeSlidesArray(state.slides);
-      if (pageMode === 'admin_services_view') {
-        const hasActivationSlide = baseSlides.some(s =>
-          (s.title || '').includes('التفعيل والاشتراك') || (s.title || '').includes('إشهار المنتجات')
-        );
-        return hasActivationSlide ? baseSlides : [...baseSlides, ...ADMIN_CATALOG_EXTRA_SLIDES];
-      }
-      return baseSlides;
-    }
-
-    function syncRoyalBrandHeaderAndFooter() {
-      const brandTitle = state.brandName || 'FAROUK LUXURY';
-      const headerBrandEl = document.getElementById('royalHeaderBrandTitle');
-      const yearEl = document.getElementById('copyrightYearText');
-      const brandEl = document.getElementById('copyrightBrandText');
-      if (headerBrandEl) headerBrandEl.textContent = brandTitle;
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-      if (brandEl) brandEl.textContent = brandTitle;
-    }
-
-    function buildBundledHtmlWithCurrentData() {
-      const snapshotTs = Date.now();
-      const bundlePayload = {
-        snapshotUpdatedAt: snapshotTs,
-        state: JSON.parse(JSON.stringify(state)),
-        shopWorkLogs: JSON.parse(JSON.stringify(shopWorkLogs))
-      };
-      const serialized = JSON.stringify(bundlePayload)
-        .replace(/<\/script>/gi, '<\\/script>');
-
-      const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const startMarker = '/* EMBEDDED_SNAPSHOT_START */';
-      const endMarker = '/* EMBEDDED_SNAPSHOT_END */';
-      const startIdx = rawHtml.indexOf(startMarker);
-      const endIdx = rawHtml.indexOf(endMarker);
-
-      if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
-        const before = rawHtml.slice(0, startIdx + startMarker.length);
-        const after = rawHtml.slice(endIdx);
-        return `${before}\n    const EMBEDDED_SNAPSHOT_DATA = ${serialized};\n    ${after}`;
-      }
-
-      return rawHtml.replace(
-        /const EMBEDDED_SNAPSHOT_DATA\s*=\s*[\s\S]*?;/,
-        `const EMBEDDED_SNAPSHOT_DATA = ${serialized};`
-      );
-    }
-
-    function copySourceCodeWithCurrentData() {
-      persistAll();
-      const bundledHtml = buildBundledHtmlWithCurrentData();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(bundledHtml)
-          .then(() => showToast('تم نسخ الكود مدمجاً بكل بياناتك — الصقه في GitHub'))
-          .catch(() => fallbackCopyText(bundledHtml, 'تم نسخ الكود مدمجاً بكل بياناتك'));
-      } else {
-        fallbackCopyText(bundledHtml, 'تم نسخ الكود مدمجاً بكل بياناتك');
-      }
-    }
-
-    function copyFullSourceCode() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullHtml)
-          .then(() => showToast('تم نسخ القالب البرمجي الكامل'))
-          .catch(() => fallbackCopyText(fullHtml, 'تم نسخ القالب البرمجي الكامل'));
-      } else {
-        fallbackCopyText(fullHtml, 'تم نسخ القالب البرمجي الكامل');
-      }
-    }
-
-    function fallbackCopyText(text, msg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(msg);
-      } catch (_) {
-        showToast('تعذر النسخ تلقائياً');
-      }
-      document.body.removeChild(ta);
-    }
-
-    function sanitizeItemsArray(rawItems) {
-      if (!Array.isArray(rawItems)) return [];
-      return rawItems
-        .filter(it => it && typeof it === 'object')
-        .map((it, idx) => ({
-          id: Number.isFinite(Number(it.id)) && Number(it.id) > 0 ? Number(it.id) : (idx + 1),
-          name: String(it.name || it.nameAr || 'منتج').trim(),
-          nameAr: String(it.nameAr || it.name || 'منتج').trim(),
-          nameFr: String(it.nameFr || it.nameAr || it.name || 'Produit').trim(),
-          type: String(it.type || it.category || 'منتج').trim(),
-          category: String(it.category || it.type || 'منتج').trim(),
-          price: Math.max(1, Number(it.price ?? it.priceMAD) || 100),
-          priceMAD: Math.max(1, Number(it.priceMAD ?? it.price) || 100),
-          stockQty: Math.max(0, parseInt(it.stockQty ?? it.qty ?? 1, 10) || 0),
-          desc: String(it.desc || it.descAr || '').trim(),
-          descAr: String(it.descAr || it.desc || '').trim(),
-          image: String(it.image || SMALL_FALLBACK_IMAGE).trim() || SMALL_FALLBACK_IMAGE
-        }));
-    }
-
-    function getShopCapabilities(shop) {
-      const salesEnabled = typeof shop.enableSales === 'boolean' ? shop.enableSales : true;
-      const activationsEnabled = typeof shop.enableActivations === 'boolean' ? shop.enableActivations : false;
-      return { salesEnabled, activationsEnabled };
-    }
-
-    function getShopModeText(shop) {
-      const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-      if (salesEnabled && activationsEnabled) return 'بيع المنتجات + التفعيلات والاشتراكات معاً';
-      if (activationsEnabled) return 'التفعيلات واشتراكات التطبيقات (Activation / Abonnement)';
-      if (salesEnabled) return 'بيع المنتجات (كتالوج + فاتورة)';
-      return 'غير مفعّل';
-    }
-
-    function compressImageToSmallDataUrl(file, maxSide = 360, quality = 0.65) {
-      return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width || maxSide;
-            let h = img.height || maxSide;
-            if (w > h) {
-              if (w > maxSide) {
-                h = Math.round((h * maxSide) / w);
-                w = maxSide;
-              }
-            } else if (h > maxSide) {
-              w = Math.round((w * maxSide) / h);
-              h = maxSide;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, w);
-            canvas.height = Math.max(1, h);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = () => resolve(SMALL_FALLBACK_IMAGE);
-          img.src = ev.target.result;
-        };
-        reader.onerror = () => resolve(SMALL_FALLBACK_IMAGE);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastMsg');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function getTodayDateString() {
-      const n = new Date();
-      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
-    }
-
-    function setCurrency(code) {
-      if (!CURRENCY_CONFIG[code]) return;
-      state.currency = code;
-      document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.curr === code));
-      persistAll();
-      renderOfficialShopBanList();
-      showToast(`العملة: ${code}`);
-    }
-
-    function buildFallbackShop(id) {
-      return {
-        id,
-        title: id === 'royal-tech' ? 'FAROUK LUXURY TECH' : id,
-        subtitle: DEFAULT_CLIENT_SUBTITLE,
-        whatsapp: state.ownerWhatsapp || ADMIN_OWNER_PHONE,
-        enableSales: true,
-        enableActivations: true,
-        expiresAt: '',
-        suspended: false,
-        items: []
-      };
-    }
-
-    function ensureShopEntry(shopId) {
-      const id = (shopId || 'royal-tech').trim() || 'royal-tech';
-      const official = OFFICIAL_SHOPS_CODE[id];
-
-      if (!state.shops[id]) {
-        state.shops[id] = official
-          ? JSON.parse(JSON.stringify(official))
-          : buildFallbackShop(id);
-      }
-
-      const s = state.shops[id];
-      s.id = id;
-      if (!s.title) s.title = official?.title || id;
-      if (!s.subtitle) s.subtitle = official?.subtitle || DEFAULT_CLIENT_SUBTITLE;
-      if (!s.whatsapp) s.whatsapp = official?.whatsapp || state.ownerWhatsapp || ADMIN_OWNER_PHONE;
-      if (typeof s.enableSales !== 'boolean') s.enableSales = typeof official?.enableSales === 'boolean' ? official.enableSales : true;
-      if (typeof s.enableActivations !== 'boolean') s.enableActivations = typeof official?.enableActivations === 'boolean' ? official.enableActivations : false;
-      if (typeof s.expiresAt !== 'string') s.expiresAt = official?.expiresAt || '';
-      if (typeof s.suspended !== 'boolean') s.suspended = Boolean(official?.suspended);
-      if (!Array.isArray(s.items)) {
-        s.items = official && Array.isArray(official.items) ? sanitizeItemsArray(official.items) : [];
-      } else {
-        s.items = sanitizeItemsArray(s.items);
-      }
-
-      return s;
-    }
-
-    function getCurrentShop() {
-      return ensureShopEntry(state.activeShopId);
-    }
-
-    function isShopLocked(shop) {
-      if (!shop) return false;
-      if (shop.suspended) return true;
-      if (shop.expiresAt && /^\d{4}-\d{2}-\d{2}$/.test(shop.expiresAt) && getTodayDateString() > shop.expiresAt) return true;
-      return false;
-    }
-
-    function normalizeSlidesArray(slidesArr) {
-      if (!Array.isArray(slidesArr) || !slidesArr.length) {
-        return JSON.parse(JSON.stringify(DEFAULT_SERVICE_SLIDES));
-      }
-      return slidesArr.map((sl, idx) => {
-        const def = DEFAULT_SERVICE_SLIDES[idx % DEFAULT_SERVICE_SLIDES.length];
-        return {
-          title: sl.title || def.title,
-          titleFr: sl.titleFr || def.titleFr,
-          paragraph: sl.paragraph || def.paragraph,
-          paragraphFr: sl.paragraphFr || def.paragraphFr,
-          extraParagraph: sl.extraParagraph ?? def.extraParagraph,
-          extraParagraphFr: sl.extraParagraphFr ?? def.extraParagraphFr,
-          image: sl.image || def.image || SMALL_FALLBACK_IMAGE
-        };
-      });
-    }
-
-    function applyBundleObject(bundle) {
-      if (!bundle || typeof bundle !== 'object') return;
-      const nextState = bundle.state && typeof bundle.state === 'object' ? bundle.state : bundle;
-      if (nextState.brandName) state.brandName = nextState.brandName;
-      if (nextState.ownerWhatsapp) state.ownerWhatsapp = String(nextState.ownerWhatsapp).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
-      if (nextState.rootUsername) state.rootUsername = String(nextState.rootUsername);
-      if (nextState.rootPassword) state.rootPassword = String(nextState.rootPassword);
-      if (nextState.currency && CURRENCY_CONFIG[nextState.currency]) state.currency = nextState.currency;
-      if (Array.isArray(nextState.slides) && nextState.slides.length > 0) {
-        state.slides = normalizeSlidesArray(nextState.slides);
-      }
-
-      if (nextState.shops && typeof nextState.shops === 'object') {
-        Object.keys(nextState.shops).forEach(id => {
-          const savedShop = nextState.shops[id];
-          if (savedShop && typeof savedShop === 'object') {
-            state.shops[id] = savedShop;
-          }
-        });
-      }
-
-      if (nextState.activeShopId) state.activeShopId = nextState.activeShopId;
-
-      if (bundle.shopWorkLogs && typeof bundle.shopWorkLogs === 'object') {
-        Object.keys(bundle.shopWorkLogs).forEach(shopId => {
-          if (Array.isArray(bundle.shopWorkLogs[shopId])) {
-            shopWorkLogs[shopId] = bundle.shopWorkLogs[shopId];
-          }
-        });
-      }
-    }
-
-    function loadSavedState() {
-      state.shops = {};
-      Object.keys(OFFICIAL_SHOPS_CODE).forEach(id => {
-        state.shops[id] = JSON.parse(JSON.stringify(OFFICIAL_SHOPS_CODE[id]));
-      });
-      shopWorkLogs = {};
-
-      const hasEmbedded = Boolean(EMBEDDED_SNAPSHOT_DATA && typeof EMBEDDED_SNAPSHOT_DATA === 'object');
-      const embeddedTs = hasEmbedded ? (Number(EMBEDDED_SNAPSHOT_DATA.snapshotUpdatedAt) || 0) : 0;
-
-      let appliedTs = 0;
-      try {
-        appliedTs = Number(localStorage.getItem(SNAPSHOT_META_KEY) || 0) || 0;
-      } catch (_) {}
-
-      const isNewerEmbeddedSnapshot = hasEmbedded && embeddedTs > 0 && embeddedTs > appliedTs;
-
-      if (isNewerEmbeddedSnapshot) {
-        applyBundleObject(EMBEDDED_SNAPSHOT_DATA);
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(shopWorkLogs));
-          localStorage.setItem(SNAPSHOT_META_KEY, String(embeddedTs));
-        } catch (_) {}
-      } else {
-        if (hasEmbedded) {
-          applyBundleObject(EMBEDDED_SNAPSHOT_DATA);
-        }
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') {
-              applyBundleObject({ state: parsed });
-            }
-          }
-        } catch (_) {}
-
-        try {
-          const rawLogs = localStorage.getItem(WORK_LOGS_KEY);
-          if (rawLogs) {
-            const parsedLogs = JSON.parse(rawLogs);
-            if (parsedLogs && typeof parsedLogs === 'object') {
-              Object.keys(parsedLogs).forEach(shopId => {
-                if (Array.isArray(parsedLogs[shopId])) {
-                  shopWorkLogs[shopId] = parsedLogs[shopId];
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الرسمي | متجر التطبيقات</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        play: {
+                            green: '#01875f',
+                            'green-hover': '#017351',
+                            'green-light': '#e6f3ef',
+                            text: '#202124',
+                            muted: '#5f6368',
+                            border: '#dadce0',
+                            surface: '#f8f9fa'
+                        }
+                    }
                 }
-              });
             }
-          }
-        } catch (_) {}
-      }
-
-      state.slides = normalizeSlidesArray(state.slides);
-      Object.keys(state.shops).forEach(id => ensureShopEntry(id));
-      ensureShopEntry(state.activeShopId);
-    }
-
-    function persistAll() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        localStorage.setItem(WORK_LOGS_KEY, JSON.stringify(shopWorkLogs));
-      } catch (_) {}
-      syncRoyalBrandHeaderAndFooter();
-      updateAllSummaries();
-      updateShareModal();
-    }
-
-    function getBasePageUrl() {
-      return (window.location.origin && window.location.origin !== 'null')
-        ? `${window.location.origin}${window.location.pathname}`
-        : (window.location.href.split('?')[0] || 'http://localhost:8080/App.html');
-    }
-
-    function buildModeUrl(paramName, paramValue, extraFlag) {
-      const u = new URL(getBasePageUrl(), 'http://localhost:8080/App.html');
-      u.searchParams.set(paramName, paramValue);
-      let out = u.toString();
-      if (extraFlag) {
-        out += (out.includes('?') ? '&' : '?') + extraFlag;
-      }
-      return out;
-    }
-
-    function copySpecificUrl(url) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('تم نسخ الرابط'));
-      } else {
-        fallbackCopyText(url, 'تم نسخ الرابط');
-      }
-    }
-
-    function copyInputValue(id, msg) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(el.value).then(() => showToast(msg));
-      } else {
-        fallbackCopyText(el.value, msg);
-      }
-    }
-
-    function resolvePageRouteMode() {
-      const rawHref = window.location.href || '';
-      const rawSearch = window.location.search || '';
-      const params = new URLSearchParams(rawSearch);
-
-      const hasWorkFlag = params.has('work') || /(?:[?&]|#)work(?:=|&|$)/i.test(rawHref);
-      const clientParam = params.get('client') || params.get('shop');
-      const servicesParam = params.get('services');
-
-      if (clientParam) {
-        state.activeShopId = clientParam;
-        ensureShopEntry(state.activeShopId);
-        if (hasWorkFlag) {
-          return 'work_only';
         }
-        return 'root_auth';
-      }
-
-      if (servicesParam === 'admin_only' || servicesParam === 'clients' || params.has('admin_catalog')) {
-        return 'admin_services_view';
-      }
-
-      return 'root_auth';
-    }
-
-    function applyVisibilityLayout() {
-      syncRoyalBrandHeaderAndFooter();
-
-      const shop = getCurrentShop();
-      const servicesBanner = document.getElementById('publicServicesBannerBlock');
-      const suspendedBox = document.getElementById('suspendedBannerView');
-      const gateBox = document.getElementById('credentialsGateBox');
-      const gateSubtitle = document.getElementById('credentialsGateSubtitle');
-      const workBox = document.getElementById('workStationBox');
-      const secretBtn = document.getElementById('secretAdminTriggerBtn');
-      const currGroup = document.getElementById('currencySwitcherGroup');
-      const topBarRow = document.getElementById('topBarRow');
-      const topBrandPill = document.getElementById('topBrandPill');
-      const bannerStageGrid = document.getElementById('bannerStageGrid');
-      const bannerControlsRow = document.getElementById('bannerControlsRow');
-
-      const ownerDigits = (state.ownerWhatsapp || ADMIN_OWNER_PHONE).replace(/\D/g, '') || ADMIN_OWNER_PHONE;
-      const clientDigits = (shop.whatsapp || ownerDigits).replace(/\D/g, '') || ownerDigits;
-
-      const bannerWaLink = document.getElementById('bannerWhatsappNumberBtn');
-      const bannerWaText = document.getElementById('bannerWhatsappNumberText');
-      const suspendedWaLink = document.getElementById('suspendedWaLink');
-
-      if (bannerWaLink) bannerWaLink.href = `https://wa.me/${ownerDigits}`;
-      if (bannerWaText) bannerWaText.textContent = `+${ownerDigits}`;
-      if (suspendedWaLink) suspendedWaLink.href = `https://wa.me/${clientDigits}`;
-
-      if (pageMode === 'work_only' && !isSecretUnlocked) {
-        if (topBarRow) topBarRow.style.display = 'none';
-        if (servicesBanner) servicesBanner.style.display = 'none';
-        document.getElementById('hiddenAdminDrawer').style.display = 'none';
-        if (serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
-
-        if (!isWorkLinkAuthenticated) {
-          if (workBox) workBox.style.display = 'none';
-          if (suspendedBox) suspendedBox.style.display = 'none';
-          if (gateSubtitle) gateSubtitle.textContent = `أدخل اسم المستخدم وكلمة المرور لفتح عمل ${shop.title}.`;
-          if (gateBox) gateBox.style.display = 'block';
-          document.title = `${shop.title} | تسجيل الدخول`;
-          return;
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8f9fa;
+            color: #202124;
+            -webkit-tap-highlight-color: transparent;
         }
-
-        if (gateBox) gateBox.style.display = 'none';
-        const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-        if (isShopLocked(shop) || (!salesEnabled && !activationsEnabled)) {
-          if (workBox) workBox.style.display = 'none';
-          if (suspendedBox) suspendedBox.style.display = 'block';
-        } else {
-          if (suspendedBox) suspendedBox.style.display = 'none';
-          if (workBox) workBox.style.display = 'block';
-          renderShopWorkInterface(shop);
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
-        return;
-      }
-
-      if (pageMode === 'root_auth' && !isSecretUnlocked) {
-        if (topBarRow) topBarRow.style.display = 'none';
-        if (servicesBanner) servicesBanner.style.display = 'none';
-        if (workBox) workBox.style.display = 'none';
-        if (suspendedBox) suspendedBox.style.display = 'none';
-        document.getElementById('hiddenAdminDrawer').style.display = 'none';
-        if (gateSubtitle) gateSubtitle.textContent = 'أدخل اسم المستخدم وكلمة المرور للمتابعة.';
-        if (gateBox) gateBox.style.display = 'block';
-        document.title = `${state.brandName} | الدخول`;
-        if (serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
-        return;
-      }
-
-      if (pageMode === 'admin_services_view' && !isSecretUnlocked) {
-        if (topBarRow) topBarRow.style.display = 'none';
-        if (gateBox) gateBox.style.display = 'none';
-        if (workBox) workBox.style.display = 'none';
-        if (suspendedBox) suspendedBox.style.display = 'none';
-        document.getElementById('hiddenAdminDrawer').style.display = 'none';
-        if (secretBtn) secretBtn.style.display = 'none';
-        if (currGroup) currGroup.style.display = 'none';
-        document.title = `${state.brandName} | كتالوج الأدمن`;
-        if (servicesBanner) {
-          servicesBanner.style.display = 'block';
-          if (bannerStageGrid) bannerStageGrid.style.display = 'grid';
-          if (bannerControlsRow) bannerControlsRow.style.display = 'flex';
-          const dotsEl = document.getElementById('serviceBannerDots');
-          if (dotsEl) dotsEl.style.display = 'flex';
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
-        startServiceBannerTimer();
-        return;
-      }
-
-      if (topBarRow) topBarRow.style.display = 'flex';
-      if (bannerStageGrid) bannerStageGrid.style.display = 'grid';
-      if (bannerControlsRow) bannerControlsRow.style.display = 'flex';
-      const dotsEl = document.getElementById('serviceBannerDots');
-      if (dotsEl) dotsEl.style.display = 'flex';
-
-      if (secretBtn) secretBtn.style.display = 'inline-block';
-      if (currGroup) currGroup.style.display = 'inline-flex';
-      if (topBrandPill) topBrandPill.innerHTML = `♛ <span class="gold-gradient-text" dir="ltr">${state.brandName}</span> • <span>خدماتنا</span>`;
-      document.title = `${state.brandName} | خدماتنا وما نقدمه`;
-      if (gateBox) gateBox.style.display = 'none';
-      if (workBox) workBox.style.display = 'none';
-      if (suspendedBox) suspendedBox.style.display = 'none';
-      if (servicesBanner) servicesBanner.style.display = 'block';
-      startServiceBannerTimer();
-    }
-
-    function renderShopWorkInterface(shop) {
-      document.title = `${shop.title} | إدارة العمل`;
-      document.getElementById('workShopIdText').textContent = shop.id;
-      document.getElementById('workShopTitleText').textContent = shop.title;
-      document.getElementById('workActiveModeBadge').textContent = getShopModeText(shop);
-
-      const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-      const dualTabs = document.getElementById('workDualModeTabs');
-      const catalogSec = document.getElementById('workCatalogSection');
-      const actSec = document.getElementById('workActivationSection');
-
-      if (salesEnabled && activationsEnabled) {
-        dualTabs.style.display = 'flex';
-        if (currentWorkWorkspaceTab !== 'catalog' && currentWorkWorkspaceTab !== 'activation') {
-          currentWorkWorkspaceTab = 'catalog';
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
         }
-        catalogSec.style.display = currentWorkWorkspaceTab === 'catalog' ? 'block' : 'none';
-        actSec.style.display = currentWorkWorkspaceTab === 'activation' ? 'block' : 'none';
-        document.getElementById('tabWorkCatalogBtn').classList.toggle('pill-active', currentWorkWorkspaceTab === 'catalog');
-        document.getElementById('tabWorkActivationBtn').classList.toggle('pill-active', currentWorkWorkspaceTab === 'activation');
-      } else {
-        dualTabs.style.display = 'none';
-        catalogSec.style.display = salesEnabled ? 'block' : 'none';
-        actSec.style.display = activationsEnabled ? 'block' : 'none';
-      }
+        .modal-animate {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes toastSlide {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-animate {
+            animation: toastSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-      if (salesEnabled) {
-        renderWorkCatalogGrid(shop);
-        renderWorkCartBox();
-      }
+    <!-- ===================== HEADER / NAVBAR ===================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-play-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
 
-      if (activationsEnabled) {
-        populateActivationPlansDropdown();
-      }
+                <!-- Logo & Store Title -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="resetFilters()">
+                    <div class="w-10 h-10 rounded-xl bg-play-green flex items-center justify-center shadow-md shadow-play-green/25 text-white shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 id="headerStoreName" class="text-lg sm:text-xl font-extrabold text-play-text leading-tight">متجري الرسمي</h1>
+                            <!-- Admin Badge (Hidden in Client Mode) -->
+                            <span id="adminBadge" class="hidden text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full">
+                                وضع الإدارة
+                            </span>
+                        </div>
+                        <p id="headerSubtitle" class="text-[11px] font-medium text-play-muted">
+                            تنزيل التطبيقات الرسمية مباشرة وبأمان
+                        </p>
+                    </div>
+                </div>
 
-      renderWorkCustomersList(shop.id);
-    }
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input
+                            type="text"
+                            id="searchInputDesktop"
+                            placeholder="ابحث عن تطبيقات، ألعاب، أو أدوات..."
+                            class="w-full bg-gray-100 hover:bg-gray-200/70 focus:bg-white border border-transparent focus:border-play-green rounded-full py-2.5 pr-11 pl-4 text-sm outline-none transition-all"
+                            oninput="handleSearch(this.value)"
+                        >
+                        <i data-lucide="search" class="w-4 h-4 text-play-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
 
-    function switchWorkWorkspaceTab(tabName) {
-      currentWorkWorkspaceTab = tabName;
-      renderShopWorkInterface(getCurrentShop());
-    }
+                <!-- Admin Actions (COMPLETELY REMOVED / HIDDEN in Client Mode) -->
+                <div id="adminControlsBar" class="hidden items-center gap-2">
+                    <button
+                        onclick="openAddAppModal()"
+                        class="flex items-center gap-1.5 bg-play-green-light hover:bg-play-green text-play-green hover:text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-full transition-all active:scale-95"
+                    >
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>إضافة تطبيق</span>
+                    </button>
+                    <button
+                        onclick="openClientLinkModal()"
+                        class="flex items-center gap-1.5 bg-play-green hover:bg-play-green-hover text-white text-xs sm:text-sm font-bold px-3.5 sm:px-4 py-2.5 rounded-full shadow-md shadow-play-green/25 transition-all active:scale-95"
+                    >
+                        <i data-lucide="link-2" class="w-4 h-4"></i>
+                        <span>توليد رابط العميل</span>
+                    </button>
+                </div>
 
-    function renderWorkCatalogGrid(shop) {
-      const grid = document.getElementById('workCatalogProductsGrid');
-      if (!grid) return;
-      const items = Array.isArray(shop.items) ? shop.items : [];
+            </div>
 
-      if (!items.length) {
-        grid.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align: center; padding: 18px 10px; color: var(--text-muted); font-size: 0.78rem;">
-            الكتالوج فارغ حالياً — اضغط على <strong>+ إضافة منتج من الجهاز</strong> لإضافة منتجاتك.
-          </div>
-        `;
-        return;
-      }
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input
+                        type="text"
+                        id="searchInputMobile"
+                        placeholder="ابحث عن تطبيق أو لعبة..."
+                        class="w-full bg-gray-100 focus:bg-white border border-transparent focus:border-play-green rounded-full py-2.5 pr-10 pl-4 text-sm outline-none transition-all"
+                        oninput="handleSearch(this.value)"
+                    >
+                    <i data-lucide="search" class="w-4 h-4 text-play-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+            </div>
 
-      grid.innerHTML = items.map((item, idx) => `
-        <div class="work-product-card">
-          <div class="work-product-img-wrap" onclick="addProductToWorkCart(${idx})" title="اضغط لإضافة المنتج إلى الفاتورة">
-            <img src="${item.image || SMALL_FALLBACK_IMAGE}" alt="${item.nameAr}" loading="lazy" />
-            <span class="work-product-stock-tag">المخزون: ${item.stockQty ?? 0}</span>
-          </div>
-          <div class="work-product-body">
+            <!-- Category Filter Chips -->
+            <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+        <!-- Section Heading -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="work-product-title">${item.nameAr}</div>
-              ${item.descAr ? `<div style="font-size:0.68rem; color:var(--text-muted); margin-top:2px;">${item.descAr}</div>` : ''}
+                <h2 class="text-xl sm:text-2xl font-extrabold text-play-text flex items-center gap-2">
+                    <span id="sectionTitle">جميع التطبيقات</span>
+                    <span id="appsCountBadge" class="text-xs font-bold bg-play-green-light text-play-green px-2.5 py-1 rounded-full">0</span>
+                </h2>
+                <p id="sectionHint" class="text-sm text-play-muted mt-0.5">تطبيقات موثوقة وجاهزة للتثبيت المباشر</p>
             </div>
-            <div style="margin-top:6px;">
-              <div class="work-product-price" dir="ltr">${item.priceMAD} MAD</div>
-              <div style="display:flex; gap:5px; margin-top:6px;">
-                <button type="button" class="royal-glass-btn" style="flex:1; padding:5px 8px; font-size:0.7rem;" onclick="addProductToWorkCart(${idx})">
-                  + للفاتورة
-                </button>
-                <button type="button" class="soft-glass-btn" style="padding:5px 8px; font-size:0.68rem;" onclick="openWorkProductEditorModal(${idx})">
-                  تعديل
-                </button>
-                <button type="button" class="soft-glass-btn" style="padding:5px 7px; font-size:0.68rem; color:#f3b5b5;" onclick="deleteWorkCatalogProduct(${idx})">
-                  ✕
-                </button>
-              </div>
+        </div>
+
+        <!-- Apps Grid -->
+        <section id="appsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Populated dynamically -->
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-center bg-white rounded-3xl border border-dashed border-gray-300">
+            <div class="w-16 h-16 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400 mb-4">
+                <i data-lucide="package-search" class="w-8 h-8"></i>
             </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openWorkProductEditorModal(idx) {
-      const shop = getCurrentShop();
-      draftWorkProductImage = '';
-      document.getElementById('editWorkProductIdx').value = String(idx);
-      const previewBox = document.getElementById('workProdImgPreviewBox');
-      const previewImg = document.getElementById('workProdImgPreview');
-
-      if (idx >= 0 && shop.items[idx]) {
-        const it = shop.items[idx];
-        document.getElementById('workProductEditorTitle').textContent = 'تعديل المنتج';
-        document.getElementById('workProdNameInput').value = it.nameAr || '';
-        document.getElementById('workProdPriceInput').value = it.priceMAD || 100;
-        document.getElementById('workProdStockInput').value = it.stockQty ?? 10;
-        document.getElementById('workProdDescInput').value = it.descAr || '';
-        draftWorkProductImage = it.image || '';
-        if (draftWorkProductImage) {
-          previewImg.src = draftWorkProductImage;
-          previewBox.style.display = 'block';
-        } else {
-          previewBox.style.display = 'none';
-        }
-      } else {
-        document.getElementById('workProductEditorTitle').textContent = 'إضافة منتج من الجهاز';
-        document.getElementById('workProdNameInput').value = '';
-        document.getElementById('workProdPriceInput').value = '';
-        document.getElementById('workProdStockInput').value = '10';
-        document.getElementById('workProdDescInput').value = '';
-        previewBox.style.display = 'none';
-      }
-      openModal('workProductEditorModal');
-    }
-
-    async function handleWorkProductDeviceImage(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      draftWorkProductImage = await compressImageToSmallDataUrl(file, 360, 0.68);
-      const previewBox = document.getElementById('workProdImgPreviewBox');
-      const previewImg = document.getElementById('workProdImgPreview');
-      if (previewImg && previewBox) {
-        previewImg.src = draftWorkProductImage;
-        previewBox.style.display = 'block';
-      }
-      showToast('تم تحميل صورة المنتج من الجهاز');
-    }
-
-    function saveWorkCatalogProduct(e) {
-      e.preventDefault();
-      const shop = getCurrentShop();
-      const idx = parseInt(document.getElementById('editWorkProductIdx').value, 10);
-      const nameAr = document.getElementById('workProdNameInput').value.trim();
-      const priceMAD = Math.max(1, Number(document.getElementById('workProdPriceInput').value) || 100);
-      const stockQty = Math.max(0, parseInt(document.getElementById('workProdStockInput').value, 10) || 0);
-      const descAr = document.getElementById('workProdDescInput').value.trim();
-
-      if (!nameAr) return;
-      const image = draftWorkProductImage || SMALL_FALLBACK_IMAGE;
-
-      const productObj = {
-        id: (idx >= 0 && shop.items[idx]) ? shop.items[idx].id : Date.now(),
-        name: nameAr,
-        nameAr,
-        nameFr: nameAr,
-        type: 'منتج',
-        category: 'منتج',
-        price: priceMAD,
-        priceMAD,
-        stockQty,
-        desc: descAr,
-        descAr,
-        image
-      };
-
-      if (idx >= 0 && shop.items[idx]) {
-        shop.items[idx] = productObj;
-        showToast('تم تحديث المنتج في الكتالوج');
-      } else {
-        shop.items.unshift(productObj);
-        showToast('تمت إضافة المنتج إلى الكتالوج');
-      }
-
-      persistAll();
-      renderWorkCatalogGrid(shop);
-      closeModal('workProductEditorModal');
-    }
-
-    function deleteWorkCatalogProduct(idx) {
-      const shop = getCurrentShop();
-      if (!shop.items[idx]) return;
-      shop.items.splice(idx, 1);
-      persistAll();
-      renderWorkCatalogGrid(shop);
-      showToast('تم حذف المنتج');
-    }
-
-    function addProductToWorkCart(idx) {
-      const shop = getCurrentShop();
-      const product = shop.items[idx];
-      if (!product) return;
-
-      const existing = workCart.find(line => line.productId === product.id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        workCart.push({
-          productId: product.id,
-          nameAr: product.nameAr,
-          priceMAD: Number(product.priceMAD) || 0,
-          qty: 1
-        });
-      }
-      renderWorkCartBox();
-      showToast(`أُضيف "${product.nameAr}" إلى الفاتورة`);
-    }
-
-    function changeWorkCartQty(idx, delta) {
-      if (!workCart[idx]) return;
-      workCart[idx].qty += delta;
-      if (workCart[idx].qty <= 0) {
-        workCart.splice(idx, 1);
-      }
-      renderWorkCartBox();
-    }
-
-    function clearWorkCart() {
-      workCart = [];
-      renderWorkCartBox();
-    }
-
-    function renderWorkCartBox() {
-      const container = document.getElementById('workCartItemsContainer');
-      const countBadge = document.getElementById('workCartCountBadge');
-      const totalEl = document.getElementById('workCartTotalMad');
-      if (!container) return;
-
-      const totalQty = workCart.reduce((acc, it) => acc + it.qty, 0);
-      const totalMad = workCart.reduce((acc, it) => acc + (it.priceMAD * it.qty), 0);
-
-      if (countBadge) countBadge.textContent = String(totalQty);
-      if (totalEl) totalEl.textContent = String(totalMad);
-
-      if (!workCart.length) {
-        container.innerHTML = `<div style="font-size:0.73rem; color:var(--text-muted); text-align:center; padding:8px;">اختر منتجاً من الكتالوج أعلاه لتجهيزه في الفاتورة.</div>`;
-        return;
-      }
-
-      container.innerHTML = workCart.map((line, idx) => `
-        <div class="work-cart-line">
-          <div>
-            <strong style="color:var(--accent-champagne);">${line.nameAr}</strong>
-            <span style="color:var(--text-muted); margin-right:6px;" dir="ltr">(${line.priceMAD} MAD × ${line.qty})</span>
-          </div>
-          <div style="display:flex; align-items:center; gap:5px;">
-            <button type="button" class="soft-glass-btn" style="padding:2px 8px; font-size:0.74rem;" onclick="changeWorkCartQty(${idx}, -1)">-</button>
-            <span style="font-weight:800; min-width:18px; text-align:center;">${line.qty}</span>
-            <button type="button" class="soft-glass-btn" style="padding:2px 8px; font-size:0.74rem;" onclick="changeWorkCartQty(${idx}, 1)">+</button>
-            <span style="color:var(--accent-gold-bright); font-weight:800; margin-right:6px;" dir="ltr">${line.priceMAD * line.qty} MAD</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function finalizeCatalogInvoice() {
-      if (!workCart.length) {
-        showToast('اختر منتجاً واحداً على الأقل من الكتالوج');
-        return;
-      }
-
-      const shop = getCurrentShop();
-      const customerName = document.getElementById('workCatalogCustomerName').value.trim() || 'زبون مباشر';
-      const note = document.getElementById('workCatalogNoteInput').value.trim();
-
-      workCart.forEach(line => {
-        const found = shop.items.find(it => it.id === line.productId);
-        if (found && typeof found.stockQty === 'number') {
-          found.stockQty = Math.max(0, found.stockQty - line.qty);
-        }
-      });
-
-      const totalMad = workCart.reduce((acc, it) => acc + (it.priceMAD * it.qty), 0);
-      const summaryItems = workCart.map(it => `${it.nameAr} (×${it.qty})`).join(' + ');
-      const invoiceCode = 'FAC-' + String(Date.now()).slice(-6);
-      const dateStr = new Date().toLocaleString('ar-MA');
-
-      const record = {
-        invoiceCode,
-        dateStr,
-        customerName,
-        typeLabel: 'بيع منتجات',
-        itemLabel: summaryItems,
-        amountMAD: totalMad,
-        note
-      };
-
-      if (!Array.isArray(shopWorkLogs[shop.id])) {
-        shopWorkLogs[shop.id] = [];
-      }
-      shopWorkLogs[shop.id].unshift(record);
-      persistAll();
-
-      renderWorkInvoiceCard(shop, record, workCart.slice());
-      workCart = [];
-      renderWorkCartBox();
-      renderWorkCatalogGrid(shop);
-      renderWorkCustomersList(shop.id);
-      document.getElementById('workCatalogCustomerName').value = '';
-      document.getElementById('workCatalogNoteInput').value = '';
-      showToast(`تم إصدار الفاتورة ${invoiceCode}`);
-    }
-
-    function populateActivationPlansDropdown() {
-      const sel = document.getElementById('actPlanSelect');
-      if (!sel) return;
-      sel.innerHTML = SUBSCRIPTION_PLANS.map((p, idx) =>
-        `<option value="${idx}" data-price="${p.priceMAD}" data-label="${p.name}">${p.name} — ${p.priceMAD} MAD</option>`
-      ).join('');
-      syncActivationPlanPrice();
-    }
-
-    function syncActivationPlanPrice() {
-      const sel = document.getElementById('actPlanSelect');
-      const amt = document.getElementById('actAmountInput');
-      const opt = sel && sel.options[sel.selectedIndex];
-      if (opt && amt) {
-        amt.value = opt.getAttribute('data-price') || 45;
-      }
-    }
-
-    function submitActivationOrAbonnement() {
-      const shop = getCurrentShop();
-      const serviceType = document.getElementById('actServiceTypeSelect').value || 'Activation';
-      const appName = document.getElementById('actAppNameInput').value.trim();
-      const planSel = document.getElementById('actPlanSelect');
-      const opt = planSel && planSel.options[planSel.selectedIndex];
-      const planLabel = opt ? (opt.getAttribute('data-label') || opt.textContent) : '';
-      const amountMAD = Math.max(0, Number(document.getElementById('actAmountInput').value) || 0);
-      const deviceCode = document.getElementById('actDeviceCodeInput').value.trim();
-      const customerName = document.getElementById('actCustomerNameInput').value.trim() || 'زبون مباشر';
-
-      const fullLabel = appName ? `${appName} — ${planLabel}` : planLabel;
-      const invoiceCode = 'ACT-' + String(Date.now()).slice(-6);
-      const dateStr = new Date().toLocaleString('ar-MA');
-
-      const record = {
-        invoiceCode,
-        dateStr,
-        customerName,
-        typeLabel: serviceType,
-        itemLabel: fullLabel,
-        amountMAD,
-        note: deviceCode ? `MAC/ID: ${deviceCode}` : ''
-      };
-
-      if (!Array.isArray(shopWorkLogs[shop.id])) {
-        shopWorkLogs[shop.id] = [];
-      }
-      shopWorkLogs[shop.id].unshift(record);
-      persistAll();
-
-      renderWorkInvoiceCard(shop, record, null);
-      renderWorkCustomersList(shop.id);
-      document.getElementById('actAppNameInput').value = '';
-      document.getElementById('actDeviceCodeInput').value = '';
-      document.getElementById('actCustomerNameInput').value = '';
-      showToast(`تم تسجيل ${serviceType} وإصدار الفاتورة ${invoiceCode}`);
-    }
-
-    function renderWorkInvoiceCard(shop, record, cartLines) {
-      const linesHtml = Array.isArray(cartLines) && cartLines.length
-        ? `<div style="margin:6px 0; padding:6px 8px; background:#f4f4f7; border-radius:8px;">
-            ${cartLines.map(l => `<div style="display:flex; justify-content:space-between;"><span>${l.nameAr} × ${l.qty}</span><strong dir="ltr">${l.priceMAD * l.qty} MAD</strong></div>`).join('')}
-          </div>`
-        : `<div><strong>التفاصيل:</strong> ${record.itemLabel}</div>`;
-
-      document.getElementById('workInvoiceResult').innerHTML = `
-        <div class="work-invoice-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="font-size:0.92rem;">${shop.title}</strong>
-            <span style="font-size:0.76rem; font-weight:800; color:#8b6c0b;" dir="ltr">${record.invoiceCode}</span>
-          </div>
-          <div style="font-size:0.78rem; line-height:1.75;">
-            <div><strong>نوع العملية:</strong> ${record.typeLabel}</div>
-            <div><strong>الزبون:</strong> ${record.customerName}</div>
-            ${linesHtml}
-            ${record.note ? `<div><strong>ملاحظة / كود:</strong> ${record.note}</div>` : ''}
-            <div><strong>التاريخ:</strong> ${record.dateStr}</div>
-            <div style="margin-top:6px; font-size:0.94rem;"><strong>المبلغ الإجمالي:</strong> ${record.amountMAD} MAD</div>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderWorkCustomersList(shopId) {
-      const box = document.getElementById('workCustomersList');
-      if (!box) return;
-      const list = Array.isArray(shopWorkLogs[shopId]) ? shopWorkLogs[shopId] : [];
-      if (!list.length) {
-        box.innerHTML = `<div style="font-size:0.74rem; color:var(--text-muted); text-align:center; padding:8px;">لا توجد فواتير أو زبناء مسجلين بعد.</div>`;
-        return;
-      }
-
-      box.innerHTML = list.map(r => `
-        <div class="customer-record-item">
-          <div>
-            <strong style="color:var(--accent-champagne);">${r.customerName}</strong>
-            <span style="color:var(--text-muted); margin-right:6px;">• ${r.typeLabel}: ${r.itemLabel}</span>
-            ${r.note ? `<span style="color:var(--accent-gold-bright); margin-right:6px;">(${r.note})</span>` : ''}
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="color:var(--accent-gold-bright); font-weight:800;" dir="ltr">${r.amountMAD} MAD</span>
-            <span style="font-size:0.68rem; color:var(--text-muted);" dir="ltr">${r.invoiceCode}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function submitCredentialsGate(e) {
-      e.preventDefault();
-      const u = document.getElementById('gateUsernameInput').value.trim();
-      const p = document.getElementById('gatePasswordInput').value.trim();
-      const expectedU = (state.rootUsername || DEFAULT_ROOT_USERNAME).trim();
-      const expectedP = (state.rootPassword || DEFAULT_ROOT_PASSWORD).trim();
-
-      if (u === expectedU && p === expectedP) {
-        document.getElementById('gateErrorMsg').style.display = 'none';
-        if (pageMode === 'work_only') {
-          isWorkLinkAuthenticated = true;
-          applyVisibilityLayout();
-          refreshAllPanels();
-          showToast('تم التحقق وفتح رابط العمل');
-          return;
-        }
-        pageMode = 'root_unlocked';
-        applyVisibilityLayout();
-        renderServiceBanner();
-        refreshAllPanels();
-        showToast('تم التحقق بنجاح');
-      } else {
-        document.getElementById('gateErrorMsg').style.display = 'block';
-      }
-    }
-
-    function renderServiceBanner() {
-      applyVisibilityLayout();
-      if (pageMode !== 'root_unlocked' && pageMode !== 'admin_services_view' && !isSecretUnlocked) return;
-
-      const slides = getActiveSlidesForCurrentView();
-      if (!slides.length) return;
-      if (serviceIndex >= slides.length) serviceIndex = 0;
-      if (serviceIndex < 0) serviceIndex = slides.length - 1;
-
-      const item = slides[serviceIndex];
-      const img = document.getElementById('serviceBannerImg');
-      if (img) {
-        img.src = item.image || SMALL_FALLBACK_IMAGE;
-        img.alt = item.title;
-      }
-      document.getElementById('serviceSlideTitle').textContent = item.title || '';
-      document.getElementById('serviceSlideTitleFr').textContent = item.titleFr || '';
-      document.getElementById('serviceSlideParagraph').textContent = item.paragraph || '';
-      document.getElementById('serviceSlideParagraphFr').textContent = item.paragraphFr || '';
-      document.getElementById('serviceSlideExtraParagraph').textContent = item.extraParagraph || '';
-      document.getElementById('serviceSlideExtraParagraphFr').textContent = item.extraParagraphFr || '';
-      document.getElementById('serviceSlideCounter').textContent = `${serviceIndex + 1} / ${slides.length}`;
-
-      document.getElementById('serviceBannerDots').innerHTML = slides.map((_, i) => `
-        <button type="button" class="banner-dot ${i === serviceIndex ? 'active' : ''}" onclick="selectServiceSlide(${i})" aria-label="شريحة ${i + 1}"></button>
-      `).join('');
-    }
-
-    function selectServiceSlide(i) { serviceIndex = i; renderServiceBanner(); }
-    function stepServiceBanner(delta) {
-      const len = getActiveSlidesForCurrentView().length;
-      if (len) { serviceIndex = (serviceIndex + delta + len) % len; renderServiceBanner(); }
-    }
-
-    function handleBannerStageTouch() {
-      if (serviceTimer) {
-        clearInterval(serviceTimer);
-        serviceTimer = null;
-      }
-      if (touchRestartTimer) {
-        clearTimeout(touchRestartTimer);
-      }
-      touchRestartTimer = setTimeout(() => {
-        touchRestartTimer = null;
-        startServiceBannerTimer();
-      }, 1000);
-    }
-
-    function pauseServiceBanner(paused) {
-      servicePaused = paused;
-      if (paused && serviceTimer) { clearInterval(serviceTimer); serviceTimer = null; }
-      else if (!paused && !touchRestartTimer) startServiceBannerTimer();
-    }
-
-    function startServiceBannerTimer() {
-      if (serviceTimer) clearInterval(serviceTimer);
-      if (touchRestartTimer) return;
-      if (pageMode !== 'root_unlocked' && pageMode !== 'admin_services_view' && !isSecretUnlocked) return;
-      serviceTimer = setInterval(() => {
-        if (!servicePaused && !document.hidden) {
-          const len = getActiveSlidesForCurrentView().length;
-          if (len > 1) { serviceIndex = (serviceIndex + 1) % len; renderServiceBanner(); }
-        }
-      }, 4200);
-    }
-
-    function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add('open'); }
-    function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove('open'); }
-    function handleBackdropClose(e, id) { if (e.target && e.target.id === id) closeModal(id); }
-
-    function openSecretGate() {
-      if (isSecretUnlocked) {
-        document.getElementById('hiddenAdminDrawer').style.display = 'block';
-        refreshAllPanels();
-        return;
-      }
-      document.getElementById('secretCodeError').style.display = 'none';
-      const inp = document.getElementById('secretCodeField');
-      inp.value = '';
-      openModal('secretGateModal');
-      setTimeout(() => inp.focus(), 60);
-    }
-
-    function submitSecretGate(e) {
-      e.preventDefault();
-      if (document.getElementById('secretCodeField').value.trim() === SECRET_CODE_KEY) {
-        isSecretUnlocked = true;
-        document.getElementById('secretCodeError').style.display = 'none';
-        closeModal('secretGateModal');
-        document.getElementById('hiddenAdminDrawer').style.display = 'block';
-        applyVisibilityLayout();
-        renderServiceBanner();
-        refreshAllPanels();
-        showToast('تم فتح لوحة الأدمن');
-      } else {
-        document.getElementById('secretCodeError').style.display = 'block';
-      }
-    }
-
-    function lockSecretGate() {
-      isSecretUnlocked = false;
-      isWorkLinkAuthenticated = false;
-      isShopsVaultOpen = false;
-      expandedShopId = '';
-      document.getElementById('hiddenAdminDrawer').style.display = 'none';
-      pageMode = resolvePageRouteMode();
-      applyVisibilityLayout();
-      renderServiceBanner();
-      refreshAllPanels();
-      showToast('تم قفل لوحة الأدمن');
-    }
-
-    function toggleShopsVaultDrawer(forceOpen) {
-      if (typeof forceOpen === 'boolean') isShopsVaultOpen = forceOpen;
-      else isShopsVaultOpen = !isShopsVaultOpen;
-      syncShopsVaultUI();
-    }
-
-    function toggleShopAccordionCard(shopId) {
-      if (!state.shops[shopId]) return;
-      if (state.activeShopId !== shopId) {
-        state.activeShopId = shopId;
-        expandedShopId = shopId;
-        persistAll();
-        refreshAllPanels();
-        return;
-      }
-      expandedShopId = (expandedShopId === shopId) ? '' : shopId;
-      renderOfficialShopBanList();
-    }
-
-    function syncShopsVaultUI() {
-      const drawer = document.getElementById('vaultShopsDrawer');
-      const badge = document.getElementById('vaultStateBadge');
-      const arrow = document.getElementById('vaultArrowIcon');
-      const countEl = document.getElementById('vaultShopsCountText');
-      if (countEl) countEl.textContent = String(Object.keys(state.shops).length);
-      if (drawer) drawer.style.display = isShopsVaultOpen ? 'flex' : 'none';
-      if (badge) badge.textContent = isShopsVaultOpen ? 'مفتوحة' : 'مخفية';
-      if (arrow) arrow.textContent = isShopsVaultOpen ? '▲' : '▼';
-    }
-
-    function refreshAllPanels() {
-      const shop = getCurrentShop();
-      updateAllSummaries();
-
-      if (isSecretUnlocked) {
-        const { salesEnabled, activationsEnabled } = getShopCapabilities(shop);
-        document.getElementById('shopSelectorDropdown').innerHTML = Object.values(state.shops).map(s => `
-          <option value="${s.id}" ${s.id === shop.id ? 'selected' : ''}>${s.title} (${s.id})</option>
-        `).join('');
-        document.getElementById('activeShopEnableSales').checked = salesEnabled;
-        document.getElementById('activeShopEnableActivations').checked = activationsEnabled;
-        document.getElementById('liveRootUsernameInput').value = state.rootUsername || DEFAULT_ROOT_USERNAME;
-        document.getElementById('liveRootPasswordInput').value = state.rootPassword || DEFAULT_ROOT_PASSWORD;
-        syncShopsVaultUI();
-        renderOfficialShopBanList();
-        renderAdminServicesList();
-        updateShareModal();
-      }
-    }
-
-    function updateAllSummaries() {
-      const shop = getCurrentShop();
-      document.getElementById('dashActiveShopBadge').textContent = shop.title;
-      document.getElementById('adminSlidesCountMeta').textContent = `${state.slides.length} شرائح`;
-      document.getElementById('cardShopModeSummary').textContent = getShopModeText(shop);
-      document.getElementById('cardShopIdSummary').textContent = `?client=${shop.id}&work`;
-
-      const lockSummary = document.getElementById('cardLockSummary');
-      if (isShopLocked(shop)) {
-        lockSummary.textContent = shop.suspended ? 'محظور' : `منتهي (${shop.expiresAt})`;
-      } else {
-        lockSummary.textContent = shop.expiresAt ? `نشط حتى ${shop.expiresAt}` : 'نشط';
-      }
-      document.getElementById('shopExpiresAtInput').value = shop.expiresAt || '';
-      document.getElementById('modalShopExpiryInput').value = shop.expiresAt || '';
-      document.getElementById('shopSuspendedToggleBtn').textContent = shop.suspended ? 'فك الحظر عن التاجر' : 'حظر التاجر الآن';
-    }
-
-    function updateActiveShopServiceFlags() {
-      if (!isSecretUnlocked) return;
-      const shop = getCurrentShop();
-      shop.enableSales = !!document.getElementById('activeShopEnableSales').checked;
-      shop.enableActivations = !!document.getElementById('activeShopEnableActivations').checked;
-      persistAll();
-      renderOfficialShopBanList();
-      showToast('تم تحديث خدمات المتجر');
-    }
-
-    function slugifyShopName(name) {
-      return (name || '')
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '') || ('shop-' + Date.now().toString(36));
-    }
-
-    function openNewShopCreationModal() {
-      if (!isSecretUnlocked) return;
-      const nameInp = document.getElementById('newShopNameInput');
-      const modeSel = document.getElementById('newShopServiceModeSelect');
-      const expInp = document.getElementById('newShopExpiryInput');
-      nameInp.value = '';
-      if (modeSel) modeSel.value = 'both';
-      expInp.value = '';
-      previewNewShopWorkLink();
-      openModal('newShopSetupModal');
-      setTimeout(() => nameInp.focus(), 60);
-    }
-
-    function previewNewShopWorkLink() {
-      const rawName = document.getElementById('newShopNameInput')?.value || '';
-      const slug = slugifyShopName(rawName || 'new-shop');
-      const linkBox = document.getElementById('newShopWorkLinkPreview');
-      if (linkBox) {
-        linkBox.value = buildModeUrl('client', slug, 'work');
-      }
-    }
-
-    function confirmCreateShopWithExpiryAndLink(e) {
-      e.preventDefault();
-      if (!isSecretUnlocked) return;
-      const name = document.getElementById('newShopNameInput').value.trim();
-      if (!name) return;
-      const serviceMode = document.getElementById('newShopServiceModeSelect')?.value || 'both';
-      const expiresAt = document.getElementById('newShopExpiryInput').value || '';
-
-      const enableSales = (serviceMode === 'both' || serviceMode === 'sales_only');
-      const enableActivations = (serviceMode === 'both' || serviceMode === 'activations_only');
-
-      let id = slugifyShopName(name);
-      if (state.shops[id]) id = `${id}-${Math.floor(Math.random() * 90 + 10)}`;
-
-      const newShop = {
-        ...buildFallbackShop(id),
-        title: name,
-        enableSales,
-        enableActivations,
-        expiresAt
-      };
-      state.shops[id] = newShop;
-      state.activeShopId = id;
-      isShopsVaultOpen = true;
-      expandedShopId = id;
-      persistAll();
-      refreshAllPanels();
-      closeModal('newShopSetupModal');
-      showToast(`تم إنشاء ${name} (${getShopModeText(newShop)})`);
-    }
-
-    function switchActiveShop(id) {
-      if (!isSecretUnlocked || !state.shops[id]) return;
-      state.activeShopId = id;
-      expandedShopId = id;
-      persistAll();
-      refreshAllPanels();
-      showToast(`تم التبديل إلى ${getCurrentShop().title}`);
-    }
-
-    function updateRootCredentials() {
-      if (!isSecretUnlocked) return;
-      const u = document.getElementById('liveRootUsernameInput')?.value.trim();
-      const p = document.getElementById('liveRootPasswordInput')?.value.trim();
-      if (u) state.rootUsername = u;
-      if (p) state.rootPassword = p;
-      persistAll();
-    }
-
-    function handleOfficialShopBanSearch(val) {
-      officialShopBanQuery = val.trim().toLowerCase();
-      renderOfficialShopBanList();
-    }
-
-    function toggleBanDirectInOfficialCode(shopId) {
-      if (!isSecretUnlocked || !state.shops[shopId]) return;
-      const s = state.shops[shopId];
-      s.suspended = !s.suspended;
-      persistAll();
-      renderOfficialShopBanList();
-      applyVisibilityLayout();
-      showToast(s.suspended ? `تم حظر ${s.title}` : `تم فك الحظر عن ${s.title}`);
-    }
-
-    function renderOfficialShopBanList() {
-      const container = document.getElementById('officialShopBanResults');
-      if (!container || !isSecretUnlocked) return;
-      const list = Object.values(state.shops).filter(s =>
-        !officialShopBanQuery ||
-        (s.title || '').toLowerCase().includes(officialShopBanQuery) ||
-        (s.id || '').toLowerCase().includes(officialShopBanQuery)
-      );
-
-      container.innerHTML = list.length ? list.map(s => {
-        const locked = isShopLocked(s);
-        const isExpanded = expandedShopId === s.id;
-        const isCurrent = state.activeShopId === s.id;
-        const workUrl = buildModeUrl('client', s.id, 'work');
-        const modeText = getShopModeText(s);
-
-        return `
-          <div class="shop-accordion-item">
-            <button type="button" class="shop-name-btn ${isExpanded ? 'expanded' : ''}" onclick="toggleShopAccordionCard('${s.id}')">
-              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-                <span style="font-weight:800; font-size:0.84rem;">${s.title}</span>
-                <span class="${locked ? 'status-pill-banned' : 'status-pill-active'}">${locked ? 'متوقف / منتهي' : 'مفعّل'}</span>
-                <span style="font-size:0.7rem; color:var(--accent-gold-bright); font-weight:700;">${modeText}</span>
-                ${isCurrent ? '<span class="glass-pill" style="padding:2px 7px; font-size:0.66rem; color:var(--accent-champagne);">حالي</span>' : ''}
-              </div>
-              <span style="font-size:0.72rem; font-weight:800; color:var(--accent-champagne);">
-                ${isExpanded ? 'إخفاء ▲' : 'فتح ▼'}
-              </span>
+            <h3 class="text-lg font-bold text-play-text">لا توجد تطبيقات مطابقة</h3>
+            <p class="text-sm text-play-muted mt-1 max-w-sm">جرب البحث بكلمة أخرى أو اختر تصنيفاً مختلفاً من الأعلى.</p>
+            <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 bg-play-green text-white text-sm font-bold rounded-full hover:bg-play-green-hover transition-colors">
+                عرض كل التطبيقات
             </button>
-
-            ${isExpanded ? `
-              <div class="shop-details-panel">
-                <div class="official-shop-actions">
-                  <button type="button" class="royal-glass-btn" style="padding:5px 10px; font-size:0.7rem;" onclick="copySpecificUrl('${workUrl}')">نسخ رابط العمل</button>
-                  <button type="button" class="${s.suspended ? 'unban-direct-btn' : 'ban-direct-btn'}" style="padding:5px 10px; font-size:0.7rem;" onclick="toggleBanDirectInOfficialCode('${s.id}')">
-                    ${s.suspended ? 'فك الحظر' : 'حظر'}
-                  </button>
-                </div>
-
-                <div class="shop-fixed-meta-grid">
-                  <div class="shop-fixed-box">
-                    <div style="color:var(--text-muted); margin-bottom:2px;">المعرّف</div>
-                    <div style="font-weight:700;" dir="ltr">${s.id}</div>
-                  </div>
-                  <div class="shop-fixed-box">
-                    <div style="color:var(--text-muted); margin-bottom:2px;">نهاية صلاحية المتجر</div>
-                    <div style="font-weight:700;" dir="ltr">${s.expiresAt || 'مفتوح'}</div>
-                  </div>
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('') : '<div style="color:var(--text-muted); font-size:0.76rem;">لا توجد متاجر مطابقة.</div>';
-    }
-
-    function openServiceEditorModal(idx) {
-      if (!isSecretUnlocked) return;
-      draftSlideImage = '';
-      document.getElementById('editSlideIndex').value = String(idx);
-      if (idx >= 0 && state.slides[idx]) {
-        const s = state.slides[idx];
-        document.getElementById('serviceEditorHeading').textContent = 'تعديل شريحة خدمة / إشهار';
-        document.getElementById('slideTitleInput').value = s.title || '';
-        document.getElementById('slideTitleFrInput').value = s.titleFr || '';
-        document.getElementById('slideParagraphInput').value = s.paragraph || '';
-        document.getElementById('slideParagraphFrInput').value = s.paragraphFr || '';
-        document.getElementById('slideExtraInput').value = s.extraParagraph || '';
-        document.getElementById('slideExtraFrInput').value = s.extraParagraphFr || '';
-        document.getElementById('slideImageUrlInput').value = (s.image && !s.image.startsWith('data:image')) ? s.image : '';
-        draftSlideImage = (s.image && s.image.startsWith('data:image')) ? s.image : '';
-      } else {
-        document.getElementById('serviceEditorHeading').textContent = 'إضافة شريحة خدمة / إشهار';
-        document.getElementById('slideTitleInput').value = '';
-        document.getElementById('slideTitleFrInput').value = '';
-        document.getElementById('slideParagraphInput').value = '';
-        document.getElementById('slideParagraphFrInput').value = '';
-        document.getElementById('slideExtraInput').value = '';
-        document.getElementById('slideExtraFrInput').value = '';
-        document.getElementById('slideImageUrlInput').value = '';
-      }
-      openModal('serviceEditorModal');
-    }
-
-    async function handleSlideFileUpload(e) {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      draftSlideImage = await compressImageToSmallDataUrl(f, 360, 0.62);
-      document.getElementById('slideImageUrlInput').value = '';
-      showToast('تم تصغير الصورة وتحميلها');
-    }
-
-    function saveServiceSlide(e) {
-      e.preventDefault();
-      if (!isSecretUnlocked) return;
-      const idx = parseInt(document.getElementById('editSlideIndex').value, 10);
-      const entry = {
-        title: document.getElementById('slideTitleInput').value.trim(),
-        titleFr: document.getElementById('slideTitleFrInput').value.trim(),
-        paragraph: document.getElementById('slideParagraphInput').value.trim(),
-        paragraphFr: document.getElementById('slideParagraphFrInput').value.trim(),
-        extraParagraph: document.getElementById('slideExtraInput').value.trim(),
-        extraParagraphFr: document.getElementById('slideExtraFrInput').value.trim(),
-        image: document.getElementById('slideImageUrlInput').value.trim() || draftSlideImage || SMALL_FALLBACK_IMAGE
-      };
-      if (idx >= 0 && state.slides[idx]) { state.slides[idx] = entry; serviceIndex = idx; }
-      else { state.slides.unshift(entry); serviceIndex = 0; }
-      persistAll();
-      renderServiceBanner();
-      renderAdminServicesList();
-      closeModal('serviceEditorModal');
-      showToast('تم حفظ الشريحة');
-    }
-
-    function deleteServiceSlide(idx) {
-      if (!isSecretUnlocked || state.slides.length <= 1) { showToast('يجب الإبقاء على شريحة واحدة'); return; }
-      state.slides.splice(idx, 1);
-      if (serviceIndex >= state.slides.length) serviceIndex = 0;
-      persistAll();
-      renderServiceBanner();
-      renderAdminServicesList();
-      showToast('تم حذف الشريحة');
-    }
-
-    function renderAdminServicesList() {
-      const container = document.getElementById('adminServicesManageList');
-      if (!container || !isSecretUnlocked) return;
-      container.innerHTML = state.slides.map((s, idx) => `
-        <div class="admin-dish-row">
-          <div style="min-width:0; flex:1;">
-            <div style="font-weight:800; font-size:0.78rem;">${idx + 1}. ${s.title}</div>
-            <div style="font-size:0.72rem; color:var(--accent-gold-bright);" dir="ltr">${s.titleFr || ''}</div>
-            <div style="font-size:0.7rem; color:var(--text-muted);">${s.paragraph}</div>
-          </div>
-          <div style="display:flex; gap:5px;">
-            <button type="button" class="soft-glass-btn" style="padding:4px 9px; font-size:0.68rem;" onclick="openServiceEditorModal(${idx})">تعديل</button>
-            <button type="button" class="soft-glass-btn" style="padding:4px 9px; font-size:0.68rem; color:#f3b5b5;" onclick="deleteServiceSlide(${idx})">حذف</button>
-          </div>
         </div>
-      `).join('');
-    }
+    </main>
 
-    function updateShopLockSettings() {
-      if (!isSecretUnlocked) return;
-      const cur = getCurrentShop();
-      cur.expiresAt = document.getElementById('shopExpiresAtInput').value || '';
-      persistAll();
-      renderOfficialShopBanList();
-      applyVisibilityLayout();
-      showToast('تم تحديث نهاية صلاحية المتجر');
-    }
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-white border-t border-play-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-play-muted">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-play-text" id="footerStoreName">متجري الرسمي</span>
+                <span>•</span>
+                <span>جميع الحقوق محفوظة © 2026</span>
+            </div>
+            <div id="footerRightText" class="flex items-center gap-1.5 text-xs font-semibold text-play-green">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>المتجر الرسمي للعملاء - روابط تحميل مباشرة وآمنة</span>
+            </div>
+        </div>
+    </footer>
 
-    function updateShopExpiryFromModal() {
-      if (!isSecretUnlocked) return;
-      const cur = getCurrentShop();
-      cur.expiresAt = document.getElementById('modalShopExpiryInput').value || '';
-      persistAll();
-      renderOfficialShopBanList();
-      applyVisibilityLayout();
-      showToast('تم تحديث نهاية صلاحية المتجر');
-    }
+    <!-- ===================== MODAL: APP DETAILS ===================== -->
+    <div id="detailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-animate bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 sticky top-0 bg-white z-10">
+                <h3 class="font-bold text-base text-play-text">تفاصيل التطبيق</h3>
+                <button onclick="closeModal('detailsModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="detailsModalContent" class="p-6 overflow-y-auto space-y-6">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
 
-    function toggleShopSuspendedFlag() {
-      if (!isSecretUnlocked) return;
-      const s = getCurrentShop();
-      s.suspended = !s.suspended;
-      persistAll();
-      renderOfficialShopBanList();
-      applyVisibilityLayout();
-      showToast(s.suspended ? 'تم حظر التاجر' : 'تم فك الحظر');
-    }
+    <!-- ===================== MODAL: ADD / EDIT APP (ADMIN ONLY) ===================== -->
+    <div id="appFormModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-animate bg-white w-full max-w-xl max-h-[92vh] rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white sticky top-0 z-10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-play-green-light text-play-green flex items-center justify-center">
+                        <i data-lucide="app-window" class="w-5 h-5"></i>
+                    </div>
+                    <h3 id="appFormTitle" class="font-extrabold text-lg text-play-text">إضافة تطبيق جديد</h3>
+                </div>
+                <button onclick="closeModal('appFormModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
-    function updateShareModal() {
-      const shop = getCurrentShop();
-      const workOut = document.getElementById('workShopLinkOutput');
-      const rootInline = document.getElementById('adminRootLinkInline');
-      const catalogInline = document.getElementById('adminCatalogLinkInline');
+            <form id="appForm" onsubmit="handleAppFormSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+                <input type="hidden" id="editAppId">
 
-      const workUrl = buildModeUrl('client', shop.id, 'work');
-      const rootUrl = getBasePageUrl();
-      const catalogUrl = buildModeUrl('services', 'admin_only');
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-play-text mb-1.5">اسم التطبيق *</label>
+                        <input type="text" id="fieldName" required placeholder="مثال: مهامي اليومية" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-play-text mb-1.5">اسم المطور *</label>
+                        <input type="text" id="fieldDeveloper" required placeholder="مثال: استوديو الإبداع" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
+                    </div>
+                </div>
 
-      if (workOut) workOut.value = workUrl;
-      if (rootInline) rootInline.value = rootUrl;
-      if (catalogInline) catalogInline.value = catalogUrl;
-    }
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-play-text mb-1.5">التصنيف *</label>
+                        <select id="fieldCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm bg-white">
+                            <option value="إنتاجية">إنتاجية</option>
+                            <option value="ألعاب">ألعاب</option>
+                            <option value="تسوق">تسوق</option>
+                            <option value="أدوات">أدوات</option>
+                            <option value="تواصل">تواصل</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-play-text mb-1.5">الإصدار *</label>
+                        <input type="text" id="fieldVersion" required value="1.0.0" placeholder="1.0.0" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-play-text mb-1.5">الحجم *</label>
+                        <input type="text" id="fieldSize" required placeholder="24 MB" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm">
+                    </div>
+                </div>
 
-    function exportMenuBackup() {
-      if (!isSecretUnlocked) return;
-      const blob = new Blob([JSON.stringify({ state, shopWorkLogs }, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'farouk-luxury-portal-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير النسخة الاحتياطية');
-    }
+                <div>
+                    <label class="block text-xs font-bold text-play-text mb-1.5">رابط أيقونة (URL) أو إيموجي (مثال: 🚀)</label>
+                    <input type="text" id="fieldIcon" placeholder="📱 أو https://example.com/icon.png" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm text-left">
+                    <p class="text-[11px] text-play-muted mt-1">يمكنك وضع إيموجي واحد أو رابط صورة مباشرة للأيقونة.</p>
+                </div>
 
-    function importMenuBackup(e) {
-      if (!isSecretUnlocked) return;
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const p = JSON.parse(ev.target.result);
-          const nextState = p && p.state ? p.state : p;
-          if (nextState && nextState.shops && Array.isArray(nextState.slides)) {
-            state = nextState;
-            state.slides = normalizeSlidesArray(state.slides);
-            if (p && p.shopWorkLogs && typeof p.shopWorkLogs === 'object') {
-              shopWorkLogs = p.shopWorkLogs;
+                <div>
+                    <label class="block text-xs font-bold text-play-text mb-1.5">رابط التنزيل المباشر (APK URL) *</label>
+                    <input type="url" id="fieldDownloadUrl" required placeholder="https://example.com/app.apk" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm text-left">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-play-text mb-1.5">وصف التطبيق *</label>
+                    <textarea id="fieldDescription" required rows="3" placeholder="اكتب وصفاً مختصراً وواضحاً لمميزات التطبيق..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-play-green focus:ring-2 focus:ring-play-green/20 outline-none text-sm resize-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="submit" id="appFormSubmitBtn" class="flex-1 bg-play-green hover:bg-play-green-hover text-white font-bold py-3 rounded-xl shadow-md shadow-play-green/20 transition-all active:scale-[0.98]">
+                        حفظ التطبيق
+                    </button>
+                    <button type="button" onclick="closeModal('appFormModal')" class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-xl transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: GENERATE CLIENT LINK (ADMIN ONLY) ===================== -->
+    <div id="clientLinkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-animate bg-white w-full max-w-xl rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-play-green-light text-play-green flex items-center justify-center">
+                        <i data-lucide="share-2" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-lg text-play-text leading-tight">توليد رابط العميل</h3>
+                        <p class="text-[11px] text-play-muted">رابط نظيف للعملاء بدون أي أزرار إدارة أو إضافة</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('clientLinkModal')" class="p-2 rounded-full hover:bg-gray-100 text-play-muted transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 overflow-y-auto max-h-[80vh]">
+                <!-- Encoded Link (Works on ANY device) -->
+                <div class="space-y-2">
+                    <label class="flex items-center justify-between text-xs font-bold text-play-text">
+                        <span>1. رابط العميل الشامل (يعمل على أي جهاز بدون سيرفر)</span>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">موصى به للمشاركة</span>
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            id="encodedClientUrlInput"
+                            readonly
+                            dir="ltr"
+                            class="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 outline-none select-all"
+                        >
+                        <button
+                            onclick="copyTextById('encodedClientUrlInput', 'تم نسخ رابط العميل الشامل بنجاح!')"
+                            class="shrink-0 flex items-center gap-1.5 bg-play-green hover:bg-play-green-hover text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all active:scale-95"
+                        >
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>نسخ</span>
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-play-muted leading-relaxed">
+                        يحتوي هذا الرابط على قائمة تطبيقاتك الحالية مشفّرة بأمان داخل <code class="bg-gray-100 px-1 rounded">#client=</code> بحيث تظهر للعميل فوراً حتى لو فتحه من هاتف آخر.
+                    </p>
+                </div>
+
+                <!-- Direct Same-Browser Link -->
+                <div class="space-y-2 pt-3 border-t border-gray-100">
+                    <label class="block text-xs font-bold text-play-text">
+                        2. رابط العميل المباشر (للمعاينة السريعة على نفس المتصفح)
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <input
+                            type="text"
+                            id="directClientUrlInput"
+                            readonly
+                            dir="ltr"
+                            class="flex-1 bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 text-xs text-gray-700 outline-none select-all"
+                        >
+                        <button
+                            onclick="copyTextById('directClientUrlInput', 'تم نسخ الرابط المباشر بنجاح!')"
+                            class="shrink-0 flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-play-text text-xs font-bold px-4 py-2.5 rounded-xl transition-all"
+                        >
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>نسخ الرابط</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Preview as Client Button -->
+                <div class="pt-3 flex items-center gap-3">
+                    <a
+                        id="previewClientLinkBtn"
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex-1 flex items-center justify-center gap-2 bg-[#202124] hover:bg-black text-white font-bold py-3 rounded-xl transition-all active:scale-[0.98]"
+                    >
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        <span>معاينة كعميل في تبويب جديد</span>
+                    </a>
+                    <button
+                        onclick="closeModal('clientLinkModal')"
+                        class="px-5 py-3 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-xl transition-colors"
+                    >
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL: DELETE CONFIRMATION (ADMIN ONLY) ===================== -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="modal-animate bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center">
+                <i data-lucide="trash-2" class="w-7 h-7"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-play-text">حذف التطبيق؟</h3>
+                <p id="deleteAppMessage" class="text-sm text-play-muted mt-1">هل أنت متأكد من حذف هذا التطبيق نهائياً؟</p>
+            </div>
+            <div class="flex items-center gap-3 pt-2">
+                <button id="confirmDeleteBtn" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition-colors">
+                    نعم، احذف
+                </button>
+                <button onclick="closeModal('deleteConfirmModal')" class="flex-1 bg-gray-100 hover:bg-gray-200 text-play-text font-bold py-2.5 rounded-xl transition-colors">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== TOAST NOTIFICATION ===================== -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none hidden">
+        <div class="toast-animate flex items-center gap-2.5 bg-[#202124] text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl">
+            <i id="toastIcon" data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toastMessage">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        /* ===================== CONSTANTS & STATE ===================== */
+        const STORAGE_KEY = 'official_store_apps_v2';
+        const STORE_NAME = 'متجري الرسمي';
+        const CATEGORIES = ['الكل', 'إنتاجية', 'ألعاب', 'تسوق', 'أدوات', 'تواصل'];
+
+        const DEFAULT_APPS = [
+            {
+                id: 'app-1',
+                name: 'مهامي برو',
+                developer: 'تطوير العرب الرقمي',
+                category: 'إنتاجية',
+                version: '3.4.1',
+                size: '18 MB',
+                rating: 4.9,
+                downloads: '45K+',
+                icon: '📋',
+                downloadUrl: 'https://example.com/downloads/mahami-pro.apk',
+                description: 'تطبيقك الشامل لإدارة المهام اليومية وتنظيم الوقت بتقنية بومودورو. يدعم التنبيهات الذكية والمزامنة السحابية والوضع الليلي المريح للعين.'
+            },
+            {
+                id: 'app-2',
+                name: 'فرسان الصحراء 3D',
+                developer: 'استوديو رمال للألعاب',
+                category: 'ألعاب',
+                version: '2.1.0',
+                size: '145 MB',
+                rating: 4.8,
+                downloads: '120K+',
+                icon: '🏎️',
+                downloadUrl: 'https://example.com/downloads/desert-knights.apk',
+                description: 'لعبة سباق ومغامرات ثلاثية الأبعاد تدور أحداثها في قلب الصحراء العربية مع مركبات قابلة للتخصيص وتحديات جماعية مباشرة.'
+            },
+            {
+                id: 'app-3',
+                name: 'سوق إكسبرس',
+                developer: 'مجموعة التجارة الحديثة',
+                category: 'تسوق',
+                version: '2.9.0',
+                size: '29 MB',
+                rating: 4.7,
+                downloads: '95K+',
+                icon: '🛍️',
+                downloadUrl: 'https://example.com/downloads/souq-express.apk',
+                description: 'تجربة تسوق سريعة وممتعة مع توصيل فوري لباب منزلك. تصفح آلاف المنتجات الأصلية مع عروض يومية حصرية وخيارات دفع آمنة.'
+            },
+            {
+                id: 'app-4',
+                name: 'ماسح المستندات السريع',
+                developer: 'حلول ذكية للبرمجيات',
+                category: 'أدوات',
+                version: '1.8.2',
+                size: '22 MB',
+                rating: 4.9,
+                downloads: '68K+',
+                icon: '📄',
+                downloadUrl: 'https://example.com/downloads/fast-scanner.apk',
+                description: 'حوّل كاميرا هاتفك إلى ماسح ضوئي احترافي للمستندات والفواتير مع دعم استخراج النص العربي (OCR) والتصدير بصيغة PDF.'
             }
-            Object.keys(state.shops).forEach(id => ensureShopEntry(id));
-            ensureShopEntry(state.activeShopId);
-            persistAll();
-            renderServiceBanner();
-            refreshAllPanels();
-            closeModal('backupModal');
-            showToast('تم استيراد النسخة الاحتياطية');
-          }
-        } catch (_) { showToast('ملف غير صالح'); }
-      };
-      r.readAsText(f);
-      e.target.value = '';
-    }
+        ];
 
-    function restoreDefaultMenu() {
-      if (!isSecretUnlocked) return;
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(WORK_LOGS_KEY);
-        localStorage.removeItem(SNAPSHOT_META_KEY);
-      } catch (_) {}
-      state = {
-        brandName: 'FAROUK LUXURY',
-        ownerWhatsapp: ADMIN_OWNER_PHONE,
-        rootUsername: DEFAULT_ROOT_USERNAME,
-        rootPassword: DEFAULT_ROOT_PASSWORD,
-        currency: 'MAD',
-        activeShopId: 'royal-tech',
-        slides: JSON.parse(JSON.stringify(DEFAULT_SERVICE_SLIDES)),
-        shops: JSON.parse(JSON.stringify(OFFICIAL_SHOPS_CODE))
-      };
-      shopWorkLogs = {};
-      if (EMBEDDED_SNAPSHOT_DATA && typeof EMBEDDED_SNAPSHOT_DATA === 'object') {
-        applyBundleObject(EMBEDDED_SNAPSHOT_DATA);
-        if (EMBEDDED_SNAPSHOT_DATA.snapshotUpdatedAt) {
-          try {
-            localStorage.setItem(SNAPSHOT_META_KEY, String(EMBEDDED_SNAPSHOT_DATA.snapshotUpdatedAt));
-          } catch (_) {}
+        let isClientMode = false;
+        let apps = [];
+        let selectedCategory = 'الكل';
+        let searchQuery = '';
+        let pendingDeleteId = null;
+        let toastTimer = null;
+
+        /* ===================== UTF-8 SAFE BASE64 HELPERS ===================== */
+        function encodeDataUTF8(obj) {
+            const jsonStr = JSON.stringify(obj);
+            return btoa(unescape(encodeURIComponent(jsonStr)));
         }
-      }
-      state.slides = normalizeSlidesArray(state.slides);
-      Object.keys(state.shops).forEach(id => ensureShopEntry(id));
-      ensureShopEntry(state.activeShopId);
-      serviceIndex = 0;
-      expandedShopId = '';
-      persistAll();
-      renderServiceBanner();
-      refreshAllPanels();
-      closeModal('backupModal');
-      showToast('تمت استعادة الافتراضي المدمج');
-    }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedState();
-      pageMode = resolvePageRouteMode();
-      document.querySelectorAll('.curr-btn').forEach(b => b.classList.toggle('pill-active', b.dataset.curr === state.currency));
-      applyVisibilityLayout();
-      renderServiceBanner();
-      refreshAllPanels();
-      updateShareModal();
-    });
-  </script>
+        function decodeDataUTF8(base64Str) {
+            const jsonStr = decodeURIComponent(escape(atob(base64Str)));
+            return JSON.parse(jsonStr);
+        }
+
+        /* ===================== MODE DETECTION & INITIALIZATION ===================== */
+        function detectModeAndLoad() {
+            const hash = window.location.hash || '';
+            const params = new URLSearchParams(window.location.search);
+
+            if (hash.startsWith('#client=')) {
+                isClientMode = true;
+                const encodedPayload = hash.slice('#client='.length);
+                try {
+                    const payload = decodeDataUTF8(encodedPayload);
+                    if (payload && Array.isArray(payload.apps)) {
+                        apps = payload.apps;
+                        if (payload.storeName) {
+                            document.getElementById('headerStoreName').textContent = payload.storeName;
+                            document.getElementById('footerStoreName').textContent = payload.storeName;
+                            document.title = `${payload.storeName} | متجر التطبيقات`;
+                        }
+                    } else if (Array.isArray(payload)) {
+                        apps = payload;
+                    } else {
+                        apps = loadFromLocalStorage();
+                    }
+                } catch (err) {
+                    console.error('Failed to decode #client= payload:', err);
+                    apps = loadFromLocalStorage();
+                    showToast('تعذر قراءة الرابط المشفّر، تم عرض القائمة الافتراضية', 'info');
+                }
+            } else if (params.get('mode') === 'client') {
+                isClientMode = true;
+                apps = loadFromLocalStorage();
+            } else {
+                isClientMode = false;
+                apps = loadFromLocalStorage();
+            }
+
+            applyModeUI();
+            renderCategoryChips();
+            renderAppsGrid();
+            lucide.createIcons();
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.error('localStorage read error:', e);
+            }
+            // Pre-populate default apps on first visit
+            saveToLocalStorage(DEFAULT_APPS);
+            return [...DEFAULT_APPS];
+        }
+
+        function saveToLocalStorage(list) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+            } catch (e) {
+                console.error('localStorage write error:', e);
+            }
+        }
+
+        function applyModeUI() {
+            const adminBadge = document.getElementById('adminBadge');
+            const adminControlsBar = document.getElementById('adminControlsBar');
+            const headerSubtitle = document.getElementById('headerSubtitle');
+            const sectionHint = document.getElementById('sectionHint');
+            const footerRightText = document.getElementById('footerRightText');
+
+            if (isClientMode) {
+                // Completely hide all Admin UI in Client Mode
+                adminBadge.classList.add('hidden');
+                adminControlsBar.classList.add('hidden');
+                adminControlsBar.classList.remove('flex');
+                headerSubtitle.textContent = 'المتجر الرسمي • تنزيل مباشر وآمن للعملاء';
+                sectionHint.textContent = 'اضغط على أي تطبيق لعرض التفاصيل والتنزيل المباشر';
+                footerRightText.innerHTML = `
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>المتجر الرسمي للعملاء - روابط تحميل مباشرة وآمنة</span>
+                `;
+            } else {
+                // Show Admin UI in Admin Mode
+                adminBadge.classList.remove('hidden');
+                adminControlsBar.classList.remove('hidden');
+                adminControlsBar.classList.add('flex');
+                headerSubtitle.textContent = 'أضف تطبيقاتك ثم اضغط "توليد رابط العميل" للمشاركة';
+                sectionHint.textContent = 'يمكنك تعديل أو حذف التطبيقات ثم مشاركة رابط العميل النظيف';
+                footerRightText.innerHTML = `
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    <span>لوحة الإدارة المحلية (البيانات محفوظة في متصفحك)</span>
+                `;
+            }
+        }
+
+        /* ===================== RENDERING ===================== */
+        function renderIconHTML(iconValue, name, sizeClass = 'w-16 h-16', textClass = 'text-3xl') {
+            const val = (iconValue || '').trim();
+            const isUrl = /^https?:\/\//i.test(val);
+            if (isUrl) {
+                const fallbackWord = encodeURIComponent((name || 'تطبيق').trim().split(' ')[0]);
+                return `
+                    <img
+                        src="${val}"
+                        alt="${escapeHtml(name)}"
+                        onerror="this.src='https://placehold.co/160x160/01875f/ffffff?text=${fallbackWord}'"
+                        class="${sizeClass} rounded-2xl object-cover shadow-sm border border-gray-100 bg-gray-50 shrink-0"
+                    >
+                `;
+            }
+            const emoji = val || '📱';
+            return `
+                <div class="${sizeClass} rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-100 border border-emerald-200/70 flex items-center justify-center ${textClass} shadow-sm shrink-0">
+                    ${escapeHtml(emoji)}
+                </div>
+            `;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderCategoryChips() {
+            const container = document.getElementById('categoryChips');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = selectedCategory === cat;
+                return `
+                    <button
+                        onclick="selectCategory('${cat}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-bold transition-all ${
+                            active
+                                ? 'bg-play-green text-white shadow-sm shadow-play-green/30'
+                                : 'bg-white border border-play-border text-play-muted hover:bg-gray-50 hover:text-play-text'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderAppsGrid() {
+            const grid = document.getElementById('appsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const sectionTitle = document.getElementById('sectionTitle');
+            const countBadge = document.getElementById('appsCountBadge');
+
+            const filtered = apps.filter(app => {
+                const matchCat = selectedCategory === 'الكل' || app.category === selectedCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchSearch = !q ||
+                    (app.name || '').toLowerCase().includes(q) ||
+                    (app.developer || '').toLowerCase().includes(q) ||
+                    (app.description || '').toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            sectionTitle.textContent = selectedCategory === 'الكل' ? 'جميع التطبيقات' : `تصنيف: ${selectedCategory}`;
+            countBadge.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            grid.innerHTML = filtered.map(app => `
+                <article
+                    onclick="openDetailsModal('${app.id}')"
+                    class="group relative bg-white rounded-2xl border border-gray-200/80 p-4 sm:p-5 shadow-sm hover:shadow-md hover:border-play-green/40 transition-all cursor-pointer flex flex-col justify-between gap-4"
+                >
+                    ${!isClientMode ? `
+                        <div class="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                            <button
+                                onclick="openEditAppModal('${app.id}', event)"
+                                title="تعديل التطبيق"
+                                class="w-8 h-8 rounded-full bg-gray-100 hover:bg-emerald-100 text-gray-600 hover:text-play-green flex items-center justify-center transition-colors"
+                            >
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button
+                                onclick="promptDeleteApp('${app.id}', event)"
+                                title="حذف التطبيق"
+                                class="w-8 h-8 rounded-full bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition-colors"
+                            >
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex items-start gap-4">
+                        ${renderIconHTML(app.icon, app.name, 'w-16 h-16', 'text-3xl')}
+                        <div class="min-w-0 flex-1 ${!isClientMode ? 'pl-16' : ''}">
+                            <h3 class="font-extrabold text-play-text text-base truncate group-hover:text-play-green transition-colors">
+                                ${escapeHtml(app.name)}
+                            </h3>
+                            <p class="text-xs font-medium text-play-muted truncate mt-0.5">${escapeHtml(app.developer)}</p>
+                            <div class="flex flex-wrap items-center gap-2 mt-2">
+                                <span class="text-[11px] font-bold bg-gray-100 text-play-text px-2 py-0.5 rounded-md">
+                                    ${escapeHtml(app.category)}
+                                </span>
+                                <span class="flex items-center gap-0.5 text-xs font-bold text-play-text">
+                                    <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
+                                    ${app.rating || 4.8}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-xs text-play-muted line-clamp-2 leading-relaxed">
+                        ${escapeHtml(app.description)}
+                    </p>
+
+                    <div class="flex items-center justify-between pt-3 border-t border-gray-100">
+                        <div class="flex items-center gap-3 text-[11px] font-semibold text-play-muted">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i>
+                                ${escapeHtml(app.size)}
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="download-cloud" class="w-3.5 h-3.5"></i>
+                                ${escapeHtml(app.downloads || '1K+')}
+                            </span>
+                        </div>
+
+                        <a
+                            href="${escapeHtml(app.downloadUrl)}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onclick="event.stopPropagation(); showToast('جارٍ فتح رابط تنزيل ${escapeHtml(app.name)}...');"
+                            class="flex items-center gap-1.5 bg-play-green-light hover:bg-play-green text-play-green hover:text-white text-xs font-extrabold px-4 py-2 rounded-full transition-all active:scale-95"
+                        >
+                            <span>تثبيت</span>
+                            <i data-lucide="arrow-down-to-line" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        /* ===================== FILTERS & SEARCH ===================== */
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategoryChips();
+            renderAppsGrid();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            renderAppsGrid();
+        }
+
+        function resetFilters() {
+            selectedCategory = 'الكل';
+            handleSearch('');
+            renderCategoryChips();
+        }
+
+        /* ===================== APP DETAILS MODAL ===================== */
+        function openDetailsModal(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+
+            const colors = ['#01875f', '#0f766e', '#0369a1'];
+            const content = document.getElementById('detailsModalContent');
+
+            content.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-right">
+                    ${renderIconHTML(app.icon, app.name, 'w-24 h-24', 'text-5xl')}
+                    <div class="flex-1 space-y-1">
+                        <h2 class="text-2xl font-extrabold text-play-text">${escapeHtml(app.name)}</h2>
+                        <p class="text-sm font-bold text-play-green">${escapeHtml(app.developer)}</p>
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
+                            <span class="text-xs font-bold bg-gray-100 text-play-text px-2.5 py-1 rounded-full">${escapeHtml(app.category)}</span>
+                            <span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                ملف آمن ومفحوص
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 divide-x divide-x-reverse divide-gray-200 py-4 bg-gray-50 rounded-2xl text-center">
+                    <div class="px-2">
+                        <div class="flex items-center justify-center gap-1 text-base font-extrabold text-play-text">
+                            <span>${app.rating || 4.8}</span>
+                            <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+                        </div>
+                        <p class="text-[11px] font-medium text-play-muted mt-0.5">التقييم</p>
+                    </div>
+                    <div class="px-2">
+                        <div class="text-base font-extrabold text-play-text">${escapeHtml(app.size)}</div>
+                        <p class="text-[11px] font-medium text-play-muted mt-0.5">حجم التطبيق</p>
+                    </div>
+                    <div class="px-2">
+                        <div class="text-base font-extrabold text-play-text">${escapeHtml(app.version)}</div>
+                        <p class="text-[11px] font-medium text-play-muted mt-0.5">الإصدار</p>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <a
+                        href="${escapeHtml(app.downloadUrl)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onclick="showToast('جارٍ فتح رابط تنزيل ${escapeHtml(app.name)}...');"
+                        class="flex-1 flex items-center justify-center gap-2 bg-play-green hover:bg-play-green-hover text-white font-extrabold py-3.5 rounded-2xl shadow-md shadow-play-green/20 transition-all active:scale-[0.98]"
+                    >
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                        <span>تثبيت / تنزيل الآن (APK)</span>
+                    </a>
+                    <button
+                        onclick="shareCurrentApp('${app.id}')"
+                        class="px-5 py-3.5 bg-gray-100 hover:bg-gray-200 text-play-text font-bold rounded-2xl transition-colors flex items-center gap-2"
+                    >
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>مشاركة التطبيق</span>
+                    </button>
+                </div>
+
+                <!-- Simulated Screenshots -->
+                <div>
+                    <h4 class="font-bold text-sm text-play-text mb-3">لقطات شاشة من داخل التطبيق</h4>
+                    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2">
+                        ${colors.map((clr, idx) => `
+                            <div class="shrink-0 w-44 h-64 rounded-2xl p-4 flex flex-col justify-between text-white shadow-sm" style="background: linear-gradient(135deg, ${clr}, #0f172a);">
+                                <div class="flex justify-between items-center opacity-75">
+                                    <div class="w-8 h-1.5 rounded-full bg-white/40"></div>
+                                    <span class="text-[10px] font-bold">واجهة ${idx + 1}</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                        ${/^https?:\/\//i.test(app.icon || '') ? '📱' : escapeHtml(app.icon || '📱')}
+                                    </div>
+                                    <div class="text-xs font-bold truncate">${escapeHtml(app.name)}</div>
+                                    <div class="h-2 w-3/4 rounded-full bg-white/30"></div>
+                                    <div class="h-2 w-1/2 rounded-full bg-white/20"></div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="space-y-2">
+                    <h4 class="font-bold text-sm text-play-text">عن هذا التطبيق</h4>
+                    <p class="text-sm text-play-muted leading-relaxed whitespace-pre-line">${escapeHtml(app.description)}</p>
+                </div>
+            `;
+
+            openModal('detailsModal');
+            lucide.createIcons();
+        }
+
+        function shareCurrentApp(appId) {
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+            const shareText = `${app.name} - ${app.developer}\nرابط التحميل المباشر:\n${app.downloadUrl}`;
+            copyRawText(shareText, `تم نسخ بيانات ومشاركة "${app.name}"!`);
+        }
+
+        /* ===================== ADMIN: ADD / EDIT / DELETE ===================== */
+        function openAddAppModal() {
+            if (isClientMode) return;
+            document.getElementById('appForm').reset();
+            document.getElementById('editAppId').value = '';
+            document.getElementById('fieldVersion').value = '1.0.0';
+            document.getElementById('appFormTitle').textContent = 'إضافة تطبيق جديد';
+            document.getElementById('appFormSubmitBtn').textContent = 'نشر التطبيق';
+            openModal('appFormModal');
+        }
+
+        function openEditAppModal(appId, event) {
+            if (event) event.stopPropagation();
+            if (isClientMode) return;
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+
+            document.getElementById('editAppId').value = app.id;
+            document.getElementById('fieldName').value = app.name;
+            document.getElementById('fieldDeveloper').value = app.developer;
+            document.getElementById('fieldCategory').value = app.category;
+            document.getElementById('fieldVersion').value = app.version;
+            document.getElementById('fieldSize').value = app.size;
+            document.getElementById('fieldIcon').value = app.icon || '';
+            document.getElementById('fieldDownloadUrl').value = app.downloadUrl;
+            document.getElementById('fieldDescription').value = app.description;
+
+            document.getElementById('appFormTitle').textContent = 'تعديل بيانات التطبيق';
+            document.getElementById('appFormSubmitBtn').textContent = 'حفظ التعديلات';
+            openModal('appFormModal');
+        }
+
+        function handleAppFormSubmit(event) {
+            event.preventDefault();
+            if (isClientMode) return;
+
+            const editId = document.getElementById('editAppId').value;
+            const data = {
+                name: document.getElementById('fieldName').value.trim(),
+                developer: document.getElementById('fieldDeveloper').value.trim(),
+                category: document.getElementById('fieldCategory').value,
+                version: document.getElementById('fieldVersion').value.trim(),
+                size: document.getElementById('fieldSize').value.trim(),
+                icon: document.getElementById('fieldIcon').value.trim() || '📱',
+                downloadUrl: document.getElementById('fieldDownloadUrl').value.trim(),
+                description: document.getElementById('fieldDescription').value.trim(),
+            };
+
+            if (editId) {
+                const idx = apps.findIndex(a => a.id === editId);
+                if (idx !== -1) {
+                    apps[idx] = { ...apps[idx], ...data };
+                    showToast(`تم تحديث "${data.name}" بنجاح!`);
+                }
+            } else {
+                const newApp = {
+                    id: 'app-' + Date.now(),
+                    rating: 4.9,
+                    downloads: 'جديد',
+                    ...data
+                };
+                apps.unshift(newApp);
+                showToast(`تمت إضافة "${data.name}" بنجاح!`);
+            }
+
+            saveToLocalStorage(apps);
+            closeModal('appFormModal');
+            renderAppsGrid();
+        }
+
+        function promptDeleteApp(appId, event) {
+            if (event) event.stopPropagation();
+            if (isClientMode) return;
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+
+            pendingDeleteId = appId;
+            document.getElementById('deleteAppMessage').textContent = `هل أنت متأكد من حذف "${app.name}" من المتجر؟`;
+            document.getElementById('confirmDeleteBtn').onclick = confirmDeleteApp;
+            openModal('deleteConfirmModal');
+        }
+
+        function confirmDeleteApp() {
+            if (!pendingDeleteId) return;
+            const app = apps.find(a => a.id === pendingDeleteId);
+            apps = apps.filter(a => a.id !== pendingDeleteId);
+            saveToLocalStorage(apps);
+            pendingDeleteId = null;
+            closeModal('deleteConfirmModal');
+            renderAppsGrid();
+            showToast(`تم حذف "${app ? app.name : 'التطبيق'}" بنجاح`, 'info');
+        }
+
+        /* ===================== ADMIN: GENERATE CLIENT LINK ===================== */
+        function openClientLinkModal() {
+            if (isClientMode) return;
+
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            const payload = {
+                storeName: STORE_NAME,
+                apps: apps
+            };
+            const encoded = encodeDataUTF8(payload);
+            const encodedUrl = `${baseUrl}#client=${encoded}`;
+            const directUrl = `${baseUrl}?mode=client`;
+
+            document.getElementById('encodedClientUrlInput').value = encodedUrl;
+            document.getElementById('directClientUrlInput').value = directUrl;
+            document.getElementById('previewClientLinkBtn').href = encodedUrl;
+
+            openModal('clientLinkModal');
+            lucide.createIcons();
+        }
+
+        /* ===================== CLIPBOARD & MODALS & TOAST ===================== */
+        function copyTextById(inputId, successMsg) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            copyRawText(el.value, successMsg);
+        }
+
+        function copyRawText(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (e) {
+                showToast('تعذر النسخ تلقائياً، يرجى النسخ يدوياً', 'info');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.textContent = msg;
+            if (type === 'info') {
+                iconEl.setAttribute('data-lucide', 'info');
+                iconEl.className = 'w-4 h-4 text-sky-400';
+            } else {
+                iconEl.setAttribute('data-lucide', 'check-circle');
+                iconEl.className = 'w-4 h-4 text-emerald-400';
+            }
+            lucide.createIcons();
+
+            container.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                container.classList.add('hidden');
+            }, 3000);
+        }
+
+        window.addEventListener('click', (e) => {
+            ['detailsModal', 'appFormModal', 'clientLinkModal', 'deleteConfirmModal'].forEach(id => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        window.addEventListener('hashchange', detectModeAndLoad);
+        window.addEventListener('DOMContentLoaded', detectModeAndLoad);
+    </script>
 </body>
 </html>
