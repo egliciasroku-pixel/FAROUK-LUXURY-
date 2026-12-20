@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>متجري الرسمي | My Official Store</title>
+  <title>FAROUK STORE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -15,13 +15,18 @@
       --surface: #ffffff;
       --text: #111827;
       --muted: #6b7280;
-      --border: #e5e7eb;
       --danger: #dc2626;
       --radius: 14px;
       --shadow: 0 6px 20px rgba(17, 24, 39, 0.05);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none !important;
+    }
+
     body {
       font-family: 'Tajawal', sans-serif;
       background: var(--bg);
@@ -34,6 +39,7 @@
     .hidden { display: none !important; }
     .bi-sub { display: block; font-size: 0.78em; font-weight: 600; opacity: 0.85; }
     .bi-inline { font-size: 0.85em; opacity: 0.88; margin-inline-start: 4px; }
+    .en-only { direction: ltr; unicode-bidi: isolate; text-align: start; }
 
     /* Header */
     .topbar {
@@ -42,7 +48,7 @@
       z-index: 40;
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 12px rgba(17, 24, 39, 0.06);
     }
     .topbar-inner {
       max-width: 1180px;
@@ -62,18 +68,21 @@
       color: var(--text);
     }
     .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), #00b074);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
       display: grid;
       place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 17px;
-      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.22);
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.12);
+      flex-shrink: 0;
     }
-    .brand-title { font-size: 15px; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-logo svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+    .brand-title { font-size: 15.5px; font-weight: 800; display: block; line-height: 1.15; letter-spacing: 0.2px; }
     .brand-sub { font-size: 11px; color: var(--muted); display: block; }
 
     .search-box {
@@ -84,16 +93,15 @@
       width: 100%;
       padding: 8px 14px;
       border-radius: 999px;
-      border: 1px solid var(--border);
       background: #f9fafb;
       font-family: inherit;
       font-size: 12.5px;
       outline: none;
+      box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.08);
       transition: 0.2s;
     }
     .search-box input:focus {
       background: #fff;
-      border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
@@ -105,7 +113,6 @@
     }
 
     .btn {
-      border: none;
       border-radius: 9px;
       padding: 6px 11px;
       font-family: inherit;
@@ -128,7 +135,7 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-dark { background: #111827; color: #fff; }
     .btn-dark:hover { background: #1f2937; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline { background: #fff; color: var(--text); box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.1); }
     .btn-soft { background: var(--primary-soft); color: var(--primary-dark); }
     .btn-danger { background: #fee2e2; color: var(--danger); }
     .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
@@ -158,7 +165,6 @@
     .hero p { color: rgba(255, 255, 255, 0.9); font-size: 12px; max-width: 640px; }
     .badge-mode {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
@@ -177,7 +183,6 @@
     }
     .categories::-webkit-scrollbar { display: none; }
     .chip {
-      border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
       padding: 6px 12px;
@@ -188,11 +193,11 @@
       cursor: pointer;
       white-space: nowrap;
       line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
     }
     .chip.active {
       background: var(--primary);
       color: #fff;
-      border-color: var(--primary);
     }
 
     /* Compact Responsive Grid */
@@ -203,7 +208,6 @@
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 13px;
       display: flex;
@@ -212,7 +216,7 @@
       box-shadow: var(--shadow);
       transition: 0.18s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(1, 135, 95, 0.35); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(1, 135, 95, 0.12); }
     .card-top { display: flex; gap: 10px; align-items: center; }
 
     .app-icon {
@@ -224,7 +228,6 @@
       background: #eef2f7;
       display: grid;
       place-items: center;
-      border: 1px solid var(--border);
     }
     .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .app-icon svg { width: 26px; height: 26px; }
@@ -249,6 +252,15 @@
       flex-wrap: wrap;
     }
 
+    /* Detail Install Action */
+    .detail-install-wrap {
+      margin: 10px 0 12px;
+    }
+    .detail-install-btn {
+      width: 100%;
+      padding: 10px 14px;
+    }
+
     /* Screenshots Gallery */
     .shot-preview-wrap {
       width: 100%;
@@ -256,7 +268,6 @@
       background: #0f172a;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid var(--border);
       margin: 8px 0;
       display: grid;
       place-items: center;
@@ -278,15 +289,17 @@
       aspect-ratio: 16 / 9;
       border-radius: 9px;
       object-fit: cover;
-      border: 2px solid transparent;
       cursor: pointer;
       background: #f3f4f6;
+      opacity: 0.72;
       transition: 0.15s;
     }
-    .shot-thumb.active, .shot-thumb:hover { border-color: var(--primary); }
+    .shot-thumb.active, .shot-thumb:hover {
+      opacity: 1;
+      box-shadow: 0 0 0 3px var(--primary);
+    }
     .install-banner {
       background: var(--primary-soft);
-      border: 1px solid rgba(1, 135, 95, 0.25);
       color: var(--primary-dark);
       padding: 8px 12px;
       border-radius: 10px;
@@ -306,7 +319,6 @@
       width: 100%;
       max-width: 375px;
       background: #fff;
-      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px 20px;
       box-shadow: var(--shadow);
@@ -319,19 +331,19 @@
       width: 100%;
       padding: 9px 11px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      background: #f9fafb;
       font-family: inherit;
       font-size: 13px;
       outline: none;
+      box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.08);
     }
     .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--primary);
+      background: #fff;
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
     .error-msg {
       background: #fef2f2;
       color: var(--danger);
-      border: 1px solid #fecaca;
       padding: 8px 10px;
       border-radius: 9px;
       font-size: 12px;
@@ -365,12 +377,11 @@
       align-items: center;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(17, 24, 39, 0.07);
     }
     .modal-header h3 { font-size: 15.5px; font-weight: 800; }
     .close-btn {
       background: #f3f4f6;
-      border: none;
       width: 30px;
       height: 30px;
       border-radius: 8px;
@@ -420,9 +431,16 @@
   <!-- 1) بوابة الدخول للإدارة (بدون إظهار بيانات الدخول) -->
   <section id="adminLoginGate" class="login-wrap hidden">
     <form id="loginForm" class="login-card">
-      <div class="brand-logo" style="margin: 0 auto 12px;">م</div>
+      <div class="brand-logo" style="margin: 0 auto 12px;" aria-label="Play Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1z"></path>
+          <path fill="#34A853" d="M15.4 14.9l-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 1.9-.1-.1z"></path>
+          <path fill="#FBBC05" d="M15.5 14.8L12.5 12 3.6 20.9c.3.4.9.4 1.6 0l10.3-6.1z"></path>
+          <path fill="#EA4335" d="M15.5 9.2L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-2.8z"></path>
+        </svg>
+      </div>
       <h2>بوابة دخول الإدارة <span class="bi-sub">Admin Login Gate</span></h2>
-      <p>متجري الرسمي • My Official Store</p>
+      <p>FAROUK STORE</p>
       <div id="loginError" class="error-msg hidden">بيانات الدخول غير صحيحة • Invalid credentials.</div>
       <div class="field">
         <label for="loginUser">اسم المستخدم • Username</label>
@@ -443,9 +461,16 @@
     <header class="topbar">
       <div class="topbar-inner">
         <a href="#top" class="brand" id="brandLink">
-          <div class="brand-logo">م</div>
+          <div class="brand-logo" aria-label="Play Store">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1z"></path>
+              <path fill="#34A853" d="M15.4 14.9l-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 1.9-.1-.1z"></path>
+              <path fill="#FBBC05" d="M15.5 14.8L12.5 12 3.6 20.9c.3.4.9.4 1.6 0l10.3-6.1z"></path>
+              <path fill="#EA4335" d="M15.5 9.2L5.2 3.1c-.7-.4-1.3-.4-1.6 0L12.5 12l3-2.8z"></path>
+            </svg>
+          </div>
           <div>
-            <span class="brand-title">متجري الرسمي • My Official Store</span>
+            <span class="brand-title">FAROUK STORE</span>
             <span class="brand-sub">متجر التطبيقات الموثوقة • Trusted App Store</span>
           </div>
         </a>
@@ -471,7 +496,7 @@
           <h1>حمّل أحدث التطبيقات الرسمية بأمان • Download Official Apps Safely</h1>
           <p>اضغط على «تحميل / Download» لعرض تفاصيل التطبيق وصوره، ثم أكمل التثبيت • View details &amp; screenshots before installing.</p>
         </div>
-        <span class="badge-mode" id="modeBadge">لوحة الإدارة <span class="bi-sub">Admin Panel</span></span>
+        <span class="badge-mode hidden" id="modeBadge"></span>
       </section>
 
       <div class="categories" id="categoriesBar">
@@ -513,28 +538,49 @@
   <div id="detailsModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="detailTitle">تفاصيل خرائط جوجل • Google Maps <span class="bi-inline">• Details</span></h3>
+        <h3 id="detailTitle">تحميل وتثبيت • Download &amp; Install</h3>
         <button type="button" class="close-btn" data-close="detailsModal">×</button>
       </div>
       <div id="detailBody">
         
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
-          <div class="app-icon" style="width:56px;height:56px;"><svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M8 12h8M12 8v8"></path></svg></div>
+          <div class="install-banner">
+            راجع الصور والمعلومات ثم اضغط «متابعة التحميل والتثبيت» • Review screenshots &amp; info, then continue download &amp; install.
+          </div>
+        
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+          <div class="app-icon" style="width:56px;height:56px;"><img src="https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp" alt="TOD PLAYER • مشغل تود" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';">
+                <span style="display:none;width:100%;height:100%;place-items:center;"><svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><path d="M8 12h8M12 8v8"></path></svg></span></div>
           <div>
-            <div style="font-weight:800;font-size:15.5px;">خرائط جوجل • Google Maps</div>
+            <div class="en-only" style="font-weight:800;font-size:16px;">TOD PLAYER</div>
             <div style="color:var(--muted);font-size:11.5px;">
-              خرائط وتنقل • Maps &amp; Navigation • v11.150 • 88 MB • 67,500 تنزيل / downloads
+              ترفيه ورياضة • Entertainment &amp; Sports • v3.4.0 • 58 MB • 18,422 تنزيل / downloads
             </div>
           </div>
         </div>
-        <p style="color:#374151;font-size:13px;margin-bottom:8px;">ملاحة فورية وخرائط • Real-time navigation &amp; traffic.</p>
+        <div class="detail-install-wrap">
+          <a class="btn btn-primary row-btn detail-install-btn" id="confirmInstallBtn" href="https://www.tod.tv/" target="_blank" rel="noopener">
+            متابعة التحميل والتثبيت • Continue Download &amp; Install
+          </a>
+        </div>
+        <p style="color:#374151;font-size:13px;margin-bottom:10px;">مشغل TOD الرسمي لمشاهدة المباريات والأفلام والمسلسلات • Official TOD player for live sports, movies &amp; series.</p>
+        
+          <div style="font-weight:800;font-size:12.5px;margin-top:6px;">صور التطبيق الرسمية • Official Screenshots</div>
+          <div class="shot-preview-wrap">
+            <img id="activeShotPreview" class="shot-preview" src="https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp" alt="TOD PLAYER">
+          </div>
+          
+            <div class="shots-strip">
+              
+                <img class="shot-thumb" src="https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp" alt="Shot 1" data-shot="https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp">
+              
+                <img class="shot-thumb active" src="https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp" alt="Shot 2" data-shot="https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp">
+              
+            </div>
+          
         
       </div>
       <div class="modal-footer" id="detailFooter">
         <button type="button" class="btn btn-outline row-btn" data-close="detailsModal">إغلاق • Close</button>
-        <a class="btn btn-primary row-btn" id="confirmInstallBtn" href="https://maps.google.com/" target="_blank" rel="noopener">
-          متابعة التحميل والتثبيت • Continue Install
-        </a>
       </div>
     </div>
   </div>
@@ -543,11 +589,11 @@
   <div id="appFormModal" class="modal-backdrop hidden">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="appFormTitle">تعديل تطبيق <span class="bi-inline">• Edit App</span></h3>
+        <h3 id="appFormTitle">إضافة تطبيق • Add App</h3>
         <button type="button" class="close-btn" data-close="appFormModal">×</button>
       </div>
       <form id="appForm">
-        <input type="hidden" id="appId" value="youtube">
+        <input type="hidden" id="appId">
         <div class="field">
           <label for="appName">اسم التطبيق • App Name</label>
           <input id="appName" type="text" required="">
@@ -636,7 +682,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast hidden">تم حذف التطبيق • App deleted</div>
+  <div id="toast" class="toast hidden"></div>
 
   <script>
     const FALLBACK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h8M12 8v8"/></svg>`;
@@ -654,7 +700,7 @@
     "category": "ترفيه ورياضة • Entertainment & Sports",
     "version": "3.4.0",
     "size": "58 MB",
-    "downloads": 18420,
+    "downloads": 18422,
     "iconUrl": "https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp",
     "screenshots": [
       "https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp",
@@ -679,6 +725,18 @@
       isAuthenticated: false,
       editingId: null
     };
+
+    function getEnglishAppName(app) {
+      if (app.enName && app.enName.trim()) return app.enName.trim();
+      const raw = (app.name || '').trim();
+      if (raw.includes('•')) {
+        const parts = raw.split('•').map((s) => s.trim()).filter(Boolean);
+        const enPart = parts.find((p) => /[A-Za-z]/.test(p));
+        if (enPart) return enPart;
+      }
+      const match = raw.match(/[A-Za-z0-9 .+#&()-]+/g);
+      return match ? match.join(' ').trim() : raw;
+    }
 
     function getAuthCreds() {
       const saved = JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null');
@@ -737,6 +795,7 @@
         loginGate.classList.add('hidden');
         shell.classList.remove('hidden');
         toolbar.classList.add('hidden');
+        badge.classList.remove('hidden');
         badge.innerHTML = 'نسخة العملاء <span class="bi-sub">Client Mode</span>';
         return;
       }
@@ -750,7 +809,8 @@
       loginGate.classList.add('hidden');
       shell.classList.remove('hidden');
       toolbar.classList.remove('hidden');
-      badge.innerHTML = 'لوحة الإدارة <span class="bi-sub">Admin Panel</span>';
+      badge.classList.add('hidden');
+      badge.innerHTML = '';
     }
 
     function renderCategories() {
@@ -775,6 +835,7 @@
         const matchCat = state.category === 'الكل • All' || app.category === state.category;
         const matchSearch = !q ||
           app.name.toLowerCase().includes(q) ||
+          getEnglishAppName(app).toLowerCase().includes(q) ||
           app.category.toLowerCase().includes(q) ||
           app.description.toLowerCase().includes(q);
         return matchCat && matchSearch;
@@ -839,6 +900,7 @@
       const app = state.apps.find((a) => a.id === id);
       if (!app) return;
 
+      const enName = getEnglishAppName(app);
       const shots = Array.isArray(app.screenshots) && app.screenshots.length
         ? app.screenshots
         : (app.iconUrl ? [app.iconUrl] : []);
@@ -846,29 +908,34 @@
       const activeShot = shots[0] || '';
 
       document.getElementById('detailTitle').innerHTML = fromDownload
-        ? `تحميل وتثبيت ${app.name} <span class="bi-inline">• Install</span>`
-        : `تفاصيل ${app.name} <span class="bi-inline">• Details</span>`;
+        ? `تحميل وتثبيت • Download & Install`
+        : `تفاصيل التطبيق • App Details`;
 
       document.getElementById('detailBody').innerHTML = `
         ${fromDownload ? `
           <div class="install-banner">
-            راجع الصور والمعلومات ثم اضغط «متابعة التحميل» • Review screenshots & info, then continue download.
+            راجع الصور والمعلومات ثم اضغط «متابعة التحميل والتثبيت» • Review screenshots & info, then continue download & install.
           </div>
         ` : ''}
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
           <div class="app-icon" style="width:56px;height:56px;">${renderIconHtml(app)}</div>
           <div>
-            <div style="font-weight:800;font-size:15.5px;">${app.name}</div>
+            <div class="en-only" style="font-weight:800;font-size:16px;">${enName}</div>
             <div style="color:var(--muted);font-size:11.5px;">
               ${app.category} • v${app.version} • ${app.size} • ${(app.downloads || 0).toLocaleString()} تنزيل / downloads
             </div>
           </div>
         </div>
-        <p style="color:#374151;font-size:13px;margin-bottom:8px;">${app.description}</p>
+        <div class="detail-install-wrap">
+          <a class="btn btn-primary row-btn detail-install-btn" id="confirmInstallBtn" href="${app.downloadUrl}" target="_blank" rel="noopener">
+            متابعة التحميل والتثبيت • Continue Download & Install
+          </a>
+        </div>
+        <p style="color:#374151;font-size:13px;margin-bottom:10px;">${app.description}</p>
         ${shots.length ? `
           <div style="font-weight:800;font-size:12.5px;margin-top:6px;">صور التطبيق الرسمية • Official Screenshots</div>
           <div class="shot-preview-wrap">
-            <img id="activeShotPreview" class="shot-preview" src="${activeShot}" alt="${app.name}" />
+            <img id="activeShotPreview" class="shot-preview" src="${activeShot}" alt="${enName}" />
           </div>
           ${shots.length > 1 ? `
             <div class="shots-strip">
@@ -890,19 +957,16 @@
         };
       });
 
-      document.getElementById('detailFooter').innerHTML = `
-        <button type="button" class="btn btn-outline row-btn" data-close="detailsModal">إغلاق • Close</button>
-        <a class="btn btn-primary row-btn" id="confirmInstallBtn" href="${app.downloadUrl}" target="_blank" rel="noopener">
-          متابعة التحميل والتثبيت • Continue Install
-        </a>
-      `;
-
       document.getElementById('confirmInstallBtn').onclick = () => {
         app.downloads = (app.downloads || 0) + 1;
         if (!state.isClientMode) saveApps();
         renderApps();
-        showToast(`جاري الفتح • Opening ${app.name}...`);
+        showToast(`جاري الفتح • Opening ${enName}...`);
       };
+
+      document.getElementById('detailFooter').innerHTML = `
+        <button type="button" class="btn btn-outline row-btn" data-close="detailsModal">إغلاق • Close</button>
+      `;
 
       document.getElementById('detailsModal').classList.remove('hidden');
     }
@@ -992,9 +1056,14 @@
         .map((s) => s.trim())
         .filter(Boolean);
 
+      const rawName = document.getElementById('appName').value.trim();
+      const existing = state.editingId ? state.apps.find((a) => a.id === state.editingId) : null;
+      const derivedEn = getEnglishAppName({ name: rawName, enName: existing?.enName || '' });
+
       const payload = {
         id: state.editingId || `app-${Date.now()}`,
-        name: document.getElementById('appName').value.trim(),
+        name: rawName,
+        enName: derivedEn,
         category: document.getElementById('appCategory').value,
         version: document.getElementById('appVersion').value.trim(),
         size: document.getElementById('appSize').value.trim(),
@@ -1003,9 +1072,7 @@
         svgIcon: FALLBACK_SVG,
         downloadUrl: document.getElementById('appUrl').value.trim(),
         description: document.getElementById('appDesc').value.trim(),
-        downloads: state.editingId
-          ? (state.apps.find((a) => a.id === state.editingId)?.downloads || 0)
-          : 0
+        downloads: existing ? (existing.downloads || 0) : 0
       };
 
       if (state.editingId) {
