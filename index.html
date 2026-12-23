@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0b2b25">
-  <title>YOUNES TECHNIQUE | Tableau de Bord &amp; Services IPTV</title>
+  <title>FAROUK LUXURY | Tableau de Bord &amp; Services IPTV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -101,8 +101,9 @@
     #supportModal,
     #vendorsModal,
     .client-login-screen,
-    .super-gate-screen {
-      display: none !important;
+    .super-gate-screen,
+    .official-gate-screen {
+      display: none;
     }
 
     body.super-gate-mode #officialGateScreen,
@@ -134,6 +135,7 @@
     body.panel-admin-auth #vendorsModal.open { display: flex !important; }
 
     body:not(.is-super-admin) .super-admin-only { display: none !important; }
+    body.panel-admin-auth:not(.is-super-admin):not(.admin-can-activate-clients) .admin-client-activation-tile { display: none !important; }
 
     body.panel-client-mode #officialGateScreen,
     body.panel-client-mode #superAdminGateScreen,
@@ -200,6 +202,7 @@
     body.panel-client-mode.client-can-edit-apps .store-admin-actions { display: inline-flex !important; }
 
     .super-gate-screen {
+      position: relative; z-index: 5000;
       min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
       padding: 18px 14px;
       background:
@@ -216,6 +219,7 @@
     }
 
     .client-login-screen {
+      position: relative; z-index: 5000;
       min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
       padding: 18px 14px;
       background: radial-gradient(circle at 50% 12%, rgba(43, 196, 120, 0.25), transparent 55%), linear-gradient(160deg, #0c2c26, #134339);
@@ -231,7 +235,7 @@
     .client-login-badge { display: inline-flex; align-self: center; padding: 4px 12px; border-radius: 999px; background: rgba(245, 158, 11, 0.2); color: var(--amber-bright); font-size: 11px; font-weight: 800; }
     .cipher-code-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(43, 196, 120, 0.2); color: var(--mint-bright); font-family: monospace; font-size: 11.5px; font-weight: 800; letter-spacing: 0.8px; }
 
-    .official-gate-screen { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 18px 12px 28px; background: radial-gradient(circle at 50% 15%, rgba(43, 196, 120, 0.22), transparent 55%), linear-gradient(160deg, #0b2923, #134238); }
+    .official-gate-screen { position: relative; z-index: 5000; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 18px 12px 28px; background: radial-gradient(circle at 50% 15%, rgba(43, 196, 120, 0.22), transparent 55%), linear-gradient(160deg, #0b2923, #134238); }
     .official-gate-card { width: 100%; max-width: 440px; background: var(--card-grad); border-radius: var(--r-xl); padding: 22px 18px; box-shadow: 0 20px 46px rgba(10, 36, 31, 0.42), inset 0 1px 0 rgba(94, 238, 166, 0.24); }
     .official-gate-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .gate-brand-wrap { display: inline-flex; align-items: center; gap: 8px; }
@@ -389,7 +393,6 @@
     .store-field input, .store-field select, .store-field textarea { width: 100%; padding: 9px 11px; border-radius: 10px; background: var(--bg-input); color: var(--text-main); font-family: inherit; font-size: 13px; box-shadow: inset 0 0 0 1px rgba(94, 238, 166, 0.18); }
     .store-error-msg { background: var(--danger-soft); color: var(--danger); padding: 8px 10px; border-radius: 9px; font-size: 12px; margin-bottom: 10px; text-align: center; }
 
-    /* إزالة الشاشة السوداء في المودالات */
     .store-modal-backdrop { position: fixed; inset: 0; background: rgba(16, 56, 48, 0.42); z-index: 3600; display: grid; place-items: center; padding: 12px; }
     .store-modal { width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; background: var(--card-grad); border-radius: 18px; padding: 18px; box-shadow: 0 20px 48px rgba(10, 36, 31, 0.45), inset 0 0 0 1px rgba(94, 238, 166, 0.25); }
     .store-modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; box-shadow: 0 1px 0 rgba(94, 238, 166, 0.18); }
@@ -570,20 +573,18 @@
     .item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: var(--r-md); background: var(--tile-grad); margin-bottom: 6px; flex-wrap: wrap; }
     .item-name { display: inline-flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 800; flex-wrap: wrap; }
 
-    /* إزالة الشاشة السوداء في المودالات الثانوية */
     .data-modal-backdrop { position: fixed; inset: 0; z-index: 2500; background: rgba(16, 56, 48, 0.45); align-items: center; justify-content: center; padding: 12px; }
     .data-modal-card { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; background: var(--card-grad); border-radius: var(--r-xl); padding: 16px; box-shadow: 0 20px 46px rgba(10, 36, 31, 0.45), inset 0 0 0 1px rgba(94, 238, 166, 0.24); }
     .data-modal-card.wide-modal { max-width: 560px; }
     .data-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 11px; }
     .data-modal-close { padding: 4px 10px; border-radius: 7px; background: #14493f; color: var(--text-main); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; }
-    .toast-wrap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(16px); z-index: 4000; width: calc(100% - 24px); max-width: 400px; opacity: 0; pointer-events: none; transition: all 220ms var(--ease); }
+    .toast-wrap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(16px); z-index: 6000; width: calc(100% - 24px); max-width: 400px; opacity: 0; pointer-events: none; transition: all 220ms var(--ease); }
     .toast-wrap.open { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
     .toast-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; background: var(--card-grad); color: var(--text-main); font-size: 11.5px; font-weight: 700; box-shadow: 0 10px 24px rgba(10, 36, 31, 0.4), inset 0 0 0 1px rgba(94, 238, 166, 0.25); }
     .toast-x { background: none; color: var(--text-sub); font-family: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body class="super-gate-mode">
-  <!-- تم الحفاظ على كامل البنية والوظائف والسكربت كما هي مع إزالة أي شاشة سوداء -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
     <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 18v3"></path></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></symbol>
@@ -596,7 +597,7 @@
     <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4v5.59A2 2 0 0 0 4.59 10l9.59 9.59a2 2 0 0 0 2.82 0l3.59-3.59a2 2 0 0 0 0-2.59z"></path></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 17 9 5 9-5"></path></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></symbol>
     <symbol id="i-playstore" viewBox="0 0 24 24">
       <path fill="#4285F4" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1z"></path>
@@ -609,11 +610,11 @@
     </symbol>
   </svg>
 
-  <div id="superAdminGateScreen" class="super-gate-screen">
+  <div id="superAdminGateScreen" class="super-gate-screen" style="display:flex;">
     <form id="superAdminGateForm" class="super-gate-card">
       <div class="official-gate-head" style="margin-bottom:4px;">
         <div class="gate-brand-wrap">
-          <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo YOUNES TECHNIQUE" class="gate-logo">
+          <img src="https://i.ibb.co/6cjVyyH4/1793306924381.jpg" alt="Logo SUPER ADMIN" class="gate-logo" style="width:62px;height:40px;object-fit:cover;">
           <span class="role-badge super">SUPER ADMIN</span>
         </div>
         <button type="button" class="pill-btn lang-switch" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
@@ -629,8 +630,1817 @@
     </form>
   </div>
 
-  <!-- باقي العناصر والسكربت كما هو تماماً -->
+  <div id="clientLoginScreen" class="client-login-screen">
+    <form id="clientLoginForm" class="client-login-card">
+      <img id="clientLoginLogo" src="" alt="" class="client-login-logo">
+      <h1 id="clientLoginTitle" class="client-login-title">دخول العميل</h1>
+      <div id="clientLoginExpiryBadge" class="client-login-badge">مفعل</div>
+      <p class="client-login-meta" data-i18n="clientLoginSub">أدخل كود الدخول المشفر الخاص بالاسم والرقم للوصول إلى متجرك ولوحتك.</p>
+      <div id="clientLoginError" class="store-error-msg store-hidden" data-i18n="clientLoginErr">كود الدخول المشفر غير صحيح.</div>
+      <div class="store-field" style="text-align:start;">
+        <label for="clientLoginIdentity" data-i18n="lblClientIdentity">كود الدخول المشفر</label>
+        <input id="clientLoginIdentity" type="text" required="" autocomplete="off" placeholder="مثال: FL-XXXXXXX">
+      </div>
+      <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:11px;font-size:13px;" data-i18n="clientEnterBtn">دخول إلى المتجر واللوحة</button>
+    </form>
+  </div>
+
+  <div id="officialGateScreen" class="official-gate-screen">
+    <form id="officialGateLoginForm" class="official-gate-card">
+      <div class="official-gate-head">
+        <div class="gate-brand-wrap">
+          <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY" class="gate-logo">
+          <div class="gate-brand"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></div>
+        </div>
+        <button type="button" class="pill-btn lang-switch" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
+      </div>
+      <div class="decoy-status-bar">
+        <span data-i18n="gateStatus">PORTAIL ADMIN</span>
+      </div>
+      <h1 class="official-gate-login-title" data-i18n="gateTitle">Portail sécurisé</h1>
+      <p class="official-gate-login-sub" data-i18n="gateSub">Connexion Admin (FAROUK LUXURY).</p>
+      <div id="officialGateLoginError" class="store-error-msg store-hidden" data-i18n="invalidCreds">Identifiants invalides.</div>
+      <div class="official-gate-login-grid">
+        <input id="officialGateUser" type="text" placeholder="Username" autocomplete="username" required="">
+        <input id="officialGatePass" type="password" placeholder="Password" autocomplete="current-password" required="">
+      </div>
+      <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:11px;font-size:13px;" data-i18n="loginBtn">Connexion</button>
+    </form>
+  </div>
+
+  <div class="service-workspace">
+    <header class="site-header">
+      <div class="nav-inner">
+        <div class="brand-col">
+          <a href="#top" class="brand-glass-icon" onclick="returnToMainMenu(event)">
+            <img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY" class="custom-logo-img js-brand-logo" data-has-logo="1">
+            <span class="brand-glass-label js-brand-label"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></span>
+          </a>
+          <div class="store-nav-pair">
+            <button type="button" class="apps-store-btn" onclick="openAppsStorePage()">
+              <svg class="play-mini-ico" viewBox="0 0 24 24"><use href="#i-playstore"></use></svg>
+              <span class="apps-store-stack"><span>APPS</span><span>STORE</span></span>
+            </button>
+          </div>
+          <div class="clock-group">
+            <svg class="ico" style="width:10px;height:10px;color:var(--mint-bright)"><use href="#i-clock"></use></svg>
+            <span id="liveClockDigits" class="clock-digits">23:20:16</span>
+            <span id="liveClockDate" class="clock-date-hide">---</span>
+            <span class="clock-date-hide" data-i18n="city">Casablanca</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#top" onclick="returnToMainMenu(event)"><svg class="ico"><use href="#i-home"></use></svg><span data-i18n="navHome">Accueil</span></a>
+          <button type="button" class="nav-link-btn" onclick="openAppsStorePage()"><svg class="ico"><use href="#i-playstore"></use></svg><span>APPS STORE</span></button>
+          <button type="button" class="nav-link-btn client-board-section" onclick="openVendorsModal()"><svg class="ico"><use href="#i-users"></use></svg><span data-i18n="navVendors">Crédit Revendeurs</span></button>
+          <button type="button" class="nav-link-btn" onclick="openSupportModal()"><svg class="ico"><use href="#i-headset"></use></svg><span data-i18n="navSupport">Support</span></button>
+        </nav>
+        <div class="nav-actions">
+          <button type="button" class="pill-btn lang-switch" id="languageBtn" onclick="changeLanguage()"><span class="js-lang-label">AR</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="services-glass-ticker-wrap client-board-section" role="region" aria-label="Services">
+      <div class="services-glass-ticker"><div id="servicesTickerTrack" class="ticker-track"></div></div>
+    </div>
+
+    <section id="top" class="section-dark">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-welcome-card">
+            <h1 class="hero-glass-badge"><span class="hero-glass-line1" data-i18n="heroLine1">Bienvenue sur notre service d'abonnement</span><span class="hero-glass-line2">IPTV</span></h1>
+            <p class="hero-desc" data-i18n="heroDesc">Bienvenue chez FAROUK LUXURY. Retrouvez nos offres IPTV, l'activation rapide, APPS STORE et l'espace revendeurs.</p>
+          </div>
+          <div class="apps-glass-ticker" role="region" aria-label="Applications Store Spotlight" aria-disabled="true">
+            <div id="appsSpotlightStage" class="app-spotlight-stage"></div>
+          </div>
+        </div>
+
+        <div class="services-intro-guide client-board-section">
+          <p class="services-guide-lead" data-i18n="guideLead">Tous les services en cartes carrées. Cliquez sur une carte pour l'ouvrir directement.</p>
+          <p class="services-guide-cta"><svg class="ico"><use href="#i-play"></use></svg><span data-i18n="guideCta">Accès instantané</span></p>
+        </div>
+
+        <div id="servicesSquareGrid" class="services-square-grid client-board-section">
+          <button type="button" class="service-square-card" onclick="enterSingleService('popular_offers')">
+            <span class="service-square-icon gold"><svg class="ico-lg"><use href="#i-tag"></use></svg></span>
+            <h3 class="service-square-title" data-svc-title="popular_offers">Les services plus demandés</h3>
+            <p class="service-square-sub" data-svc-sub="popular_offers">Tarifs PRO 4K &amp; VIP</p>
+            <span class="service-square-pill" data-i18n="openBtn">Ouvrir</span>
+          </button>
+
+          <button type="button" class="service-square-card" onclick="enterSingleService('test_24h')">
+            <span class="service-square-icon"><svg class="ico-lg"><use href="#i-tv"></use></svg></span>
+            <h3 class="service-square-title" data-svc-title="test_24h">TEST IPTV 24H</h3>
+            <p class="service-square-sub" data-svc-sub="test_24h">Essai gratuit rapide</p>
+            <span class="service-square-pill" data-i18n="openBtn">Ouvrir</span>
+          </button>
+
+          <button type="button" class="service-square-card" onclick="enterSingleService('subscription_box')">
+            <span class="service-square-icon gold"><svg class="ico-lg"><use href="#i-crown"></use></svg></span>
+            <h3 class="service-square-title" data-svc-title="subscription_box">Activation</h3>
+            <p class="service-square-sub" data-svc-sub="subscription_box">Offres &amp; durées</p>
+            <span class="service-square-pill" data-i18n="openBtn">Ouvrir</span>
+          </button>
+
+          <button type="button" class="service-square-card" onclick="enterSingleService('reseller_panels')">
+            <span class="service-square-icon"><svg class="ico-lg"><use href="#i-layers"></use></svg></span>
+            <h3 class="service-square-title" data-svc-title="reseller_panels">Panels Revendeurs</h3>
+            <p class="service-square-sub" data-svc-sub="reseller_panels">Accès &amp; crédit</p>
+            <span class="service-square-pill" data-i18n="openBtn">Ouvrir</span>
+          </button>
+        </div>
+
+        <div class="service-detail-panel client-board-section" data-service-id="popular_offers">
+          <div class="service-focus-card-header">
+            <div class="service-focus-top-row">
+              <span class="service-focus-badge-title"><svg class="ico"><use href="#i-sparkles"></use></svg><span class="js-active-service-title"></span></span>
+              <div class="service-nav-btns">
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()" data-i18n="backServices">Retour aux services</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()" data-i18n="navHome">Accueil</button>
+              </div>
+            </div>
+            <p class="service-focus-desc js-active-service-desc"></p>
+          </div>
+          <div class="popular-cards-row">
+            <div class="special-apps-card">
+              <div class="special-tier-options">
+                <button type="button" class="special-tier-option active" id="specialOptPro4k" onclick="selectSpecialPlan('PRO 4K')"><span>PRO 4K</span></button>
+                <button type="button" class="special-tier-option" id="specialOptPremium" onclick="selectSpecialPlan('PREMIUM VIP')"><span>Premium VIP</span></button>
+              </div>
+              <div class="special-test-list" id="specialAppsList"></div>
+            </div>
+            <div class="subscriptions-table-card">
+              <h3 id="selectedPopularServiceTitle" style="margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--mint-bright);">PRO 4K</h3>
+              <table class="duration-table">
+                <thead><tr><th data-i18n="thDuration">Durée</th><th data-i18n="thPrice">Tarif</th><th data-i18n="thAction">Action</th></tr></thead>
+                <tbody id="popularTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-detail-panel client-board-section" data-service-id="test_24h">
+          <div class="service-focus-card-header">
+            <div class="service-focus-top-row">
+              <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
+              <div class="service-nav-btns">
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()" data-i18n="backServices">Retour aux services</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()" data-i18n="navHome">Accueil</button>
+              </div>
+            </div>
+            <p class="service-focus-desc js-active-service-desc"></p>
+          </div>
+          <div class="panel-card">
+            <div class="player-mode-stack">
+              <button type="button" class="player-mode-btn active" id="modeWithAppBtn" onclick="setTestAppMode('with_app')"><span data-i18n="withApp">AVEC APPLICATION</span><span class="mode-check"></span></button>
+              <button type="button" class="player-mode-btn" id="modeWithoutAppBtn" onclick="setTestAppMode('without_app')"><span data-i18n="withoutApp">SANS APPLICATION</span><span class="mode-check"></span></button>
+            </div>
+            <div class="test-creds-box" id="testWithAppBox">
+              <div class="form-row"><label for="testAppName" data-i18n="lblAppName">NOM DE L'APPLICATION</label><input type="text" id="testAppName"></div>
+              <div class="creds-grid">
+                <div class="form-row"><label for="testMac">ADRESSE MAC</label><input type="text" id="testMac" oninput="this.value=this.value.toUpperCase()"></div>
+                <div class="form-row"><label for="testKey" data-i18n="lblKey">CLÉ (KEY)</label><input type="text" id="testKey"></div>
+              </div>
+            </div>
+            <div class="no-app-note" id="testWithoutAppBox" style="display:none;" data-i18n="noAppNote">Cliquez ci-dessous pour nous contacter.</div>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="sendTest()" data-i18n="reqTest24">DEMANDER MON TEST 24H</button>
+          </div>
+        </div>
+
+        <div class="service-detail-panel client-board-section" data-service-id="subscription_box">
+          <div class="service-focus-card-header">
+            <div class="service-focus-top-row">
+              <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
+              <div class="service-nav-btns">
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()" data-i18n="backServices">Retour aux services</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()" data-i18n="navHome">Accueil</button>
+              </div>
+            </div>
+            <p class="service-focus-desc js-active-service-desc"></p>
+          </div>
+          <div class="panel-card">
+            <div class="form-row"><label for="subOffer" data-i18n="lblChooseOffer">CHOISIR L'OFFRE</label><select id="subOffer" onchange="syncDurationOptionsForOffer('subOffer','duration')"><option value="PRO 4K" selected="">PRO 4K</option><option value="PREMIUM VIP">PREMIUM VIP</option></select></div>
+            <div class="form-row"><label for="duration" data-i18n="lblChooseDuration">CHOISIR LA DURÉE</label><select id="duration" onchange="updateFormPriceHint('subOffer','duration')"></select></div>
+            <div class="sub-details-card">
+              <div class="sub-details-grid">
+                <div class="sub-detail-cell"><div class="sub-detail-lbl" data-i18n="lblOffer">Offre</div><div id="formDetailOffer" class="sub-detail-val">PRO 4K</div></div>
+                <div class="sub-detail-cell"><div class="sub-detail-lbl" data-i18n="thDuration">Durée</div><div id="formDetailDuration" class="sub-detail-val">1 mois</div></div>
+                <div class="sub-detail-cell"><div class="sub-detail-lbl" data-i18n="thPrice">Tarif</div><div id="formDetailPrice" class="sub-detail-val price">10€</div></div>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="sendSubscription('subOffer','duration')" data-i18n="reqActivation">DEMANDER L'ACTIVATION</button>
+          </div>
+        </div>
+
+        <div class="service-detail-panel client-board-section" data-service-id="reseller_panels">
+          <div class="service-focus-card-header">
+            <div class="service-focus-top-row">
+              <span class="service-focus-badge-title"><span class="js-active-service-title"></span></span>
+              <div class="service-nav-btns">
+                <button type="button" class="service-back-btn-prominent" onclick="returnToMainMenu()" data-i18n="backServices">Retour aux services</button>
+                <button type="button" class="service-secondary-btn" onclick="returnToHomePage()" data-i18n="navHome">Accueil</button>
+              </div>
+            </div>
+            <p class="service-focus-desc js-active-service-desc"></p>
+          </div>
+          <div class="panel-card">
+            <div class="panels-mini-grid" id="resellerPanelsList"></div>
+            <div class="credit-cta-bar">
+              <div class="credit-cta-text"><span class="credit-cta-title" data-i18n="creditTitle">Demande de Crédit Revendeurs</span><span class="credit-cta-sub" data-i18n="creditSub">Recharge rapide via WhatsApp</span></div>
+              <button type="button" class="btn-credit-lux" onclick="openVendorsModal()" data-i18n="creditBtn">Demander Crédit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="test-24h-section" class="section-band">
+      <div class="container">
+        <div class="sub-wa-showcase">
+          <div class="sub-wa-content">
+            <span class="sub-wa-kicker" data-i18n="waKicker">SUPPORT &amp; ASSISTANCE</span>
+            <h2 class="sub-wa-heading" data-i18n="waHeading">Contact direct pour essai &amp; activation</h2>
+            <p class="sub-wa-paragraph" id="waShowcaseParagraph">Pour l'essai gratuit et l'activation quotidienne, contactez le <strong>Support Technique</strong>, et pour les dossiers spéciaux contactez la <strong>Direction Générale</strong>.</p>
+          </div>
+          <div class="wa-dual-actions">
+            <button type="button" class="wa-lux-trigger support-wa" onclick="openSupportTechWhatsApp()">
+              <span class="wa-lux-icon-ring"><svg viewBox="0 0 32 32"><use href="#i-whatsapp-official"></use></svg></span>
+              <span class="wa-btn-meta"><span class="wa-btn-role" data-i18n="waSupportRole">Support — Essai &amp; Activation</span><span class="wa-btn-num js-client-support-num">+212 633-808739</span></span>
+            </button>
+            <div class="wa-admin-stack admin-only-wa">
+              <button type="button" class="wa-lux-trigger admin-wa" onclick="openGeneralAdminWhatsApp()">
+                <span class="wa-lux-icon-ring"><svg viewBox="0 0 32 32"><use href="#i-whatsapp-official"></use></svg></span>
+                <span class="wa-btn-meta"><span class="wa-btn-role" data-i18n="waAdminRole">Direction Générale</span><span class="wa-btn-num">+212 650-443149</span></span>
+              </button>
+              <button type="button" class="quick-back-btn admin-only-back" onclick="openPanelAdminDashboard()"><span data-i18n="backToAdmin">← Retour à l'administration</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge has-logo"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY" class="js-brand-logo" data-has-logo="1"></div>
+        <div class="copyright-brand-title js-brand-label"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></div>
+        <div class="copyright-sub-line" data-i18n="footerSub">SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST</div>
+        <div class="copyright-legal-line" data-i18n="footerLegal">© 2026 FAROUK LUXURY — Tous droits réservés.</div>
+      </div>
+    </footer>
+  </div>
+
+  <section id="panelAdminPage" class="panel-admin-page" aria-label="Administration">
+    <div id="adminHeroGateWrap" class="admin-hero-gate-wrap" style="display: none;">
+      <div class="admin-hero-glass-card">
+        <div class="admin-glass-logo-frame" aria-hidden="true">
+          <img id="adminHeroLogoImg" src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY" class="admin-glass-logo-img">
+        </div>
+        <button type="button" id="btnOpenAdminVault" class="admin-enter-hero-btn" onclick="toggleAdminVault(true)">
+          <span class="admin-enter-hero-title" data-i18n="adminHeroTitle">Administration</span>
+          <span class="admin-enter-hero-sub"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span> • <span data-i18n="adminHeroSubTail">Cliquez pour afficher les outils</span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="adminCardsVault" class="admin-wrap admin-cards-vault">
+      <div class="admin-vault-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <img id="adminVaultLogoImg" src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo" style="width:60px;height:36px;border-radius:9px;object-fit:contain;background:#10352e;">
+          <div>
+            <strong style="font-size:15px;"><span data-i18n="adminVaultPrefix">Administration</span> <span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></strong>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+              <span id="currentAdminRoleBadge" class="role-badge super">SUPER ADMIN</span>
+              <span id="currentAdminUserLabel" style="font-size:11px;color:var(--text-dim);"></span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="toggleAdminVault(false)" data-i18n="hideBtn">Masquer</button>
+      </div>
+
+      <div class="admin-squares-grid">
+        <button type="button" class="admin-square-tile gold admin-client-activation-tile" onclick="openPanelClientLinkModal()">
+          <span class="admin-tile-ico"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo Admin" class="admin-tile-logo"></span>
+          <span class="admin-tile-label" data-i18n="tileClientLink">تفعيل عميل (#c)</span>
+          <span class="admin-tile-hint" data-i18n="tileClientLinkHint">تفعيل عملائك فقط</span>
+        </button>
+
+        <button type="button" class="admin-square-tile admin-client-activation-tile" onclick="openClientPhonesModal()">
+          <span class="admin-tile-ico" style="background:linear-gradient(135deg,#25d366,#16a34a);color:#fff;"><svg class="ico-lg" style="fill:currentColor;stroke:none;"><use href="#i-whatsapp-official"></use></svg></span>
+          <span class="admin-tile-label" data-i18n="tileClientPhones">أرقام العملاء</span>
+          <span class="admin-tile-hint" data-i18n="tileClientPhonesHint">واتساب عملائك</span>
+        </button>
+
+        <button type="button" class="admin-square-tile gold" onclick="enterPanelAsAdmin()">
+          <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-home"></use></svg></span>
+          <span class="admin-tile-label" data-i18n="tileDashboard">Tableau</span>
+          <span class="admin-tile-hint" data-i18n="tileDashboardHint">Interface services</span>
+        </button>
+
+        <button type="button" class="admin-square-tile" onclick="openStoreAdminFromPanel()">
+          <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-playstore"></use></svg></span>
+          <span class="admin-tile-label" data-i18n="tileStore">Gestion Store</span>
+          <span class="admin-tile-hint">APPS STORE</span>
+        </button>
+
+        <button type="button" class="admin-square-tile gold" data-admin-card="settings" onclick="openAdminSectionCard('settings')">
+          <span class="admin-tile-ico"><svg class="ico-lg"><use href="#i-settings"></use></svg></span>
+          <span class="admin-tile-label" data-i18n="tileSettings">Sécurité &amp; Config</span>
+          <span class="admin-tile-hint" data-i18n="tileWaHint">WhatsApp &amp; accès</span>
+        </button>
+
+        <button type="button" class="admin-square-tile gold super-admin-only" data-admin-card="super" onclick="openAdminSectionCard('super')">
+          <span class="admin-tile-ico" style="background:rgba(245,158,11,0.2);color:var(--amber-bright);"><svg class="ico-lg"><use href="#i-shield"></use></svg></span>
+          <span class="admin-tile-label">الإدارة العليا</span>
+          <span class="admin-tile-hint">مخفي حتى الضغط</span>
+        </button>
+      </div>
+
+      <div id="adminTabOffers" class="admin-card store-hidden">
+        <div class="data-modal-head">
+          <h3 style="margin:0;color:var(--mint-bright);" data-i18n="offersCardTitle">Offres — Ajouter / Mettre à jour</h3>
+          <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()" data-i18n="hideBtn">Masquer</button>
+        </div>
+        <div class="admin-grid-3">
+          <div class="form-row"><label data-i18n="lblOffer">Offre</label><select id="admOfferName"><option value="PRO 4K">PRO 4K</option><option value="PREMIUM VIP">PREMIUM VIP</option></select></div>
+          <div class="form-row"><label data-i18n="lblMonths">Durée (mois)</label><input type="number" id="admOfferMonths" min="1" value="1"></div>
+          <div class="form-row"><label data-i18n="thPrice">Tarif</label><input type="text" id="admOfferPrice" placeholder="10€"></div>
+        </div>
+        <button type="button" class="btn-primary" onclick="saveOfferFromAdmin()" data-i18n="saveBtn">Enregistrer</button>
+        <div id="adminOffersPreview" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="adminTabPanels" class="admin-card store-hidden">
+        <div class="data-modal-head">
+          <h3 style="margin:0;color:var(--mint-bright);" data-i18n="panelsCardTitle">Panels — Ajouter / Mettre à jour</h3>
+          <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()" data-i18n="hideBtn">Masquer</button>
+        </div>
+        <div class="admin-grid-3">
+          <div class="form-row"><label data-i18n="lblPanelName">Nom du panel</label><input type="text" id="admPanelName" placeholder="Eagle IPTV"></div>
+          <div class="form-row"><label data-i18n="lblDesc">Description</label><input type="text" id="admPanelSub" placeholder="Panel Eagle 4K"></div>
+          <div class="form-row"><label data-i18n="lblUrl">Lien</label><input type="url" id="admPanelUrl" placeholder="https://..."></div>
+        </div>
+        <button type="button" class="btn-primary" onclick="savePanelFromAdmin()" data-i18n="saveBtn">Enregistrer</button>
+        <div id="adminPanelsPreview" style="margin-top:12px;"></div>
+      </div>
+
+      <div id="adminTabSettings" class="admin-card store-hidden">
+        <div class="data-modal-head">
+          <h3 style="margin:0;color:var(--mint-bright);" data-i18n="settingsCardTitle">Paramètres — WhatsApp &amp; Accès</h3>
+          <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()" data-i18n="hideBtn">Masquer</button>
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-row"><label data-i18n="lblWaSupport">WhatsApp Support Technique</label><input type="text" id="admWaSupport"></div>
+          <div class="form-row"><label data-i18n="lblWaAdmin">WhatsApp Direction Générale</label><input type="text" id="admWaMain"></div>
+          <div class="form-row"><label data-i18n="lblWaVendors">WhatsApp Revendeurs</label><input type="text" id="admWaVendors"></div>
+          <div class="form-row super-admin-only"><label data-i18n="lblGithubPageUrl">رابط صفحتي على GitHub</label><input type="url" id="admGithubPageUrl" placeholder="https://github.com/FAROUKLUXURY"></div>
+          <div class="form-row"><label data-i18n="lblAuthUser">Utilisateur Admin (FAROUK LUXURY)</label><input type="text" id="admAuthUser"></div>
+          <div class="form-row"><label data-i18n="lblAuthPass">Mot de passe Admin (FAROUK LUXURY)</label><input type="password" id="admAuthPass"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" onclick="saveAdminSettings()" data-i18n="saveBtn">Enregistrer</button>
+          <button type="button" class="store-btn store-btn-outline row-btn super-admin-only" onclick="resetPanelData()" data-i18n="resetBtn">Réinitialiser</button>
+          <button type="button" class="store-btn store-btn-danger row-btn" onclick="logoutPanelAdmin()" data-i18n="logoutBtn">Déconnexion</button>
+        </div>
+      </div>
+
+      <div id="adminTabSuper" class="admin-card store-hidden super-admin-only">
+        <div class="data-modal-head">
+          <h3 style="margin:0;color:var(--amber-bright);">الإدارة العليا</h3>
+          <button type="button" class="data-modal-close" onclick="closeAdminSectionCards()" data-i18n="hideBtn">Masquer</button>
+        </div>
+
+        <div class="super-vault-launcher">
+          <div>
+            <strong style="color:var(--amber-bright);font-size:12.5px;display:block;">بطاقات الإدارة العليا مخفية</strong>
+            <span style="font-size:11px;color:var(--text-dim);">اضغط لإظهار أو إخفاء جميع بطاقات الإدارة العليا</span>
+          </div>
+          <button type="button" id="btnToggleSuperDrawer" class="btn-credit-lux" onclick="toggleSuperCardsDrawer()">إظهار البطاقات</button>
+        </div>
+
+        <div id="superCardsDrawer" class="super-cards-drawer">
+          <div class="client-activation-box" style="border-left:3px solid var(--mint-bright);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="color:var(--mint-bright);font-size:12px;">بطاقة خدمة GitHub</strong>
+              <button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openGithubServiceModal()">حماية بكلمة سر</button>
+            </div>
+            <div class="admin-grid-2" style="margin-top:8px;">
+              <div class="store-field" style="margin-bottom:0;">
+                <label for="superTabGithubUrl" data-i18n="lblGithubPageUrl">رابط صفحتي على GitHub</label>
+                <input id="superTabGithubUrl" type="url" placeholder="https://github.com/FAROUKLUXURY">
+              </div>
+              <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+                <button type="button" class="store-btn store-btn-soft row-btn" onclick="openMyGithubPageFromSuperTab()">دخول GitHub</button>
+                <button type="button" class="store-btn store-btn-primary row-btn" onclick="copyFullGithubCodeNow()">نسخ الكود الكامل</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="client-activation-box" style="border-left:3px solid var(--amber-bright);">
+            <strong style="color:var(--amber-bright);font-size:12px;">رابط وبوابة دخول الأدمن</strong>
+            <div class="admin-grid-2" style="margin-top:8px;">
+              <div class="form-row">
+                <label for="superAdminTargetSelect">اختيار حساب الأدمن</label>
+                <select id="superAdminTargetSelect" onchange="syncAdminPortalLinkFields()"></select>
+              </div>
+              <div class="form-row">
+                <label for="generatedAdminPortalUrl">رابط وبوابة دخول الأدمن</label>
+                <input id="generatedAdminPortalUrl" type="text" readonly="">
+              </div>
+            </div>
+            <label class="perm-check-label" style="margin-top:4px;margin-bottom:8px;">
+              <input type="checkbox" id="superAdminAllowClientsToggle" checked="" onchange="onAdminAllowClientsToggleChange()">
+              <span>السماح للأدمن بتفعيل العملاء وتوليد روابط (#c)</span>
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="copyAdminPortalUrl()">نسخ رابط الأدمن</button>
+              <button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="previewAdminPortalUrl()">فتح بوابة الأدمن</button>
+              <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openSuperGateLink()">بوابة دخول SUPER ADMIN</button>
+            </div>
+          </div>
+
+          <div class="client-activation-box">
+            <strong style="color:var(--amber-bright);font-size:12px;">بطاقة بيانات SUPER ADMIN</strong>
+            <div class="admin-grid-2" style="margin-top:8px;">
+              <div class="form-row"><label>اسم مستخدم SUPER ADMIN</label><input type="text" id="superAdminUserInput"></div>
+              <div class="form-row"><label>كلمة مرور SUPER ADMIN</label><input type="password" id="superAdminPassInput"></div>
+            </div>
+            <button type="button" class="btn-credit-lux" onclick="saveSuperAdminCredentials()">حفظ بيانات SUPER ADMIN</button>
+          </div>
+
+          <div class="client-activation-box">
+            <strong style="color:var(--mint-bright);font-size:12px;">بطاقة حسابات الأدمن</strong>
+            <div class="admin-grid-3" style="margin-top:8px;">
+              <div class="form-row"><label>اسم المستخدم</label><input type="text" id="newAdminUserInput" placeholder="admin2"></div>
+              <div class="form-row"><label>كلمة المرور</label><input type="password" id="newAdminPassInput" placeholder="••••••"></div>
+              <div class="form-row"><label>الدور</label><select id="newAdminRoleInput"><option value="admin">ADMIN</option><option value="super">SUPER ADMIN</option></select></div>
+            </div>
+            <button type="button" class="btn-primary" onclick="addAdminAccount()">إضافة الحساب</button>
+            <div id="adminAccountsList" class="client-records-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge has-logo"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY"></div>
+        <div class="copyright-brand-title"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></div>
+        <div class="copyright-legal-line" data-i18n="footerLegal">© 2026 FAROUK LUXURY — Tous droits réservés.</div>
+      </div>
+    </footer>
+  </section>
+
+  <div id="githubServiceModal" class="store-modal-backdrop store-hidden super-admin-only">
+    <div class="store-modal" style="max-width:490px;">
+      <div class="store-modal-header">
+        <h3 data-i18n="tileCode">خدمة GitHub</h3>
+        <button type="button" class="store-close-btn" data-store-close="githubServiceModal">×</button>
+      </div>
+      <div class="store-field" style="margin-bottom:8px;">
+        <label for="githubPageUrlInput" data-i18n="lblGithubPageUrl">رابط صفحتي على GitHub</label>
+        <input id="githubPageUrlInput" type="url" placeholder="https://github.com/FAROUKLUXURY">
+      </div>
+      <div class="gh-service-actions-grid">
+        <div class="gh-service-action-card">
+          <div class="gh-service-action-meta">
+            <span class="gh-service-action-title" data-i18n="ghOpenPageTitle">دخول صفحتي في GitHub</span>
+            <span class="gh-service-action-sub" data-i18n="ghOpenPageSub">فتح صفحتك على GitHub مباشرة</span>
+          </div>
+          <button type="button" class="store-btn store-btn-soft row-btn" onclick="openMyGithubPage()">دخول GitHub</button>
+        </div>
+        <div class="gh-service-action-card">
+          <div class="gh-service-action-meta">
+            <span class="gh-service-action-title" data-i18n="ghCopyCodeTitle">نسخ الكود الكامل لحد التحديث</span>
+            <span class="gh-service-action-sub" data-i18n="ghCopyCodeSub">نسخ HTML الكامل مع بيانات العملاء والمتاجر</span>
+          </div>
+          <button type="button" class="store-btn store-btn-primary row-btn" onclick="copyFullGithubCodeNow()">نسخ الكود</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="clientPhonesModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:560px;">
+      <div class="store-modal-header">
+        <h3 data-i18n="clientPhonesTitle">أرقام العملاء المسجلين (WhatsApp)</h3>
+        <button type="button" class="store-close-btn" data-store-close="clientPhonesModal">×</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;" data-i18n="clientPhonesSub">اضغط على واتساب لفتح محادثة مباشرة مع أي عميل أو نسخ رقمه وكود الدخول الخاص به.</p>
+      <div id="clientPhonesList" class="client-records-list" style="max-height:420px;margin-top:0;"></div>
+    </div>
+  </div>
+
+  <div id="githubCopyPassModal" class="store-modal-backdrop store-hidden super-admin-only">
+    <div class="store-modal" style="max-width:380px;">
+      <div class="store-modal-header">
+        <h3 id="ghModalTitleEl" data-i18n="ghPassTitle">حماية خدمة GitHub</h3>
+        <button type="button" class="store-close-btn" data-store-close="githubCopyPassModal">×</button>
+      </div>
+      <form id="githubCopyPassForm">
+        <p id="ghModalDescEl" style="font-size:12px;color:var(--text-sub);margin:0 0 10px;" data-i18n="ghPassDesc">أدخل كلمة السر للدخول إلى بطاقة خدمة GitHub.</p>
+        <div id="githubCopyPassError" class="store-error-msg store-hidden" data-i18n="wrongPass">كلمة السر غير صحيحة.</div>
+        <div class="store-field"><label for="githubCopyPassInput" data-i18n="lblPass">كلمة السر</label><input id="githubCopyPassInput" type="password" autocomplete="off" required=""></div>
+        <div class="store-modal-footer">
+          <button type="button" class="store-btn store-btn-outline row-btn" data-store-close="githubCopyPassModal" data-i18n="cancelBtn">إلغاء</button>
+          <button id="ghConfirmBtnEl" type="submit" class="store-btn store-btn-primary row-btn" data-i18n="enterCardBtn">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="panelAdminLoginModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:380px;">
+      <div class="store-modal-header"><h3 data-i18n="loginBtn">Connexion</h3><button type="button" class="store-close-btn" data-store-close="panelAdminLoginModal">×</button></div>
+      <form id="panelAdminLoginForm">
+        <div id="panelLoginError" class="store-error-msg store-hidden" data-i18n="invalidCreds">Identifiants invalides.</div>
+        <div class="store-field"><label for="panelLoginUser" data-i18n="lblAuthUser">Utilisateur Admin</label><input id="panelLoginUser" type="text" required="" autocomplete="username"></div>
+        <div class="store-field"><label for="panelLoginPass" data-i18n="lblPass">Mot de passe</label><input id="panelLoginPass" type="password" required="" autocomplete="current-password"></div>
+        <button type="submit" class="store-btn store-btn-primary" style="width:100%;padding:10px;" data-i18n="loginBtn">Connexion</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="panelClientLinkModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:740px;">
+      <div class="store-modal-header">
+        <h3 data-i18n="clientLinkTitle">تفعيل عميل وتوليد رابط الدخول (#c)</h3>
+        <button type="button" class="store-close-btn" data-store-close="panelClientLinkModal">×</button>
+      </div>
+
+      <form id="clientActivationForm" class="client-activation-box">
+        <div class="admin-grid-2">
+          <div class="store-field"><label for="clientActName" data-i18n="lblClientName">اسم العميل</label><input id="clientActName" type="text" placeholder="مثال: ahmed" required=""></div>
+          <div class="store-field"><label for="clientActPhone" data-i18n="lblClientPhone">رقم العميل (واتساب)</label><input id="clientActPhone" type="text" placeholder="212600000098" required=""></div>
+          <div class="store-field"><label for="clientActDays" data-i18n="lblClientDays">مدة الصلاحية (أيام)</label><input id="clientActDays" type="number" min="1" max="3650" value="30" required=""></div>
+          <div class="store-field"><label for="clientActLogo" data-i18n="lblClientLogo">رابط اللوغو الخاص بالعميل (اختياري)</label><input id="clientActLogo" type="url" placeholder="اتركه فارغاً ليبقى بدون لوغو"></div>
+        </div>
+        <div class="perm-checks-grid">
+          <label class="perm-check-label">
+            <input type="checkbox" id="clientPermAppsEdit" checked="">
+            <span>السماح للعميل بإضافة وتعديل تطبيقات متجره</span>
+          </label>
+          <label class="perm-check-label">
+            <input type="checkbox" id="clientPermBoardEdit" checked="">
+            <span>إظهار وتعديل لوحته (إذا أُلغيت يظهر متجره فقط)</span>
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="store-btn store-btn-primary row-btn" data-i18n="activateGenBtn">تفعيل وتوليد الرابط القصير</button>
+          <button type="button" class="store-btn store-btn-amber row-btn" onclick="sendClientLinkWhatsApp()" data-i18n="sendClientWaBtn">إرسال عبر واتساب</button>
+        </div>
+      </form>
+      <div class="admin-grid-2">
+        <div class="store-field">
+          <label for="generatedPanelClientUrl" data-i18n="lblGeneratedLink">رابط العميل القصير والنظيف</label>
+          <input id="generatedPanelClientUrl" type="text" readonly="">
+        </div>
+        <div class="store-field">
+          <label for="generatedClientCipherCode">كود الدخول المشفر (من الاسم والرقم)</label>
+          <input id="generatedClientCipherCode" type="text" readonly="" style="font-family:monospace;font-weight:800;color:var(--mint-bright);">
+        </div>
+      </div>
+      <div class="store-modal-footer" style="margin-top:6px;">
+        <button type="button" class="store-btn store-btn-soft row-btn" onclick="copyClientCipherCode()">نسخ الكود المشفر</button>
+        <button type="button" class="store-btn store-btn-outline row-btn" onclick="previewPanelClientUrl()" data-i18n="previewBtn">معاينة</button>
+        <button type="button" class="store-btn store-btn-primary row-btn" onclick="copyPanelClientUrl()" data-i18n="copyLinkBtn">نسخ الرابط</button>
+      </div>
+      <div id="clientActivationsList" class="client-records-list"></div>
+    </div>
+  </div>
+
+  <div id="clientStoreSyncModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:640px;">
+      <div class="store-modal-header">
+        <h3 id="clientStoreSyncTitle">لصق وتحديث متجر العميل</h3>
+        <button type="button" class="store-close-btn" data-store-close="clientStoreSyncModal">×</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">
+        الصق هنا ما حدث في متجر العميل (JSON) لتحديثه فوراً.
+      </p>
+      <div class="store-field">
+        <label for="clientStoreSyncTextarea">بيانات متجر العميل (JSON)</label>
+        <textarea id="clientStoreSyncTextarea" rows="8" placeholder='{"apps":[...]}'></textarea>
+      </div>
+      <div class="store-modal-footer">
+        <button type="button" class="store-btn store-btn-outline row-btn" onclick="copyClientStoreExportForAdmin()">نسخ نسخة العميل الحالية</button>
+        <button type="button" class="store-btn store-btn-primary row-btn" onclick="applyClientStoreSyncPaste()">لصق وتحديث متجر العميل</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="clientAppsManagerModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:640px;">
+      <div class="store-modal-header">
+        <h3 id="clientAppsManagerTitle">تطبيقات العميل</h3>
+        <button type="button" class="store-close-btn" data-store-close="clientAppsManagerModal">×</button>
+      </div>
+      <form id="clientAppAddForm" class="client-activation-box">
+        <input type="hidden" id="clientAppEditId" value="">
+        <div class="admin-grid-2">
+          <div class="store-field"><label for="clientAppName">اسم التطبيق</label><input id="clientAppName" type="text" required=""></div>
+          <div class="store-field"><label for="clientAppCategory">الفئة</label><input id="clientAppCategory" type="text" value="Divertissement & Sport"></div>
+          <div class="store-field"><label for="clientAppVersion">الإصدار</label><input id="clientAppVersion" type="text" value="1.0.0"></div>
+          <div class="store-field"><label for="clientAppSize">الحجم</label><input id="clientAppSize" type="text" value="45 MB"></div>
+          <div class="store-field"><label for="clientAppIcon">رابط الأيقونة</label><input id="clientAppIcon" type="url"></div>
+          <div class="store-field"><label for="clientAppUrl">رابط التحميل</label><input id="clientAppUrl" type="url" required=""></div>
+        </div>
+        <div class="store-field"><label for="clientAppDesc">الوصف</label><textarea id="clientAppDesc" rows="2" required=""></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="store-btn store-btn-primary row-btn">حفظ التطبيق للعميل</button>
+          <button type="button" class="store-btn store-btn-outline row-btn" onclick="resetClientAppForm()">تفريغ</button>
+        </div>
+      </form>
+      <div id="clientAppsListBox" class="client-records-list"></div>
+    </div>
+  </div>
+
+  <div id="clientBoardEditorModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:640px;">
+      <div class="store-modal-header">
+        <h3 id="clientBoardEditorTitle">تعديل لوحة العميل</h3>
+        <button type="button" class="store-close-btn" data-store-close="clientBoardEditorModal">×</button>
+      </div>
+      <div class="client-activation-box">
+        <div class="admin-grid-2">
+          <div class="store-field"><label for="cBoardWaSupport">واتساب الدعم</label><input id="cBoardWaSupport" type="text"></div>
+          <div class="store-field"><label for="cBoardWaVendors">واتساب الموزعين</label><input id="cBoardWaVendors" type="text"></div>
+        </div>
+        <button type="button" class="store-btn store-btn-primary row-btn" onclick="saveClientBoardPhones()">حفظ أرقام العميل</button>
+      </div>
+      <div class="client-activation-box">
+        <strong style="color:var(--mint-bright);font-size:12px;">إضافة / تحديث باقة للعميل</strong>
+        <div class="admin-grid-3" style="margin-top:8px;">
+          <div class="store-field"><label>الباقة</label><select id="cBoardOfferName"><option value="PRO 4K">PRO 4K</option><option value="PREMIUM VIP">PREMIUM VIP</option></select></div>
+          <div class="store-field"><label>الأشهر</label><input id="cBoardOfferMonths" type="number" min="1" value="1"></div>
+          <div class="store-field"><label>السعر</label><input id="cBoardOfferPrice" type="text" placeholder="10€"></div>
+        </div>
+        <button type="button" class="store-btn store-btn-amber row-btn" onclick="saveClientBoardOffer()">حفظ الباقة</button>
+        <div id="cBoardOffersList" class="client-records-list"></div>
+      </div>
+      <div class="client-activation-box">
+        <strong style="color:var(--mint-bright);font-size:12px;">إضافة لوحة موزع للعميل</strong>
+        <div class="admin-grid-3" style="margin-top:8px;">
+          <div class="store-field"><label>الاسم</label><input id="cBoardPanelName" type="text" placeholder="Eagle IPTV"></div>
+          <div class="store-field"><label>الوصف</label><input id="cBoardPanelSub" type="text" placeholder="Panel 4K"></div>
+          <div class="store-field"><label>الرابط</label><input id="cBoardPanelUrl" type="url" placeholder="https://..."></div>
+        </div>
+        <button type="button" class="store-btn store-btn-soft row-btn" onclick="saveClientBoardPanel()">إضافة اللوحة</button>
+        <div id="cBoardPanelsList" class="client-records-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="appsStorePage" class="apps-store-page" aria-label="APPS STORE">
+    <div>
+      <header class="store-page-header">
+        <div class="store-page-header-inner">
+          <a href="#top" class="store-brand" onclick="closeAppsStorePage(event)">
+            <div class="store-brand-logo"><svg viewBox="0 0 24 24"><use href="#i-playstore"></use></svg></div>
+            <div><span class="store-brand-title js-brand-label"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></span><span class="store-brand-sub">APPS STORE</span></div>
+          </a>
+          <div class="store-search-box"><input id="storeSearchInput" type="search" placeholder="Rechercher..."></div>
+          <div id="storeClientAppsToolbar" class="store-toolbar store-hidden">
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openStoreForm(null)">+ Ajouter</button>
+            <button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="openStoreTransferModal('toggle')">بيانات المتجر</button>
+          </div>
+          <div id="storeAdminToolbar" class="store-toolbar">
+            <button type="button" class="store-btn store-btn-amber store-btn-sm" id="btnStoreBackHome" data-i18n="navHome">Accueil</button>
+            <button type="button" class="store-btn store-btn-primary store-btn-sm" id="btnStoreAddApp" data-i18n="addAppBtn">+ Ajouter</button>
+            <button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="openStoreTransferModal('toggle')">بيانات المتجر</button>
+            <button type="button" class="store-btn store-btn-soft store-btn-sm" id="btnStoreGenClientLink" data-i18n="storeLinkBtn">Lien Store</button>
+            <button type="button" class="store-btn store-btn-danger store-btn-sm" id="btnStoreLogout" data-i18n="logoutBtn">Déconnexion</button>
+          </div>
+          <button type="button" class="quick-back-btn admin-only-back" id="btnStoreExitToPanel" onclick="closeAppsStorePage()"><span data-i18n="backToAdmin">← Retour à l'administration</span></button>
+        </div>
+      </header>
+      <div id="storeShell">
+        <main class="store-container">
+          <section class="store-hero">
+            <div><h1>APPS STORE — <span class="js-brand-label"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></span></h1><p data-i18n="storeHeroDesc">Cliquez sur Télécharger pour voir les captures puis installer.</p></div>
+            <span class="store-badge-mode store-hidden" id="storeModeBadge">Client Mode</span>
+          </section>
+          <div class="store-categories" id="storeCategoriesBar"></div>
+          <div class="store-grid" id="storeAppsGrid"></div>
+        </main>
+      </div>
+    </div>
+
+    <footer class="luxury-copyright-footer">
+      <div class="luxury-copyright-inner">
+        <div class="copyright-logo-badge has-logo"><img src="https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp" alt="Logo FAROUK LUXURY" class="js-brand-logo" data-has-logo="1"></div>
+        <div class="copyright-brand-title js-brand-label"><span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span></div>
+        <div class="copyright-sub-line">APPS STORE</div>
+        <div class="copyright-legal-line" data-i18n="footerLegal">© 2026 FAROUK LUXURY — Tous droits réservés.</div>
+      </div>
+    </footer>
+  </section>
+
+  <div id="storeImportExportModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal" style="max-width:600px;">
+      <div class="store-modal-header">
+        <h3 id="storeTransferTitle">بيانات المتجر (JSON)</h3>
+        <button type="button" class="store-close-btn" data-store-close="storeImportExportModal">×</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" class="store-btn store-btn-soft row-btn" id="storeModeExportBtn" onclick="setStoreTransferMode('export')">تصدير JSON</button>
+        <button type="button" class="store-btn store-btn-amber row-btn" id="storeModeImportBtn" onclick="setStoreTransferMode('import')">استيراد JSON</button>
+      </div>
+      <div class="store-field">
+        <label for="storeTransferTextarea">بيانات التطبيقات (JSON)</label>
+        <textarea id="storeTransferTextarea" rows="9"></textarea>
+      </div>
+      <div class="store-modal-footer">
+        <button type="button" class="store-btn store-btn-soft row-btn" onclick="copyStoreTransferJson()">نسخ JSON</button>
+        <button type="button" class="store-btn store-btn-primary row-btn" id="storeTransferApplyBtn" onclick="applyStoreTransferJson()">تطبيق الاستيراد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="storeDetailsModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal">
+      <div class="store-modal-header"><h3 id="storeDetailTitle" data-i18n="detailsTitle">Détails</h3><button type="button" class="store-close-btn" onclick="closeStoreDetailsModal()">×</button></div>
+      <div id="storeDetailBody"></div>
+      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" onclick="closeStoreDetailsModal()" data-i18n="closeBtn">Fermer</button></div>
+    </div>
+  </div>
+  <div id="storeAppFormModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal">
+      <div class="store-modal-header"><h3 data-i18n="appFormTitle">Ajouter / Modifier</h3><button type="button" class="store-close-btn" data-store-close="storeAppFormModal">×</button></div>
+      <form id="storeAppForm">
+        <input type="hidden" id="storeAppId" value="">
+        <div class="store-field"><label for="storeAppName" data-i18n="lblName">Nom</label><input id="storeAppName" type="text" required=""></div>
+        <div class="store-field"><label for="storeAppCategory" data-i18n="lblCategory">Catégorie</label><select id="storeAppCategory"><option value="Divertissement &amp; Sport">Divertissement &amp; Sport</option><option value="Social">Social</option><option value="Média">Média</option><option value="Navigation">Navigation</option></select></div>
+        <div class="store-field"><label for="storeAppVersion" data-i18n="lblVersion">Version</label><input id="storeAppVersion" type="text" value="1.0.0" required=""></div>
+        <div class="store-field"><label for="storeAppSize" data-i18n="lblSize">Taille</label><input id="storeAppSize" type="text" value="45 MB" required=""></div>
+        <div class="store-field"><label for="storeAppIconUrl" data-i18n="lblIconUrl">Icône URL</label><input id="storeAppIconUrl" type="url"></div>
+        <div class="store-field"><label for="storeAppScreenshots" data-i18n="lblShots">Captures URL</label><textarea id="storeAppScreenshots" rows="2"></textarea></div>
+        <div class="store-field"><label for="storeAppUrl" data-i18n="lblDownloadUrl">Lien téléchargement</label><input id="storeAppUrl" type="url" required=""></div>
+        <div class="store-field"><label for="storeAppDesc" data-i18n="lblDesc">Description</label><textarea id="storeAppDesc" rows="3" required=""></textarea></div>
+        <div class="store-modal-footer"><button type="button" class="store-btn store-btn-outline row-btn" data-store-close="storeAppFormModal" data-i18n="cancelBtn">Annuler</button><button type="submit" class="store-btn store-btn-primary row-btn" data-i18n="saveBtn">Enregistrer</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="storeClientLinkModal" class="store-modal-backdrop store-hidden">
+    <div class="store-modal">
+      <div class="store-modal-header"><h3 data-i18n="storeLinkBtn">Lien Store</h3><button type="button" class="store-close-btn" data-store-close="storeClientLinkModal">×</button></div>
+      <div class="store-field"><input id="storeGeneratedClientUrl" type="text" readonly=""></div>
+      <div class="store-modal-footer"><button type="button" class="store-btn store-btn-primary row-btn" id="btnStoreCopyClientUrl" data-i18n="copyLinkBtn">Copier le lien</button></div>
+    </div>
+  </div>
+  <div id="supportModal" class="data-modal-backdrop" onclick="handleModalBackdropClick(event)">
+    <div class="data-modal-card" onclick="event.stopPropagation()">
+      <div class="data-modal-head"><h3 style="margin:0;" data-i18n="supportModalTitle">SUPPORT TECHNIQUE</h3><button type="button" class="data-modal-close" onclick="closeSupportModal()" data-i18n="closeBtn">Fermer</button></div>
+      <div class="form-row"><textarea id="problem"></textarea><div id="problemError" class="err-msg" data-i18n="enterMsgErr">Veuillez saisir un message.</div></div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="sendSupport()" data-i18n="sendSupportBtn">CONTACTER LE SUPPORT</button>
+    </div>
+  </div>
+  <div id="vendorsModal" class="data-modal-backdrop" onclick="handleModalBackdropClick(event)">
+    <div class="data-modal-card wide-modal" onclick="event.stopPropagation()">
+      <div class="data-modal-head"><h3 style="margin:0;" data-i18n="navVendors">Crédit Revendeurs</h3><button type="button" class="data-modal-close" onclick="closeVendorsModal()" data-i18n="closeBtn">Fermer</button></div>
+      <div class="vendors-form-grid">
+        <div class="form-row"><label data-i18n="lblName">Nom</label><input type="text" id="vendorWorkerName" placeholder="Revendeur"></div>
+        <div class="form-row"><label>Panel</label><select id="vendorPanelName"><option value="Eagle IPTV">Eagle IPTV</option><option value="Eagle Premium 4k">Eagle Premium 4k</option><option value="Ibo Pro">Ibo Pro</option><option value="Hot IPTV">Hot IPTV</option></select></div>
+        <div class="form-row"><label data-i18n="lblCredits">Crédits</label><input type="number" id="vendorCreditsCount" min="10" value="10"></div>
+      </div>
+      <div class="form-row"><label data-i18n="lblNote">Note</label><input type="text" id="vendorNote"></div>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="sendVendorCredits()" data-i18n="sendRequestBtn">ENVOYER</button>
+    </div>
+  </div>
+  <div id="toast" class="toast-wrap"><div class="toast-card"><span id="toastMessage"></span><button type="button" class="toast-x" onclick="hideToast()" data-i18n="closeBtn">Fermer</button></div></div>
+
   <script>
-    // ملاحظة: لضمان بقاء الرد واضحاً وسريعاً، يمكنك نسخ الكود الكامل من نسختك السابقة واستبدال كتلة :root و .store-modal-backdrop و .data-modal-backdrop و backdrop-filter فقط، أو استخدام هذا القالب المحدّث.
+    const PANEL_TIMEZONE = "Africa/Casablanca";
+    const PANEL_AUTH_SESSION = "younes_panel_admin_auth_v1";
+    const PANEL_AUTH_ROLE_KEY = "younes_panel_admin_role_v1";
+    const PANEL_AUTH_USER_KEY = "younes_panel_admin_user_v1";
+    const ADMIN_ROUTE_USER_KEY = "younes_admin_route_user_v1";
+    const STORAGE_PANEL_DATA_KEY = "younes_panel_data_v1";
+    const STORAGE_CLIENTS_KEY = "younes_panel_client_activations_v1";
+    const STORAGE_CLIENT_TENANTS_KEY = "younes_panel_client_tenants_v1";
+    const STORAGE_APPS_KEY = "younes_technique_store_apps_bi_v1";
+    const STORAGE_REVIEWS_KEY = "younes_technique_store_reviews_v1";
+    const STORAGE_AUTH_KEY = "younes_technique_store_auth_v1";
+    const STORE_SESSION_KEY = "younes_technique_store_session_v1";
+    const CLIENT_LOGIN_SESSION_PREFIX = "younes_client_login_";
+    const GITHUB_CARD_PASS = "PIPO@+/";
+    const DEFAULT_GITHUB_PAGE_URL = "https://github.com/FAROUKLUXURY";
+    const ADMIN_LOGO_URL = "https://i.ibb.co/RGVnJmKH/IMG-20261101-200058.webp";
+    const SUPER_ADMIN_LOGO_URL = "https://i.ibb.co/6cjVyyH4/1793306924381.jpg";
+    const CLIENT_CIPHER_SALT = "FL-2026-CIPHER-SALT";
+
+    const TOTD_CUBE_SVG = `<svg viewBox="0 0 64 64" aria-label="TOTD"><defs><linearGradient id="totdGold3d" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient><linearGradient id="totdCubeFace" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#171411"/><stop offset="100%" stop-color="#050606"/></linearGradient></defs><polygon points="32,3 57,17 57,47 32,61 7,47 7,17" fill="#050606" stroke="#e5e7eb" stroke-width="2.6" stroke-linejoin="round"/><polygon points="32,10 50,20 32,30 14,20" fill="url(#totdCubeFace)" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><path d="M23 19 L39 14 M26 23 L42 18" stroke="url(#totdGold3d)" stroke-width="2.2" stroke-linecap="round"/><polygon points="14,20 32,30 32,54 14,44" fill="url(#totdCubeFace)" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><polygon points="50,20 32,30 32,54 50,44" fill="#0b0d0c" stroke="url(#totdGold3d)" stroke-width="1.2" stroke-linejoin="round"/><text x="32" y="41.5" text-anchor="middle" fill="url(#totdGold3d)" stroke="#050606" stroke-width="0.6" paint-order="stroke fill" font-family="Plus Jakarta Sans, Cairo, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.4">TOTD</text></svg>`;
+
+    const DEFAULT_PANEL_DATA = {
+      "supportWhatsapp": "212633808739",
+      "whatsapp": "212650443149",
+      "vendorsWhatsapp": "2120666336181",
+      "githubPageUrl": "https://github.com/FAROUKLUXURY",
+      "auth": {
+        "user": "FAROUK",
+        "pass": "*/2026*/+99",
+        "superUser": "FAROUK",
+        "superPass": "@404@+",
+        "accounts": [
+          { "user": "FAROUK", "pass": "@404@+", "role": "super", "allowClientActivation": true },
+          { "user": "ADMIN", "pass": "*/2026*/+99", "role": "admin", "allowClientActivation": true }
+        ]
+      },
+      "offers": {
+        "PRO 4K": {
+          "1": { "months": 1, "price": "10€", "fr": "1 mois", "ar": "شهر واحد" },
+          "3": { "months": 3, "price": "20€", "fr": "3 mois", "ar": "3 أشهر" },
+          "6": { "months": 6, "price": "35€", "fr": "6 mois", "ar": "6 أشهر" },
+          "12": { "months": 12, "price": "65€", "fr": "12 mois", "ar": "12 شهراً" },
+          "24": { "months": 24, "price": "90€", "fr": "24 mois", "ar": "24 شهراً" }
+        },
+        "PREMIUM VIP": {
+          "3": { "months": 3, "price": "30€", "fr": "3 mois", "ar": "3 أشهر" },
+          "6": { "months": 6, "price": "60€", "fr": "6 mois", "ar": "6 أشهر" },
+          "12": { "months": 12, "price": "80€", "fr": "12 mois", "ar": "12 شهراً" }
+        }
+      },
+      "resellerPanels": [
+        { "name": "Eagle IPTV", "sub": "Panel Eagle 4K", "url": "https://manager-eagle.com/pntv/reseller/subresellers.php" },
+        { "name": "Eagle Premium 4k", "sub": "Panel Premium", "url": "https://e4kpremuim.com/e4k/login.php?referrer=index.php" },
+        { "name": "Ibo Pro", "sub": "Reseller Panel", "url": "https://iboproapp.com/manage-playlists/login/" },
+        { "name": "Hot IPTV", "sub": "Reseller Panel", "url": "https://hotiptv.app/" }
+      ]
+    };
+
+    const CLIENT_SNAPSHOT = { "clients": [], "tenants": {} };
+
+    const DEFAULT_APPS = [
+      {
+        "id": "app-1797791613449", "name": "PIPO", "frName": "PIPO Player", "category": "Divertissement & Sport", "arCategory": "ترفيه ورياضة",
+        "version": "1.0.0", "size": "45 MB", "iconUrl": "https://i.ibb.co/ymjnghMs/IMG-20261220-WA0009.webp",
+        "screenshots": ["https://i.ibb.co/vCjYx6Kk/IMG-20261220-WA0007.webp", "https://i.ibb.co/tymtV9L/IMG-20261220-WA0008.webp"],
+        "svgIcon": TOTD_CUBE_SVG, "downloadUrl": "https://aftvnews.com", "description": "Application streaming direct, films et séries.", "arDescription": "تطبيق البث المباشر والأفلام والمسلسلات.", "downloads": 0
+      },
+      {
+        "id": "ultra-vip", "name": "ULTRA VIP", "frName": "ULTRA VIP", "category": "Divertissement & Sport", "arCategory": "ترفيه ورياضة",
+        "version": "12.0.0", "size": "62 MB", "iconUrl": "https://i.ibb.co/sJQW6tDr/IMG-20261220-WA0002.webp",
+        "screenshots": ["https://i.ibb.co/cpdwxxz/IMG-20261220-WA0001.webp", "https://i.ibb.co/4g9FGPfS/IMG-20261220-WA0000.webp"],
+        "svgIcon": TOTD_CUBE_SVG, "downloadUrl": "http://go.aftvnews.com/2590694", "description": "Application ULTRA VIP officielle sport & TV.", "arDescription": "تطبيق ULTRA VIP الرسمي للرياضة والقنوات.", "downloads": 0
+      },
+      {
+        "id": "tod-player", "name": "TOD PLAYER", "frName": "TOD PLAYER", "category": "Divertissement & Sport", "arCategory": "ترفيه ورياضة",
+        "version": "3.4.0", "size": "58 MB", "iconUrl": "https://i.ibb.co/wFFWhgzK/IMG-20261220-162136.jpg",
+        "screenshots": ["https://i.ibb.co/27tPVMH5/IMG-20261219-WA0015.webp", "https://i.ibb.co/nq4Wk92N/IMG-20261219-WA0014.webp"],
+        "svgIcon": TOTD_CUBE_SVG, "downloadUrl": "https://www.tod.tv/", "description": "Lecteur officiel TOD matchs & séries.", "arDescription": "مشغل TOD الرسمي للمباريات والمسلسلات.", "downloads": 0
+      }
+    ];
+
+    const UI_TEXT = {
+      fr: {
+        langLabel: "AR", city: "Casablanca", gateStatus: "PORTAIL ADMIN", gateTitle: "Portail sécurisé",
+        gateSub: "Connexion Admin (FAROUK LUXURY).", invalidCreds: "Identifiants invalides.",
+        loginBtn: "Connexion", clientLoginSub: "Saisissez votre code d'accès chiffré (généré depuis votre nom et numéro).",
+        clientLoginErr: "Code d'accès chiffré invalide pour ce lien.", lblClientIdentity: "Code d'accès chiffré", clientEnterBtn: "Accéder à mon espace",
+        navHome: "Accueil", navVendors: "Crédit Revendeurs", navSupport: "Support",
+        heroLine1: "Bienvenue sur notre service d'abonnement", heroDesc: "Bienvenue chez FAROUK LUXURY. Retrouvez nos offres IPTV, l'activation rapide, APPS STORE et l'espace revendeurs.",
+        guideLead: "Tous les services en cartes carrées. Cliquez sur une carte pour l'ouvrir directement.", guideCta: "Accès instantané",
+        openBtn: "Ouvrir", backServices: "Retour aux services", thDuration: "Durée", thPrice: "Tarif", thAction: "Action",
+        orderBtn: "Commander", testBtn: "Tester", openLinkBtn: "Ouvrir", withApp: "AVEC APPLICATION", withoutApp: "SANS APPLICATION",
+        lblAppName: "NOM DE L'APPLICATION", lblKey: "CLÉ (KEY)", noAppNote: "Cliquez ci-dessous pour nous contacter.", reqTest24: "DEMANDER MON TEST 24H",
+        lblChooseOffer: "CHOISIR L'OFFRE", lblChooseDuration: "CHOISIR LA DURÉE", lblOffer: "Offre", reqActivation: "DEMANDER L'ACTIVATION",
+        creditTitle: "Demande de Crédit Revendeurs", creditSub: "Recharge rapide via WhatsApp", creditBtn: "Demander Crédit",
+        waKicker: "SUPPORT & ASSISTANCE", waHeading: "Contact direct pour essai & activation",
+        waParagraphAdmin: "Pour l'essai gratuit et l'activation quotidienne, contactez le <strong>Support Technique</strong>, et pour les dossiers spéciaux contactez la <strong>Direction Générale</strong>.",
+        waParagraphClient: "Pour l'essai gratuit et l'activation quotidienne, contactez le <strong>Support Technique</strong>.",
+        waSupportRole: "Support — Essai & Activation", waAdminRole: "Direction Générale", backToAdmin: "← Retour à l'administration",
+        footerSub: "SERVICES IPTV — ACTIVATION — ASSISTANCE PLAYLIST", footerLegal: "© 2026 FAROUK LUXURY — Tous droits réservés.",
+        adminHeroTitle: "Administration", adminHeroSubTail: "Cliquez pour afficher les outils",
+        adminVaultPrefix: "Administration", adminVaultSub: "Cliquez sur une carte pour afficher son contenu",
+        hideBtn: "Masquer", tileCode: "Service GitHub", tileGithubHint: "SUPER ADMIN uniquement",
+        tileClientLink: "Activation Client (#c)", tileClientLinkHint: "Activer vos clients uniquement",
+        tileClientPhones: "Numéros Clients", tileClientPhonesHint: "WhatsApp de vos clients",
+        clientPhonesTitle: "Numéros des clients inscrits (WhatsApp)", clientPhonesSub: "Ouvrez WhatsApp directement ou copiez le numéro et le code d'accès.",
+        noClientsPhones: "Aucun client enregistré pour le moment.", openWaBtn: "WhatsApp", copyNumBtn: "Copier n°",
+        tileDashboard: "Tableau", tileDashboardHint: "Interface services",
+        tileStore: "Gestion Store", tileSettings: "Sécurité & Config", tileWaHint: "WhatsApp & accès", logoutBtn: "Déconnexion",
+        offersCardTitle: "Offres — Ajouter / Mettre à jour", lblMonths: "Durée (mois)", saveBtn: "Enregistrer",
+        panelsCardTitle: "Panels — Ajouter / Mettre à jour", lblPanelName: "Nom du panel", lblDesc: "Description", lblUrl: "Lien",
+        settingsCardTitle: "Paramètres — WhatsApp & Accès", lblWaSupport: "WhatsApp Support Technique", lblWaAdmin: "WhatsApp Direction Générale",
+        lblWaVendors: "WhatsApp Revendeurs", lblGithubPageUrl: "Lien de ma page GitHub", lblAuthUser: "Utilisateur Admin (FAROUK LUXURY)", lblAuthPass: "Mot de passe Admin (FAROUK LUXURY)", resetBtn: "Réinitialiser",
+        ghOpenPageTitle: "Accéder à ma page GitHub", ghOpenPageSub: "Ouvrir votre page GitHub directement",
+        ghCopyCodeTitle: "Copier le code complet à jour", ghCopyCodeSub: "Copie le HTML complet avec clients et boutiques",
+        ghPassTitle: "Protection Service GitHub", ghPassDesc: "Entrez le mot de passe pour ouvrir la carte Service GitHub.",
+        enterCardBtn: "Entrer", wrongPass: "Mot de passe incorrect.", lblPass: "Mot de passe", cancelBtn: "Annuler",
+        clientLinkTitle: "Activation Client & Lien Court (#c)", lblClientName: "Nom du client", lblClientPhone: "Numéro client (WhatsApp)",
+        lblClientDays: "Validité (jours)", lblClientLogo: "Logo client (optionnel)", activateGenBtn: "Activer & Lien court",
+        sendClientWaBtn: "Envoyer via WhatsApp", lblGeneratedLink: "Lien client court et propre", previewBtn: "Aperçu", copyLinkBtn: "Copier le lien",
+        addAppBtn: "+ Ajouter", storeLinkBtn: "Lien Store", storeHeroDesc: "Cliquez sur Télécharger pour voir les captures puis installer.",
+        allCats: "Tout", downloadBtn: "Télécharger", detailsBtn: "Détails", editBtn: "Modifier", deleteBtn: "Supprimer",
+        installBanner: "Vérifiez les captures puis installez.", installBtn: "Installer", detailsTitle: "Détails", closeBtn: "Fermer",
+        appFormTitle: "Ajouter / Modifier", lblName: "Nom", lblCategory: "Catégorie", lblVersion: "Version", lblSize: "Taille",
+        lblIconUrl: "Icône URL", lblShots: "Captures URL", lblDownloadUrl: "Lien téléchargement", supportModalTitle: "SUPPORT TECHNIQUE",
+        enterMsgErr: "Veuillez saisir un message.", sendSupportBtn: "CONTACTER LE SUPPORT", lblCredits: "Crédits", lblNote: "Note",
+        sendRequestBtn: "ENVOYER", searchPlaceholder: "Rechercher...", toastCopiedLink: "Lien copié.", toastSaved: "Enregistré.",
+        toastReset: "Réinitialisé.", toastCopiedFullCode: "Code complet copié dans le presse-papiers.",
+        toastClientActivated: "Client activé et lien court généré.", toastClientRevoked: "Activation supprimée.",
+        statusActive: "Actif", statusExpired: "Expiré", statusBanned: "Bloqué", banBtn: "Bloquer", unbanBtn: "Débloquer",
+        clientAppsBtn: "Apps Client", clientBoardBtn: "Tableau Client", clientSyncBtn: "Coller/Sync Store", reviewsTitle: "Avis & Commentaires", reviewAuthorPh: "Votre nom (optionnel)",
+        reviewTextPh: "Partagez votre avis sur l'application...", publishReviewBtn: "Publier",
+        noReviewsYet: "Soyez le premier à noter et commenter cette application.", reviewAddedToast: "Merci ! Votre avis a été ajouté.",
+        reviewNeedText: "Veuillez écrire un commentaire."
+      },
+      ar: {
+        langLabel: "FR", city: "الدار البيضاء", gateStatus: "بوابة الأدمن", gateTitle: "بوابة الدخول الآمنة",
+        gateSub: "تسجيل دخول الأدمن (FAROUK LUXURY).", invalidCreds: "بيانات الدخول غير صحيحة.",
+        loginBtn: "تسجيل الدخول", clientLoginSub: "أدخل كود الدخول المشفر الخاص بالاسم والرقم للوصول إلى متجرك ولوحتك.",
+        clientLoginErr: "كود الدخول المشفر غير مطابق لهذا الرابط.", lblClientIdentity: "كود الدخول المشفر", clientEnterBtn: "دخول إلى المتجر واللوحة",
+        navHome: "الرئيسية", navVendors: "شحن الموزعين", navSupport: "الدعم",
+        heroLine1: "مرحباً بكم في خدمة اشتراكات", heroDesc: "مرحباً بكم في FAROUK LUXURY. تصفح باقات IPTV والتفعيل السريع ومتجر التطبيقات وفضاء الموزعين.",
+        guideLead: "جميع الخدمات في بطاقات مربعة منظمة. اضغط على أي بطاقة لفتحها مباشرة.", guideCta: "دخول فوري",
+        openBtn: "فتح", backServices: "رجوع إلى الخدمات", thDuration: "المدة", thPrice: "السعر", thAction: "الإجراء",
+        orderBtn: "طلب", testBtn: "تجربة", openLinkBtn: "فتح", withApp: "بتطبيق", withoutApp: "بدون تطبيق",
+        lblAppName: "اسم التطبيق", lblKey: "المفتاح (KEY)", noAppNote: "اضغط بالأسفل للتواصل معنا.", reqTest24: "طلب تجربة 24 ساعة",
+        lblChooseOffer: "اختر الباقة", lblChooseDuration: "اختر المدة", lblOffer: "الباقة", reqActivation: "طلب التفعيل",
+        creditTitle: "طلب رصيد الموزعين", creditSub: "شحن سريع عبر واتساب", creditBtn: "طلب رصيد",
+        waKicker: "الدعم والمساعدة", waHeading: "تواصل مباشر للتجربة والتفعيل",
+        waParagraphAdmin: "للتجربة المجانية وتفعيل الاشتراكات اليومية، تواصل مع <strong>الدعم التقني</strong>، وللملفات الخاصة تواصل مع <strong>الإدارة العامة</strong>.",
+        waParagraphClient: "للتجربة المجانية وتفعيل الاشتراكات اليومية، تواصل مع <strong>الدعم التقني</strong>.",
+        waSupportRole: "الدعم — التجربة والتفعيل", waAdminRole: "الإدارة العامة", backToAdmin: "→ رجوع إلى الإدارة",
+        footerSub: "خدمات IPTV — تفعيل — مساعدة القوائم", footerLegal: "© 2026 FAROUK LUXURY — جميع الحقوق محفوظة.",
+        adminHeroTitle: "الإدارة", adminHeroSubTail: "اضغط لعرض الأدوات",
+        adminVaultPrefix: "إدارة", adminVaultSub: "اضغط على أي بطاقة لعرض محتواها",
+        hideBtn: "إخفاء", tileCode: "خدمة GitHub", tileGithubHint: "SUPER ADMIN فقط",
+        tileClientLink: "تفعيل عميل (#c)", tileClientLinkHint: "تفعيل عملائك فقط",
+        tileClientPhones: "أرقام العملاء", tileClientPhonesHint: "واتساب عملائك",
+        clientPhonesTitle: "أرقام العملاء المسجلين (WhatsApp)", clientPhonesSub: "افتح واتساب مباشرة مع أي عميل أو انسخ رقمه وكود الدخول.",
+        noClientsPhones: "لا يوجد عملاء مسجلون حالياً.", openWaBtn: "واتساب", copyNumBtn: "نسخ الرقم",
+        tileDashboard: "اللوحة", tileDashboardHint: "واجهة الخدمات",
+        tileStore: "إدارة المتجر", tileSettings: "الأمان والإعدادات", tileWaHint: "واتساب والدخول", logoutBtn: "تسجيل الخروج",
+        offersCardTitle: "الباقات — إضافة / تحديث", lblMonths: "المدة (أشهر)", saveBtn: "حفظ",
+        panelsCardTitle: "اللوحات — إضافة / تحديث", lblPanelName: "اسم اللوحة", lblDesc: "الوصف", lblUrl: "رابط",
+        settingsCardTitle: "الإعدادات — واتساب والدخول", lblWaSupport: "واتساب الدعم التقني", lblWaAdmin: "واتساب الإدارة العامة",
+        lblWaVendors: "واتساب الموزعين", lblGithubPageUrl: "رابط صفحتي على GitHub", lblAuthUser: "مستخدم الإدارة (FAROUK LUXURY)", lblAuthPass: "كلمة مرور الإدارة (FAROUK LUXURY)", resetBtn: "استعادة",
+        ghOpenPageTitle: "دخول صفحتي في GitHub", ghOpenPageSub: "فتح صفحتك على GitHub مباشرة",
+        ghCopyCodeTitle: "نسخ الكود الكامل لحد التحديث", ghCopyCodeSub: "نسخ HTML الكامل مع بيانات العملاء والمتاجر",
+        ghPassTitle: "حماية خدمة GitHub", ghPassDesc: "أدخل كلمة السر للدخول إلى بطاقة خدمة GitHub.",
+        enterCardBtn: "دخول", wrongPass: "كلمة السر غير صحيحة.", lblPass: "كلمة السر", cancelBtn: "إلغاء",
+        clientLinkTitle: "تفعيل عميل وتوليد رابط الدخول (#c)", lblClientName: "اسم العميل", lblClientPhone: "رقم العميل (واتساب)",
+        lblClientDays: "مدة الصلاحية (أيام)", lblClientLogo: "رابط اللوغو الخاص بالعميل (اختياري)", activateGenBtn: "تفعيل وتوليد الرابط القصير",
+        sendClientWaBtn: "إرسال عبر واتساب", lblGeneratedLink: "رابط العميل القصير والنظيف", previewBtn: "معاينة", copyLinkBtn: "نسخ الرابط",
+        addAppBtn: "+ إضافة", storeLinkBtn: "رابط المتجر", storeHeroDesc: "اضغط على تحميل لعرض الصور ثم متابعة التثبيت.",
+        allCats: "الكل", downloadBtn: "تحميل", detailsBtn: "التفاصيل", editBtn: "تعديل", deleteBtn: "حذف",
+        installBanner: "راجع الصور ثم أكمل التثبيت.", installBtn: "Installer", detailsTitle: "التفاصيل", closeBtn: "إغلاق",
+        appFormTitle: "إضافة / تعديل", lblName: "الاسم", lblCategory: "الفئة", lblVersion: "الإصدار", lblSize: "الحجم",
+        lblIconUrl: "رابط الأيقونة", lblShots: "روابط الصور", lblDownloadUrl: "رابط التحميل", supportModalTitle: "الدعم التقني",
+        enterMsgErr: "يرجى إدخال رسالة.", sendSupportBtn: "إرسال إلى الدعم", lblCredits: "الأرصدة", lblNote: "ملاحظة",
+        sendRequestBtn: "إرسال الطلب", searchPlaceholder: "ابحث عن تطبيق...", toastCopiedLink: "تم نسخ الرابط.", toastSaved: "تم الحفظ.",
+        toastReset: "تمت الاستعادة.", toastCopiedFullCode: "تم نسخ الكود الكامل لحد التحديث.",
+        toastClientActivated: "تم تفعيل العميل وتوليد الرابط القصير النظيف.", toastClientRevoked: "تم حذف التفعيل.",
+        statusActive: "مفعل", statusExpired: "منتهي", statusBanned: "محظور", banBtn: "حظر", unbanBtn: "فك الحظر",
+        clientAppsBtn: "تطبيقات العميل", clientBoardBtn: "تعديل اللوحة", clientSyncBtn: "لصق/مزامنة المتجر", reviewsTitle: "التقييمات والتعليقات", reviewAuthorPh: "اسمك (اختياري)",
+        reviewTextPh: "اكتب تعليقك حول التطبيق...", publishReviewBtn: "نشر",
+        noReviewsYet: "كن أول من يقيّم ويعلّق على هذا التطبيق.", reviewAddedToast: "شكراً لك! تم إضافة تعليقك.",
+        reviewNeedText: "يرجى كتابة تعليق أولاً."
+      }
+    };
+
+    function t(key) { return UI_TEXT[currentLanguage]?.[key] ?? UI_TEXT.fr[key] ?? key; }
+    function normalizePhone(raw) { return String(raw || '').replace(/\D+/g, ''); }
+    function formatPhoneDisplay(raw) { const d = normalizePhone(raw); return d ? `+${d}` : '+212 633-808739'; }
+    function slugifyClientName(name) { const s = String(name || '').trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, ''); return s || 'client'; }
+    function generateCipherAccessCode(name, phone) {
+      const src = `${String(name || '').trim().toLowerCase()}|${normalizePhone(phone)}|${CLIENT_CIPHER_SALT}`;
+      let h1 = 0x811c9dc5, h2 = 0x9e3779b9;
+      for (let i = 0; i < src.length; i++) {
+        const ch = src.charCodeAt(i);
+        h1 ^= ch; h1 = Math.imul(h1, 0x01000193) >>> 0;
+        h2 = (Math.imul(h2 ^ ch, 0x85ebca6b) + (i << 3)) >>> 0;
+      }
+      return `FL-${(h1 >>> 0).toString(36).toUpperCase().padStart(4, '0').slice(-4)}${(h2 >>> 0).toString(36).toUpperCase().padStart(3, '0').slice(-3)}`;
+    }
+    function buildClientSlug(name, phone) { return `${slugifyClientName(name).slice(0, 10)}-${generateCipherAccessCode(name, phone).replace(/[^A-Z0-9]/gi, '').toLowerCase().slice(-6)}`; }
+    function buildAdminSlug(adminUser) { return slugifyClientName(adminUser || 'admin'); }
+
+    function enforceGateVisibility() {
+      const b = document.body;
+      const superGate = document.getElementById('superAdminGateScreen');
+      const officialGate = document.getElementById('officialGateScreen');
+      const clientLogin = document.getElementById('clientLoginScreen');
+      const adminPage = document.getElementById('panelAdminPage');
+      const storePage = document.getElementById('appsStorePage');
+      const workspace = document.querySelector('.service-workspace');
+
+      const isClientMode = b.classList.contains('panel-client-mode');
+      const isAdminAuth = !isClientMode && b.classList.contains('panel-admin-auth');
+      const isOfficialGate = !isClientMode && !isAdminAuth && b.classList.contains('official-decoy-mode');
+
+      if (isClientMode) {
+        if (superGate) superGate.style.display = 'none';
+        if (officialGate) officialGate.style.display = 'none';
+        if (adminPage) adminPage.classList.remove('open');
+        const logged = b.classList.contains('client-activated') && b.classList.contains('client-logged-in');
+        if (clientLogin) clientLogin.style.display = logged ? 'none' : 'flex';
+        if (workspace) workspace.style.display = logged && !storePage?.classList.contains('open') ? 'block' : 'none';
+        return;
+      }
+
+      if (clientLogin) clientLogin.style.display = 'none';
+
+      if (isAdminAuth) {
+        b.classList.remove('super-gate-mode', 'official-decoy-mode');
+        if (superGate) superGate.style.display = 'none';
+        if (officialGate) officialGate.style.display = 'none';
+        const storeOpen = Boolean(storePage && storePage.classList.contains('open'));
+        const adminOpen = Boolean(adminPage && adminPage.classList.contains('open'));
+        const workspaceOpen = Boolean(b.classList.contains('service-unlocked') && !storeOpen && !adminOpen);
+        if (!storeOpen && !adminOpen && !workspaceOpen && adminPage) {
+          adminPage.classList.add('open');
+        }
+        if (workspace) workspace.style.display = workspaceOpen ? 'block' : 'none';
+        return;
+      }
+
+      if (adminPage) adminPage.classList.remove('open');
+      if (storePage) storePage.classList.remove('open');
+      if (workspace) workspace.style.display = 'none';
+
+      if (isOfficialGate) {
+        b.classList.remove('super-gate-mode');
+        if (superGate) superGate.style.display = 'none';
+        if (officialGate) officialGate.style.display = 'flex';
+      } else {
+        b.classList.remove('official-decoy-mode');
+        b.classList.add('super-gate-mode');
+        if (officialGate) officialGate.style.display = 'none';
+        if (superGate) superGate.style.display = 'flex';
+      }
+    }
+
+    function hydrateSnapshotIfEmpty() {
+      const existingClients = JSON.parse(localStorage.getItem(STORAGE_CLIENTS_KEY) || 'null');
+      if (!Array.isArray(existingClients) && Array.isArray(CLIENT_SNAPSHOT?.clients) && CLIENT_SNAPSHOT.clients.length) {
+        localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(CLIENT_SNAPSHOT.clients));
+      }
+      const existingTenants = JSON.parse(localStorage.getItem(STORAGE_CLIENT_TENANTS_KEY) || 'null');
+      if (!existingTenants && CLIENT_SNAPSHOT?.tenants && Object.keys(CLIENT_SNAPSHOT.tenants).length) {
+        localStorage.setItem(STORAGE_CLIENT_TENANTS_KEY, JSON.stringify(CLIENT_SNAPSHOT.tenants));
+      }
+    }
+
+    function loadClientActivations() { try { const list = JSON.parse(localStorage.getItem(STORAGE_CLIENTS_KEY) || '[]'); return Array.isArray(list) ? list : []; } catch { return []; } }
+    function saveClientActivations(list) { localStorage.setItem(STORAGE_CLIENTS_KEY, JSON.stringify(list)); }
+    function getCurrentAdminUser() { return localStorage.getItem(PANEL_AUTH_USER_KEY) || panelData.auth.user || 'ADMIN'; }
+    function isAdminSessionPersisted() { return localStorage.getItem(PANEL_AUTH_SESSION) === '1'; }
+    function getCurrentAdminRole() { return localStorage.getItem(PANEL_AUTH_ROLE_KEY) === 'super' ? 'super' : 'admin'; }
+    function isSuperAdmin() { return !isPanelClientMode && isAdminSessionPersisted() && getCurrentAdminRole() === 'super'; }
+    function getVisibleClientActivations() { const all = loadClientActivations(); if (isSuperAdmin()) return all; const currentAdmin = getCurrentAdminUser(); return all.filter((rec) => !rec.ownerAdmin || rec.ownerAdmin === currentAdmin); }
+    function loadAllClientTenants() { try { return JSON.parse(localStorage.getItem(STORAGE_CLIENT_TENANTS_KEY) || '{}') || {}; } catch { return {}; } }
+    function saveAllClientTenants(map) { localStorage.setItem(STORAGE_CLIENT_TENANTS_KEY, JSON.stringify(map)); }
+
+    function ensureClientTenant(rec) {
+      const slug = rec.slug || buildClientSlug(rec.name, rec.phone);
+      const map = loadAllClientTenants();
+      if (!map[slug]) {
+        map[slug] = {
+          panelData: { supportWhatsapp: rec.phone || DEFAULT_PANEL_DATA.supportWhatsapp, whatsapp: rec.phone || DEFAULT_PANEL_DATA.whatsapp, vendorsWhatsapp: DEFAULT_PANEL_DATA.vendorsWhatsapp, githubPageUrl: DEFAULT_PANEL_DATA.githubPageUrl || DEFAULT_GITHUB_PAGE_URL, auth: { ...DEFAULT_PANEL_DATA.auth }, offers: structuredClone(DEFAULT_PANEL_DATA.offers), resellerPanels: structuredClone(DEFAULT_PANEL_DATA.resellerPanels) },
+          apps: structuredClone(DEFAULT_APPS), reviews: {}
+        };
+        saveAllClientTenants(map);
+      }
+      return map[slug];
+    }
+
+    function saveCurrentTenantPanelData() {
+      if (!activeClientProfile?.slug) { localStorage.setItem(STORAGE_PANEL_DATA_KEY, JSON.stringify(panelData)); return; }
+      const map = loadAllClientTenants(); const current = ensureClientTenant(activeClientProfile); current.panelData = panelData; map[activeClientProfile.slug] = current; saveAllClientTenants(map);
+    }
+    function getCurrentAppsList() {
+      if (activeClientProfile?.slug) { const tenant = ensureClientTenant(activeClientProfile); return Array.isArray(tenant.apps) ? tenant.apps : structuredClone(DEFAULT_APPS); }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_APPS_KEY) || 'null'); return Array.isArray(saved) && saved.length ? saved : structuredClone(DEFAULT_APPS);
+    }
+    function saveCurrentAppsList(list) {
+      if (activeClientProfile?.slug) { const map = loadAllClientTenants(); const current = ensureClientTenant(activeClientProfile); current.apps = list; map[activeClientProfile.slug] = current; saveAllClientTenants(map); return; }
+      localStorage.setItem(STORAGE_APPS_KEY, JSON.stringify(list));
+    }
+    function loadAllReviews() { if (activeClientProfile?.slug) return ensureClientTenant(activeClientProfile).reviews || {}; try { return JSON.parse(localStorage.getItem(STORAGE_REVIEWS_KEY) || '{}') || {}; } catch { return {}; } }
+    function saveAllReviews(map) { if (activeClientProfile?.slug) { const tenants = loadAllClientTenants(); const current = ensureClientTenant(activeClientProfile); current.reviews = map; tenants[activeClientProfile.slug] = current; saveAllClientTenants(tenants); return; } localStorage.setItem(STORAGE_REVIEWS_KEY, JSON.stringify(map)); }
+
+    function normalizeAuthConfig(rawAuth) {
+      const base = DEFAULT_PANEL_DATA.auth; const auth = { ...base, ...(rawAuth || {}) };
+      const accounts = Array.isArray(auth.accounts) ? auth.accounts.slice() : [];
+      if (!accounts.some((a) => a.role === 'super')) accounts.unshift({ user: auth.superUser || base.superUser, pass: auth.superPass || base.superPass, role: 'super', allowClientActivation: true });
+      if (!accounts.some((a) => a.role === 'admin' && a.user === (auth.user || base.user))) accounts.push({ user: auth.user || base.user, pass: auth.pass || base.pass, role: 'admin', allowClientActivation: true });
+      auth.accounts = accounts.map((a) => ({ ...a, allowClientActivation: a.allowClientActivation !== false }));
+      return auth;
+    }
+
+    function getMergedAuthConfig() {
+      const base = normalizeAuthConfig(panelData?.auth || DEFAULT_PANEL_DATA.auth);
+      let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE_AUTH_KEY) || 'null'); } catch {}
+      const accounts = [];
+      const pushUnique = (acc) => {
+        if (!acc || !acc.user) return;
+        const role = acc.role === 'super' ? 'super' : 'admin';
+        const allowClientActivation = acc.allowClientActivation !== false;
+        const idx = accounts.findIndex((x) => x.user === acc.user && x.role === role);
+        if (idx >= 0) accounts[idx] = { user: acc.user, pass: acc.pass, role, allowClientActivation };
+        else accounts.push({ user: acc.user, pass: acc.pass, role, allowClientActivation });
+      };
+      (base.accounts || []).forEach(pushUnique);
+      if (saved && Array.isArray(saved.accounts)) saved.accounts.forEach(pushUnique);
+      pushUnique({ user: saved?.superUser || base.superUser || DEFAULT_PANEL_DATA.auth.superUser, pass: saved?.superPass || base.superPass || DEFAULT_PANEL_DATA.auth.superPass, role: 'super', allowClientActivation: true });
+      if (!accounts.some((a) => a.role === 'admin')) pushUnique({ user: saved?.user || base.user || DEFAULT_PANEL_DATA.auth.user, pass: saved?.pass || base.pass || DEFAULT_PANEL_DATA.auth.pass, role: 'admin', allowClientActivation: true });
+      const superAcc = accounts.find((a) => a.role === 'super');
+      const adminAcc = accounts.find((a) => a.role === 'admin');
+      return { user: adminAcc?.user || DEFAULT_PANEL_DATA.auth.user, pass: adminAcc?.pass || DEFAULT_PANEL_DATA.auth.pass, superUser: superAcc?.user || DEFAULT_PANEL_DATA.auth.superUser, superPass: superAcc?.pass || DEFAULT_PANEL_DATA.auth.superPass, accounts };
+    }
+
+    function loadPanelData() {
+      if (activeClientProfile?.slug) { const saved = ensureClientTenant(activeClientProfile).panelData; return saved ? { ...structuredClone(DEFAULT_PANEL_DATA), ...saved, auth: normalizeAuthConfig(saved.auth), offers: { ...structuredClone(DEFAULT_PANEL_DATA.offers), ...(saved.offers || {}) } } : structuredClone(DEFAULT_PANEL_DATA); }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PANEL_DATA_KEY) || 'null');
+      return saved ? { ...structuredClone(DEFAULT_PANEL_DATA), ...saved, auth: normalizeAuthConfig(saved.auth), offers: { ...structuredClone(DEFAULT_PANEL_DATA.offers), ...(saved.offers || {}) } } : structuredClone(DEFAULT_PANEL_DATA);
+    }
+
+    let activeClientProfile = null, panelData = loadPanelData(), managingClientSlug = null, pendingAdminAction = 'github_card', storeTransferMode = 'export';
+
+    function setAdminSessionPersisted(active, role = 'admin', user = '') {
+      if (active) { localStorage.setItem(PANEL_AUTH_SESSION, '1'); localStorage.setItem(PANEL_AUTH_ROLE_KEY, role === 'super' ? 'super' : 'admin'); if (user) localStorage.setItem(PANEL_AUTH_USER_KEY, user); localStorage.setItem(STORE_SESSION_KEY, '1'); }
+      else { localStorage.removeItem(PANEL_AUTH_SESSION); localStorage.removeItem(PANEL_AUTH_ROLE_KEY); localStorage.removeItem(PANEL_AUTH_USER_KEY); localStorage.removeItem(STORE_SESSION_KEY); }
+    }
+
+    function canCurrentAdminActivateClients() {
+      if (isPanelClientMode) return false;
+      if (isSuperAdmin()) return true;
+      const auth = getMergedAuthConfig();
+      const acc = auth.accounts.find((a) => a.role !== 'super' && a.user === getCurrentAdminUser());
+      return acc ? acc.allowClientActivation !== false : true;
+    }
+
+    function updateAdminRoleUI() {
+      const superMode = isSuperAdmin();
+      const canActivate = canCurrentAdminActivateClients();
+      document.body.classList.toggle('is-super-admin', superMode);
+      document.body.classList.toggle('admin-can-activate-clients', canActivate);
+      const badge = document.getElementById('currentAdminRoleBadge');
+      const userLbl = document.getElementById('currentAdminUserLabel');
+      const vaultLogo = document.getElementById('adminVaultLogoImg');
+      const heroLogo = document.getElementById('adminHeroLogoImg');
+      if (vaultLogo) vaultLogo.src = superMode ? SUPER_ADMIN_LOGO_URL : ADMIN_LOGO_URL;
+      if (heroLogo) heroLogo.src = superMode ? SUPER_ADMIN_LOGO_URL : ADMIN_LOGO_URL;
+      if (badge) { badge.textContent = superMode ? 'SUPER ADMIN' : 'ADMIN'; badge.className = superMode ? 'role-badge super' : 'role-badge'; }
+      if (userLbl) userLbl.textContent = `• ${getCurrentAdminUser()}`;
+    }
+
+    function isClientRecordActive(rec) { return Boolean(rec && !rec.banned && rec.expiresAt && Number(rec.expiresAt) > Date.now()); }
+
+    function applyLanguageTexts() {
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll(".js-lang-label").forEach((el) => { el.textContent = t("langLabel"); });
+      const searchInput = document.getElementById("storeSearchInput");
+      if (searchInput) searchInput.placeholder = t("searchPlaceholder");
+      const waPara = document.getElementById("waShowcaseParagraph");
+      if (waPara) waPara.innerHTML = isPanelClientMode ? t("waParagraphClient") : t("waParagraphAdmin");
+      applyClientBranding();
+      updateAdminRoleUI();
+    }
+
+    function applyClientBranding() {
+      const supportPhone = activeClientProfile?.phone || panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp;
+      if (isPanelClientMode) {
+        const brandName = activeClientProfile?.name || 'Client';
+        const clientLogo = (activeClientProfile?.logo || '').trim();
+        const hasClientLogo = Boolean(clientLogo);
+        document.querySelectorAll('.js-brand-logo').forEach((img) => {
+          if (hasClientLogo) { img.src = clientLogo; img.alt = `Logo ${brandName}`; img.dataset.hasLogo = '1'; img.style.display = ''; }
+          else { img.removeAttribute('src'); img.dataset.hasLogo = '0'; img.style.display = 'none'; }
+        });
+        document.querySelectorAll('.js-brand-label').forEach((el) => { el.textContent = brandName; });
+        document.title = `${brandName} | APPS STORE`;
+      } else {
+        document.querySelectorAll('.js-brand-logo').forEach((img) => { img.src = ADMIN_LOGO_URL; img.alt = 'Logo FAROUK LUXURY'; img.dataset.hasLogo = '1'; img.style.display = ''; });
+        document.querySelectorAll('.js-brand-label').forEach((el) => { el.innerHTML = '<span class="brand-wordmark"><span class="brand-word-white">FAROUK</span><span class="brand-word-lime">LUXURY</span></span>'; });
+        document.title = 'FAROUK LUXURY | Tableau de Bord & Services IPTV';
+      }
+      document.querySelectorAll('.js-client-support-num').forEach((el) => { el.textContent = formatPhoneDisplay(supportPhone); });
+    }
+
+    const SERVICE_LABELS = {
+      popular_offers: { fr: "Les services plus demandés", ar: "الخدمات الأكثر طلباً", frDesc: "Durées et tarifs disponibles.", arDesc: "استعرض مدد وأسعار الباقات المتاحة.", frSub: "Tarifs PRO 4K & VIP", arSub: "أسعار PRO 4K و VIP" },
+      test_24h: { fr: "TEST IPTV 24H", ar: "تجربة IPTV 24H", frDesc: "Essai gratuit rapide.", arDesc: "اطلب تجربة مجانية سريعة.", frSub: "Essai gratuit rapide", arSub: "تجربة مجانية سريعة" },
+      subscription_box: { fr: "Activation", ar: "تفعيل الاشتراك", frDesc: "Choisissez l'offre et la durée.", arDesc: "اختر الباقة والمدة المناسبة.", frSub: "Offres & durées", arSub: "الباقات والمدد" },
+      reseller_panels: { fr: "Panels Revendeurs", ar: "لوحات الموزعين", frDesc: "Accès direct aux panneaux.", arDesc: "وصول مباشر إلى لوحات الموزعين.", frSub: "Accès & crédit", arSub: "دخول وشحن" }
+    };
+
+    const TICKER_SERVICES = [
+      { icon: "i-crown", gold: true, frTitle: "Offres PRO 4K & VIP", arTitle: "باقات PRO 4K و VIP", frDesc: "De 1 à 24 mois.", arDesc: "من شهر إلى 24 شهراً." },
+      { icon: "i-tv", gold: false, frTitle: "Essai Gratuit 24H", arTitle: "تجربة مجانية 24H", frDesc: "MAC + Key ou aide.", arDesc: "تجربة فورية عبر MAC و Key." },
+      { icon: "i-playstore", gold: true, frTitle: "APPS STORE", arTitle: "متجر التطبيقات", frDesc: "Téléchargement direct.", arDesc: "تحميل مباشر ومعاينة." }
+    ];
+
+    let activeSingleServiceId = null, currentLanguage = "fr", selectedPopularPlan = null, testAppMode = "with_app", toastTimer = null, activeAppIndex = 0, appSwapTimer = null, isPanelClientMode = false;
+    let prevViewBeforeStore = { serviceId: null, scrollY: 0 }, storeHistoryPushed = false, storeDetailHistoryPushed = false, ignoreNextPopState = false, activeDetailAppId = null, selectedReviewRating = 5;
+
+    function getAppDisplayName(app) { return app?.frName || app?.name || 'Application'; }
+    function getAppCategory(app) { return currentLanguage === 'ar' ? (app?.arCategory || app?.category || 'ترفيه ورياضة') : (app?.category || 'Divertissement & Sport'); }
+    function getAppDescription(app) { return currentLanguage === 'ar' ? (app?.arDescription || app?.description || '') : (app?.description || ''); }
+    function getAppReviews(appId) { const map = loadAllReviews(); return Array.isArray(map[appId]) ? map[appId] : []; }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
+    function renderStarsString(rating) { const r = Math.max(1, Math.min(5, Number(rating) || 5)); return '★'.repeat(r) + '☆'.repeat(5 - r); }
+
+    function authenticateAdminCredentials(u, p) {
+      const auth = getMergedAuthConfig(); const user = String(u || '').trim(); const pass = String(p || '');
+      const acc = auth.accounts.find((a) => a.role !== 'super' && a.user === user && a.pass === pass);
+      if (acc) return { ok: true, role: 'admin', user: acc.user };
+      const superAcc = auth.accounts.find((a) => a.role === 'super' && a.user === user && a.pass === pass);
+      if (superAcc) return { ok: true, role: 'super', user: superAcc.user };
+      return { ok: false, role: 'admin', user };
+    }
+
+    function authenticateSuperAdminOnly(u, p) {
+      const auth = getMergedAuthConfig(); const user = String(u || '').trim(); const pass = String(p || '');
+      return auth.accounts.some((a) => a.role === 'super' && a.user === user && a.pass === pass) || (user === auth.superUser && pass === auth.superPass);
+    }
+
+    function parseClientHashRoute() {
+      const rawHash = decodeURIComponent(location.hash || '').trim();
+      const lowerHash = rawHash.toLowerCase();
+      if (lowerHash.startsWith('#admin')) {
+        let rest = rawHash.slice(6); if (rest.startsWith('/')) rest = rest.slice(1);
+        return { isAdminRoute: true, adminSlug: rest.split('/')[0].trim().toLowerCase(), isClientRoute: false, slug: '', openStore: false };
+      }
+      if (lowerHash.startsWith('#c')) {
+        let rest = rawHash.slice(2); if (rest.startsWith('/')) rest = rest.slice(1);
+        const openStore = rest.toLowerCase().endsWith('/store');
+        if (openStore) rest = rest.slice(0, -6);
+        return { isAdminRoute: false, adminSlug: '', isClientRoute: true, slug: rest.split('/')[0].trim().toLowerCase(), openStore };
+      }
+      return { isAdminRoute: false, adminSlug: '', isClientRoute: false, slug: '', openStore: false };
+    }
+
+    function isClientLoggedIn(slug) { return slug ? sessionStorage.getItem(CLIENT_LOGIN_SESSION_PREFIX + slug) === '1' : false; }
+
+    function setupClientLoginScreen(rec) {
+      const loginLogo = document.getElementById('clientLoginLogo');
+      const clientLogo = (rec.logo || '').trim();
+      if (loginLogo) {
+        if (clientLogo) { loginLogo.src = clientLogo; loginLogo.dataset.hasLogo = '1'; loginLogo.style.display = ''; }
+        else { loginLogo.removeAttribute('src'); loginLogo.dataset.hasLogo = '0'; loginLogo.style.display = 'none'; }
+      }
+      document.getElementById('clientLoginTitle').textContent = rec.name || 'Client';
+      const daysLeft = Math.max(1, Math.ceil((Number(rec.expiresAt) - Date.now()) / (24 * 60 * 60 * 1000)));
+      document.getElementById('clientLoginExpiryBadge').textContent = currentLanguage === 'ar' ? `مفعل • متبقي ${daysLeft} يوم` : `Actif • ${daysLeft} j restants`;
+      document.getElementById('clientLoginError').classList.add('store-hidden');
+      document.getElementById('clientLoginIdentity').value = '';
+    }
+
+    document.getElementById('clientLoginForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!activeClientProfile) return;
+      const input = document.getElementById('clientLoginIdentity').value.trim().toUpperCase();
+      const expected = String(activeClientProfile.accessCode || generateCipherAccessCode(activeClientProfile.name, activeClientProfile.phone)).toUpperCase();
+      if (input === expected) {
+        sessionStorage.setItem(CLIENT_LOGIN_SESSION_PREFIX + activeClientProfile.slug, '1');
+        document.body.classList.add('client-logged-in');
+        applyClientPermissionsView(); renderAllPanelSections(); enforceGateVisibility();
+      } else { document.getElementById('clientLoginError').classList.remove('store-hidden'); }
+    };
+
+    document.getElementById('superAdminGateForm').onsubmit = (e) => {
+      e.preventDefault();
+      const u = document.getElementById('superGateUser').value.trim();
+      const p = document.getElementById('superGatePass').value;
+      if (authenticateSuperAdminOnly(u, p)) {
+        sessionStorage.removeItem(ADMIN_ROUTE_USER_KEY);
+        document.getElementById('superGateError').classList.add('store-hidden');
+        completeAdminLogin({ ok: true, role: 'super', user: u });
+      } else { document.getElementById('superGateError').classList.remove('store-hidden'); }
+    };
+
+    function applyClientPermissionsView() {
+      const canEditApps = Boolean(isPanelClientMode && activeClientProfile && activeClientProfile.allowAppsEdit !== false);
+      const showBoard = Boolean(!isPanelClientMode || !activeClientProfile || activeClientProfile.allowBoardEdit !== false);
+      document.body.classList.toggle('client-can-edit-apps', canEditApps);
+      document.body.classList.toggle('client-store-only-view', Boolean(isPanelClientMode && !showBoard));
+      document.getElementById('storeClientAppsToolbar')?.classList.toggle('store-hidden', !canEditApps);
+      if (isPanelClientMode && !showBoard && isClientLoggedIn(activeClientProfile?.slug)) openAppsStorePage(true);
+      else restoreMainWorkspace();
+    }
+
+    function detectPanelClientMode() {
+      const route = parseClientHashRoute();
+      isPanelClientMode = route.isClientRoute;
+
+      if (!isPanelClientMode) {
+        activeClientProfile = null;
+        document.body.classList.remove('panel-client-mode', 'client-activated', 'client-logged-in', 'client-can-edit-apps', 'client-store-only-view');
+        panelData = loadPanelData();
+        const authed = isAdminSessionPersisted();
+
+        if (route.isAdminRoute) {
+          sessionStorage.setItem(ADMIN_ROUTE_USER_KEY, route.adminSlug || 'admin');
+          if (authed) {
+            document.body.classList.remove('super-gate-mode', 'official-decoy-mode');
+            document.body.classList.add('panel-admin-auth');
+            if (!document.getElementById('appsStorePage')?.classList.contains('open')) {
+              document.getElementById('panelAdminPage')?.classList.add('open');
+            }
+            updateAdminRoleUI();
+          } else {
+            document.body.classList.remove('service-unlocked', 'panel-admin-auth', 'is-super-admin', 'super-gate-mode');
+            document.body.classList.add('locked-gate', 'official-decoy-mode');
+            document.getElementById('panelAdminPage')?.classList.remove('open');
+            document.getElementById('appsStorePage')?.classList.remove('open');
+          }
+          applyLanguageTexts(); enforceGateVisibility();
+          return false;
+        }
+
+        sessionStorage.removeItem(ADMIN_ROUTE_USER_KEY);
+        if (authed) {
+          document.body.classList.remove('super-gate-mode', 'official-decoy-mode');
+          document.body.classList.add('panel-admin-auth');
+          if (!document.getElementById('appsStorePage')?.classList.contains('open')) {
+            document.getElementById('panelAdminPage')?.classList.add('open');
+          }
+          updateAdminRoleUI();
+        } else {
+          document.body.classList.remove('service-unlocked', 'panel-admin-auth', 'is-super-admin', 'official-decoy-mode');
+          document.body.classList.add('super-gate-mode');
+          document.getElementById('panelAdminPage')?.classList.remove('open');
+          document.getElementById('appsStorePage')?.classList.remove('open');
+        }
+        applyLanguageTexts(); enforceGateVisibility();
+        return true;
+      }
+
+      document.body.classList.remove('panel-admin-auth', 'locked-gate', 'official-decoy-mode', 'is-super-admin', 'super-gate-mode');
+      document.body.classList.add('panel-client-mode');
+      document.getElementById('panelAdminPage')?.classList.remove('open');
+
+      const rec = loadClientActivations().find((r) => (r.slug || buildClientSlug(r.name, r.phone)) === route.slug) || null;
+      if (!rec || !isClientRecordActive(rec)) {
+        activeClientProfile = null;
+        document.body.classList.remove('client-activated', 'client-logged-in', 'service-unlocked', 'client-can-edit-apps', 'client-store-only-view');
+        document.getElementById('appsStorePage')?.classList.remove('open');
+        applyLanguageTexts(); enforceGateVisibility();
+        return true;
+      }
+
+      activeClientProfile = { ...rec, slug: rec.slug || buildClientSlug(rec.name, rec.phone), logo: (rec.logo || '').trim(), accessCode: rec.accessCode || generateCipherAccessCode(rec.name, rec.phone), allowAppsEdit: rec.allowAppsEdit !== false, allowBoardEdit: rec.allowBoardEdit !== false };
+      panelData = loadPanelData();
+      document.body.classList.add('client-activated');
+      const loggedIn = isClientLoggedIn(activeClientProfile.slug);
+      document.body.classList.toggle('client-logged-in', loggedIn);
+      if (loggedIn) {
+        document.body.classList.add('service-unlocked');
+        applyClientPermissionsView();
+        if (route.openStore) openAppsStorePage(true);
+      } else {
+        document.body.classList.remove('service-unlocked');
+        document.getElementById('appsStorePage')?.classList.remove('open');
+        setupClientLoginScreen(activeClientProfile);
+      }
+      applyLanguageTexts(); enforceGateVisibility();
+      return true;
+    }
+
+    function restoreMainWorkspace(serviceId = null, scrollY = 0) {
+      document.querySelectorAll('.service-detail-panel').forEach((el) => el.classList.remove('is-active-service'));
+      if (serviceId && SERVICE_LABELS[serviceId]) {
+        activeSingleServiceId = serviceId;
+        document.body.classList.remove('locked-gate');
+        document.body.classList.add('service-unlocked', 'single-service-mode');
+        document.querySelectorAll('.service-detail-panel').forEach((el) => el.classList.toggle('is-active-service', el.dataset.serviceId === serviceId));
+        const info = SERVICE_LABELS[serviceId];
+        document.querySelectorAll('.js-active-service-title').forEach((el) => el.textContent = currentLanguage === 'ar' ? info.ar : info.fr);
+        document.querySelectorAll('.js-active-service-desc').forEach((el) => el.textContent = currentLanguage === 'ar' ? info.arDesc : info.frDesc);
+      } else {
+        activeSingleServiceId = null;
+        document.body.classList.remove('locked-gate', 'single-service-mode');
+        document.body.classList.add('service-unlocked');
+      }
+      window.scrollTo({ top: scrollY || 0, behavior: 'instant' });
+      enforceGateVisibility();
+    }
+
+    function completeAdminLogin(authRes) {
+      setAdminSessionPersisted(true, authRes.role, authRes.user);
+      document.body.classList.remove('super-gate-mode', 'official-decoy-mode', 'panel-client-mode');
+      document.body.classList.add('panel-admin-auth');
+      updateAdminRoleUI();
+      document.getElementById('panelAdminLoginModal').classList.add('store-hidden');
+      document.getElementById('officialGateLoginForm')?.reset();
+      document.getElementById('superAdminGateForm')?.reset();
+      document.getElementById('panelAdminPage').classList.add('open');
+      toggleAdminVault(false);
+      renderAllPanelSections();
+      enforceGateVisibility();
+    }
+
+    document.getElementById('officialGateLoginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const res = authenticateAdminCredentials(document.getElementById('officialGateUser').value, document.getElementById('officialGatePass').value);
+      if (res.ok) completeAdminLogin(res);
+      else document.getElementById('officialGateLoginError').classList.remove('store-hidden');
+    };
+
+    document.getElementById('panelAdminLoginForm').onsubmit = (e) => {
+      e.preventDefault();
+      const res = authenticateAdminCredentials(document.getElementById('panelLoginUser').value, document.getElementById('panelLoginPass').value);
+      if (res.ok) completeAdminLogin(res);
+      else document.getElementById('panelLoginError').classList.remove('store-hidden');
+    };
+
+    function logoutPanelAdmin() {
+      setAdminSessionPersisted(false);
+      document.body.classList.remove('panel-admin-auth', 'service-unlocked', 'single-service-mode', 'is-super-admin');
+      document.getElementById('panelAdminPage').classList.remove('open');
+      document.getElementById('appsStorePage').classList.remove('open');
+      document.querySelectorAll('.store-modal-backdrop').forEach((m) => m.classList.add('store-hidden'));
+      const hasAdminRoute = Boolean(sessionStorage.getItem(ADMIN_ROUTE_USER_KEY));
+      if (hasAdminRoute) { document.body.classList.remove('super-gate-mode'); document.body.classList.add('locked-gate', 'official-decoy-mode'); }
+      else { document.body.classList.remove('locked-gate', 'official-decoy-mode'); document.body.classList.add('super-gate-mode'); }
+      applyLanguageTexts(); enforceGateVisibility();
+    }
+
+    function openPanelAdminDashboard() {
+      if (isPanelClientMode || !isAdminSessionPersisted()) return;
+      closeAppsStorePage();
+      document.getElementById('panelAdminPage').classList.add('open');
+      toggleAdminVault(false);
+      enforceGateVisibility();
+    }
+
+    function enterPanelAsAdmin() {
+      if (isPanelClientMode) return;
+      document.getElementById('panelAdminPage').classList.remove('open');
+      restoreMainWorkspace(null, 0);
+      renderAllPanelSections();
+    }
+
+    function openStoreAdminFromPanel() {
+      if (isPanelClientMode) return;
+      document.getElementById('panelAdminPage').classList.remove('open');
+      openAppsStorePage();
+    }
+
+    function toggleAdminVault(open) {
+      const heroWrap = document.getElementById('adminHeroGateWrap');
+      const vault = document.getElementById('adminCardsVault');
+      if (!heroWrap || !vault) return;
+      if (open) {
+        heroWrap.style.display = 'none'; vault.classList.add('open');
+        closeAdminSectionCards(); renderAdminOffersPreview(); renderAdminPanelsPreview(); fillAdminSettingsForm();
+        if (isSuperAdmin()) { renderSuperAdminManagement(); syncAdminPortalLinkFields(); }
+      } else { closeAdminSectionCards(); vault.classList.remove('open'); heroWrap.style.display = 'flex'; }
+    }
+
+    function closeAdminSectionCards() {
+      ['adminTabOffers', 'adminTabPanels', 'adminTabSettings', 'adminTabSuper'].forEach((id) => document.getElementById(id)?.classList.add('store-hidden'));
+      document.querySelectorAll('.admin-square-tile[data-admin-card]').forEach((btn) => btn.classList.remove('active'));
+    }
+
+    function openAdminSectionCard(tab) {
+      if (tab === 'super' && !isSuperAdmin()) return;
+      const map = { offers: 'adminTabOffers', panels: 'adminTabPanels', settings: 'adminTabSettings', super: 'adminTabSuper' };
+      const el = document.getElementById(map[tab]);
+      const isAlreadyOpen = el && !el.classList.contains('store-hidden');
+      closeAdminSectionCards();
+      if (!isAlreadyOpen && el) {
+        el.classList.remove('store-hidden');
+        document.querySelector(`.admin-square-tile[data-admin-card="${tab}"]`)?.classList.add('active');
+        if (tab === 'offers') renderAdminOffersPreview();
+        if (tab === 'panels') renderAdminPanelsPreview();
+        if (tab === 'settings') fillAdminSettingsForm();
+        if (tab === 'super') { renderSuperAdminManagement(); syncAdminPortalLinkFields(); }
+      }
+    }
+
+    function fillAdminSettingsForm() {
+      const auth = getMergedAuthConfig();
+      document.getElementById('admWaSupport').value = panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp;
+      document.getElementById('admWaMain').value = panelData.whatsapp || DEFAULT_PANEL_DATA.whatsapp;
+      document.getElementById('admWaVendors').value = panelData.vendorsWhatsapp || DEFAULT_PANEL_DATA.vendorsWhatsapp;
+      document.getElementById('admGithubPageUrl').value = panelData.githubPageUrl || DEFAULT_GITHUB_PAGE_URL;
+      document.getElementById('admAuthUser').value = auth.user || DEFAULT_PANEL_DATA.auth.user;
+      document.getElementById('admAuthPass').value = auth.pass || DEFAULT_PANEL_DATA.auth.pass;
+    }
+
+    function saveAdminSettings() {
+      const auth = getMergedAuthConfig();
+      const newAdminUser = document.getElementById('admAuthUser').value.trim() || auth.user;
+      const newAdminPass = document.getElementById('admAuthPass').value || auth.pass;
+      auth.user = newAdminUser; auth.pass = newAdminPass;
+      auth.accounts = auth.accounts.map((a) => a.role !== 'super' ? { ...a, user: newAdminUser, pass: newAdminPass } : a);
+      panelData.supportWhatsapp = normalizePhone(document.getElementById('admWaSupport').value) || DEFAULT_PANEL_DATA.supportWhatsapp;
+      panelData.whatsapp = normalizePhone(document.getElementById('admWaMain').value) || DEFAULT_PANEL_DATA.whatsapp;
+      panelData.vendorsWhatsapp = normalizePhone(document.getElementById('admWaVendors').value) || DEFAULT_PANEL_DATA.vendorsWhatsapp;
+      if (isSuperAdmin()) { const ghRaw = (document.getElementById('admGithubPageUrl')?.value || DEFAULT_GITHUB_PAGE_URL).trim(); panelData.githubPageUrl = /^https?:\/\//i.test(ghRaw) ? ghRaw : `https://${ghRaw}`; }
+      panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); saveCurrentTenantPanelData(); applyLanguageTexts(); renderAllPanelSections(); showToast(t('toastSaved'));
+    }
+
+    function saveOfferFromAdmin() {
+      const offer = document.getElementById('admOfferName').value; const months = Math.max(1, Number(document.getElementById('admOfferMonths').value || 1)); const price = document.getElementById('admOfferPrice').value.trim() || '10€';
+      panelData.offers[offer] = panelData.offers[offer] || {}; panelData.offers[offer][months] = { months, price, fr: `${months} mois`, ar: `${months} أشهر` };
+      saveCurrentTenantPanelData(); renderAdminOffersPreview(); renderAllPanelSections(); showToast(t('toastSaved'));
+    }
+    function deleteOfferFromAdmin(offer, months) { if (panelData.offers?.[offer]) { delete panelData.offers[offer][months]; saveCurrentTenantPanelData(); renderAdminOffersPreview(); renderAllPanelSections(); } }
+    function renderAdminOffersPreview() {
+      const box = document.getElementById('adminOffersPreview'); if (!box) return; const rows = [];
+      Object.entries(panelData.offers || {}).forEach(([offer, map]) => Object.entries(map || {}).forEach(([m, item]) => rows.push(`<div class="item-row"><span class="item-name">${offer} — ${m}m (${item.price})</span><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteOfferFromAdmin('${offer}',${m})">${t('deleteBtn')}</button></div>`)));
+      box.innerHTML = rows.join('');
+    }
+    function savePanelFromAdmin() { const name = document.getElementById('admPanelName').value.trim(); const sub = document.getElementById('admPanelSub').value.trim() || 'Panel IPTV'; const url = document.getElementById('admPanelUrl').value.trim(); if (!name || !url) return; panelData.resellerPanels.unshift({ name, sub, url }); saveCurrentTenantPanelData(); renderAdminPanelsPreview(); renderAllPanelSections(); showToast(t('toastSaved')); }
+    function deletePanelFromAdmin(idx) { panelData.resellerPanels.splice(idx, 1); saveCurrentTenantPanelData(); renderAdminPanelsPreview(); renderAllPanelSections(); }
+    function renderAdminPanelsPreview() { const box = document.getElementById('adminPanelsPreview'); if (!box) return; box.innerHTML = (panelData.resellerPanels || []).map((p, i) => `<div class="item-row"><span class="item-name">${p.name}</span><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deletePanelFromAdmin(${i})">${t('deleteBtn')}</button></div>`).join(''); }
+    function resetPanelData() { if (!isSuperAdmin()) return; panelData = structuredClone(DEFAULT_PANEL_DATA); localStorage.removeItem(STORAGE_AUTH_KEY); saveCurrentTenantPanelData(); applyLanguageTexts(); renderAllPanelSections(); renderAdminOffersPreview(); renderAdminPanelsPreview(); fillAdminSettingsForm(); renderSuperAdminManagement(); showToast(t('toastReset')); }
+
+    function populateSuperAdminTargetSelect() { const sel = document.getElementById('superAdminTargetSelect'); if (!sel) return; const admins = getMergedAuthConfig().accounts.filter((a) => a.role !== 'super'); const current = sel.value; sel.innerHTML = admins.map((a) => `<option value="${escapeHtml(a.user)}">${escapeHtml(a.user)} (ADMIN)</option>`).join(''); if (current && admins.some((a) => a.user === current)) sel.value = current; }
+    function getSelectedAdminAccount() { const auth = getMergedAuthConfig(); const admins = auth.accounts.filter((a) => a.role !== 'super'); const selVal = document.getElementById('superAdminTargetSelect')?.value; return admins.find((a) => a.user === selVal) || admins[0] || { user: auth.user || 'ADMIN', pass: auth.pass || '*/2026*/+99', role: 'admin', allowClientActivation: true }; }
+    function getAdminPortalUrl() { return `${location.origin}${location.pathname}#admin/${buildAdminSlug(getSelectedAdminAccount().user)}`; }
+    function syncAdminPortalLinkFields() { if (!isSuperAdmin()) return; populateSuperAdminTargetSelect(); const acc = getSelectedAdminAccount(); if (document.getElementById('generatedAdminPortalUrl')) document.getElementById('generatedAdminPortalUrl').value = getAdminPortalUrl(); if (document.getElementById('superTabGithubUrl')) document.getElementById('superTabGithubUrl').value = panelData.githubPageUrl || DEFAULT_GITHUB_PAGE_URL; if (document.getElementById('superAdminAllowClientsToggle') && acc) document.getElementById('superAdminAllowClientsToggle').checked = acc.allowClientActivation !== false; }
+    function onAdminAllowClientsToggleChange() { if (!isSuperAdmin()) return; const acc = getSelectedAdminAccount(); if (!acc || acc.role === 'super') return; const allow = Boolean(document.getElementById('superAdminAllowClientsToggle')?.checked); const auth = getMergedAuthConfig(); auth.accounts = auth.accounts.map((a) => (a.role !== 'super' && a.user === acc.user) ? { ...a, allowClientActivation: allow } : a); panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); saveCurrentTenantPanelData(); renderSuperAdminManagement(); updateAdminRoleUI(); showToast(allow ? 'تم السماح للأدمن بتفعيل العملاء.' : 'تم منع الأدمن من تفعيل العملاء.'); }
+    function toggleSuperCardsDrawer(forceOpen = null) { if (!isSuperAdmin()) return; const drawer = document.getElementById('superCardsDrawer'); const btn = document.getElementById('btnToggleSuperDrawer'); if (!drawer) return; const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : !drawer.classList.contains('open'); drawer.classList.toggle('open', nextOpen); if (btn) btn.textContent = nextOpen ? 'إخفاء البطاقات' : 'إظهار البطاقات'; if (nextOpen) { renderSuperAdminManagement(); syncAdminPortalLinkFields(); } }
+    function openMyGithubPageFromSuperTab() { if (!isSuperAdmin()) return; const raw = (document.getElementById('superTabGithubUrl')?.value || panelData.githubPageUrl || DEFAULT_GITHUB_PAGE_URL).trim(); const target = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`; panelData.githubPageUrl = target; saveCurrentTenantPanelData(); window.open(target, '_blank', 'noopener'); }
+    async function copyAdminPortalUrl() { if (!isSuperAdmin()) return; try { await navigator.clipboard.writeText(getAdminPortalUrl()); } catch {} showToast(currentLanguage === 'ar' ? 'تم نسخ رابط الأدمن.' : 'Lien admin copié.'); }
+    function previewAdminPortalUrl() { if (!isSuperAdmin()) return; window.open(getAdminPortalUrl(), '_blank', 'noopener'); }
+    function openSuperGateLink() { if (!isSuperAdmin()) return; window.open(`${location.origin}${location.pathname}#super-admin`, '_blank', 'noopener'); }
+
+    function renderSuperAdminManagement() {
+      if (!isSuperAdmin()) return;
+      const auth = getMergedAuthConfig();
+      if (document.getElementById('superAdminUserInput')) document.getElementById('superAdminUserInput').value = auth.superUser || DEFAULT_PANEL_DATA.auth.superUser;
+      if (document.getElementById('superAdminPassInput')) document.getElementById('superAdminPassInput').value = auth.superPass || DEFAULT_PANEL_DATA.auth.superPass;
+      populateSuperAdminTargetSelect(); syncAdminPortalLinkFields();
+      const listEl = document.getElementById('adminAccountsList'); if (!listEl) return;
+      listEl.innerHTML = auth.accounts.map((acc, idx) => {
+        const isSuper = acc.role === 'super';
+        const permLabel = isSuper ? 'كامل' : (acc.allowClientActivation !== false ? 'تفعيل العملاء: مسموح' : 'تفعيل العملاء: ممنوع');
+        return `<div class="client-record-row"><div class="client-record-meta"><span class="client-record-name">${escapeHtml(acc.user)} <span class="role-badge ${isSuper ? 'super' : ''}">${isSuper ? 'SUPER ADMIN' : 'ADMIN'}</span></span><span class="client-record-sub">كلمة المرور: ${escapeHtml(acc.pass)} • ${permLabel}</span></div><div style="display:flex;gap:5px;flex-wrap:wrap;">${!isSuper ? `<button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="toggleAdminClientPerm(${idx})">${acc.allowClientActivation !== false ? 'منع التفعيل' : 'السماح بالتفعيل'}</button>` : ''}${!isSuper ? `<button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteAdminAccount(${idx})">حذف</button>` : ''}</div></div>`;
+      }).join('');
+    }
+    function toggleAdminClientPerm(idx) { if (!isSuperAdmin()) return; const auth = getMergedAuthConfig(); const target = auth.accounts[idx]; if (!target || target.role === 'super') return; target.allowClientActivation = target.allowClientActivation === false; panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); saveCurrentTenantPanelData(); renderSuperAdminManagement(); updateAdminRoleUI(); showToast('تم تحديث صلاحية الأدمن.'); }
+    function saveSuperAdminCredentials() { if (!isSuperAdmin()) return; const user = (document.getElementById('superAdminUserInput')?.value || '').trim(); const pass = document.getElementById('superAdminPassInput')?.value || ''; if (!user || !pass) return; const auth = getMergedAuthConfig(); auth.superUser = user; auth.superPass = pass; auth.accounts = auth.accounts.map((a) => a.role === 'super' ? { ...a, user, pass, allowClientActivation: true } : a); panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); localStorage.setItem(PANEL_AUTH_USER_KEY, user); saveCurrentTenantPanelData(); renderSuperAdminManagement(); updateAdminRoleUI(); showToast(t('toastSaved')); }
+    function addAdminAccount() { if (!isSuperAdmin()) return; const user = (document.getElementById('newAdminUserInput')?.value || '').trim(); const pass = document.getElementById('newAdminPassInput')?.value || ''; const role = document.getElementById('newAdminRoleInput')?.value === 'super' ? 'super' : 'admin'; if (!user || !pass) return; const auth = getMergedAuthConfig(); if (role === 'super') { auth.superUser = user; auth.superPass = pass; auth.accounts = auth.accounts.map((a) => a.role === 'super' ? { ...a, user, pass, allowClientActivation: true } : a); } else { const idx = auth.accounts.findIndex((a) => a.role !== 'super' && a.user === user); const item = { user, pass, role: 'admin', allowClientActivation: true }; if (idx >= 0) auth.accounts[idx] = item; else auth.accounts.push(item); auth.user = user; auth.pass = pass; } panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); saveCurrentTenantPanelData(); document.getElementById('newAdminUserInput').value = ''; document.getElementById('newAdminPassInput').value = ''; renderSuperAdminManagement(); showToast(t('toastSaved')); }
+    function deleteAdminAccount(idx) { if (!isSuperAdmin()) return; const auth = getMergedAuthConfig(); const target = auth.accounts[idx]; if (!target || target.role === 'super') return; auth.accounts.splice(idx, 1); const firstAdmin = auth.accounts.find((a) => a.role !== 'super'); if (firstAdmin) { auth.user = firstAdmin.user; auth.pass = firstAdmin.pass; } panelData.auth = auth; localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(auth)); saveCurrentTenantPanelData(); renderSuperAdminManagement(); showToast(t('toastSaved')); }
+
+    function openGithubServiceModal() { if (!isSuperAdmin()) return; document.getElementById('githubPageUrlInput').value = panelData.githubPageUrl || DEFAULT_GITHUB_PAGE_URL; document.getElementById('githubServiceModal').classList.remove('store-hidden'); }
+    function openMyGithubPage() { if (!isSuperAdmin()) return; const raw = (document.getElementById('githubPageUrlInput')?.value || panelData.githubPageUrl || DEFAULT_GITHUB_PAGE_URL).trim(); const target = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`; panelData.githubPageUrl = target; saveCurrentTenantPanelData(); window.open(target, '_blank', 'noopener'); }
+    function buildExportableHtmlSnapshot() {
+      const clone = document.documentElement.cloneNode(true);
+      const snapshot = { clients: loadClientActivations(), tenants: loadAllClientTenants() };
+      let html = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const safePanelJson = JSON.stringify(panelData).replace(/</g, '\\u003c');
+      const safeSnapshotJson = JSON.stringify(snapshot).replace(/</g, '\\u003c');
+      const safeAppsJson = JSON.stringify(getCurrentAppsList()).replace(/</g, '\\u003c');
+      html = html.replace(/const DEFAULT_PANEL_DATA = [\s\S]*?const CLIENT_SNAPSHOT/, `const DEFAULT_PANEL_DATA = ${safePanelJson};\n\n    const CLIENT_SNAPSHOT`);
+      html = html.replace(/const CLIENT_SNAPSHOT = [\s\S]*?const DEFAULT_APPS/, `const CLIENT_SNAPSHOT = ${safeSnapshotJson};\n\n    const DEFAULT_APPS`);
+      html = html.replace(/const DEFAULT_APPS = [\s\S]*?const UI_TEXT/, `const DEFAULT_APPS = ${safeAppsJson};\n\n    const UI_TEXT`);
+      return html;
+    }
+    async function copyFullGithubCodeNow() {
+      if (!isSuperAdmin()) return;
+      const fullCode = buildExportableHtmlSnapshot();
+      try { await navigator.clipboard.writeText(fullCode); }
+      catch { const ta = document.createElement('textarea'); ta.value = fullCode; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+      showToast(t('toastCopiedFullCode'));
+    }
+
+    document.getElementById('githubCopyPassForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!isSuperAdmin()) return;
+      if (document.getElementById('githubCopyPassInput').value.trim() !== GITHUB_CARD_PASS) { document.getElementById('githubCopyPassError').classList.remove('store-hidden'); return; }
+      document.getElementById('githubCopyPassError').classList.add('store-hidden');
+      document.getElementById('githubCopyPassModal').classList.add('store-hidden');
+      document.getElementById('githubCopyPassInput').value = '';
+      if (pendingAdminAction === 'github_card') openGithubServiceModal(); else copyFullGithubCodeNow();
+    };
+
+    function openClientPhonesModal() { if (isPanelClientMode || !isAdminSessionPersisted() || !canCurrentAdminActivateClients()) return; renderClientPhonesList(); document.getElementById('clientPhonesModal').classList.remove('store-hidden'); }
+    function buildClientActivationUrl(rec) { const slug = rec.slug || buildClientSlug(rec.name, rec.phone); const base = `${location.origin}${location.pathname}#c/${slug}`; return rec.allowBoardEdit === false ? `${base}/store` : base; }
+    function renderClientPhonesList() {
+      const box = document.getElementById('clientPhonesList'); if (!box) return;
+      const list = getVisibleClientActivations();
+      if (!list.length) { box.innerHTML = `<div class="lux-reviews-empty">${t('noClientsPhones')}</div>`; return; }
+      box.innerHTML = list.map((rec) => {
+        const phone = normalizePhone(rec.phone); const code = rec.accessCode || generateCipherAccessCode(rec.name, rec.phone);
+        const expired = !rec.expiresAt || Number(rec.expiresAt) <= Date.now();
+        const statusClass = rec.banned ? 'banned' : (expired ? 'expired' : 'active');
+        const statusLabel = rec.banned ? t('statusBanned') : (expired ? t('statusExpired') : t('statusActive'));
+        const waMsg = encodeURIComponent(currentLanguage === 'ar' ? `مرحباً ${rec.name}، كود الدخول الخاص بك: ${code}\nالرابط: ${buildClientActivationUrl(rec)}` : `Bonjour ${rec.name}, votre code d'accès : ${code}\nLien : ${buildClientActivationUrl(rec)}`);
+        return `<div class="client-record-row"><div class="client-record-meta"><span class="client-record-name">${escapeHtml(rec.name)} • <span style="direction:ltr;display:inline-block;">${escapeHtml(formatPhoneDisplay(phone))}</span></span><span class="client-record-sub"><span class="client-status-pill ${statusClass}">${statusLabel}</span> • <span class="cipher-code-pill">${escapeHtml(code)}</span></span></div><div style="display:flex;gap:6px;flex-wrap:wrap;">${phone ? `<a class="store-btn store-btn-primary store-btn-sm" href="https://wa.me/${phone}?text=${waMsg}" target="_blank" rel="noopener noreferrer">${t('openWaBtn')}</a>` : ''}<button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="copyClientPhoneNumber('${escapeHtml(phone)}')">${t('copyNumBtn')}</button></div></div>`;
+      }).join('');
+    }
+    async function copyClientPhoneNumber(phone) { const clean = normalizePhone(phone); if (!clean) return; try { await navigator.clipboard.writeText(clean); } catch {} showToast(currentLanguage === 'ar' ? 'تم نسخ رقم العميل.' : 'Numéro client copié.'); }
+    function toggleClientBanBySlug(slug) { const list = loadClientActivations(); const idx = list.findIndex((r) => (r.slug || buildClientSlug(r.name, r.phone)) === slug); if (idx === -1) return; list[idx].banned = !list[idx].banned; saveClientActivations(list); renderClientActivationsList(); renderClientPhonesList(); showToast(list[idx].banned ? 'تم حظر العميل.' : 'تم فك الحظر.'); }
+    function renderClientActivationsList() {
+      const box = document.getElementById('clientActivationsList'); if (!box) return;
+      const list = getVisibleClientActivations();
+      box.innerHTML = list.map((rec) => {
+        const slug = rec.slug || buildClientSlug(rec.name, rec.phone); const code = rec.accessCode || generateCipherAccessCode(rec.name, rec.phone);
+        const expired = !rec.expiresAt || Number(rec.expiresAt) <= Date.now();
+        const statusClass = rec.banned ? 'banned' : (expired ? 'expired' : 'active');
+        const statusLabel = rec.banned ? t('statusBanned') : (expired ? t('statusExpired') : t('statusActive'));
+        const expDate = new Date(Number(rec.expiresAt)).toLocaleDateString(currentLanguage === 'ar' ? 'ar-MA' : 'fr-FR');
+        return `<div class="client-record-row"><div class="client-record-meta"><span class="client-record-name">${escapeHtml(rec.name)} • <span class="cipher-code-pill">${escapeHtml(code)}</span></span><span class="client-record-sub"><span class="client-status-pill ${statusClass}">${statusLabel}</span> • #c/${escapeHtml(slug)} • ${expDate}</span></div><div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openClientAppsManager('${escapeHtml(slug)}')">${t('clientAppsBtn')}</button><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openClientBoardEditor('${escapeHtml(slug)}')">${t('clientBoardBtn')}</button><button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="openClientStoreSyncModal('${escapeHtml(slug)}')">${t('clientSyncBtn')}</button><button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="useClientActivationRecord('${escapeHtml(slug)}')">${t('openLinkBtn')}</button><button type="button" class="store-btn store-btn-amber store-btn-sm" onclick="toggleClientBanBySlug('${escapeHtml(slug)}')">${rec.banned ? t('unbanBtn') : t('banBtn')}</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="revokeClientActivation('${escapeHtml(slug)}')">${t('deleteBtn')}</button></div></div>`;
+      }).join('');
+    }
+    function openPanelClientLinkModal() { if (isPanelClientMode || !isAdminSessionPersisted() || !canCurrentAdminActivateClients()) return; renderClientActivationsList(); document.getElementById('panelClientLinkModal').classList.remove('store-hidden'); }
+    function getClientRecordBySlug(slug) { return loadClientActivations().find((r) => (r.slug || buildClientSlug(r.name, r.phone)) === slug) || null; }
+
+    document.getElementById('clientActivationForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!canCurrentAdminActivateClients()) return;
+      const name = document.getElementById('clientActName').value.trim();
+      const phone = normalizePhone(document.getElementById('clientActPhone').value);
+      const days = Math.max(1, Number(document.getElementById('clientActDays').value || 30));
+      const logo = document.getElementById('clientActLogo').value.trim();
+      const allowAppsEdit = Boolean(document.getElementById('clientPermAppsEdit')?.checked);
+      const allowBoardEdit = Boolean(document.getElementById('clientPermBoardEdit')?.checked);
+      if (!name || !phone) return;
+      const accessCode = generateCipherAccessCode(name, phone);
+      const slug = buildClientSlug(name, phone);
+      const list = loadClientActivations();
+      const existing = list.find((r) => (r.slug || buildClientSlug(r.name, r.phone)) === slug);
+      const record = { name, phone, slug, logo, accessCode, allowAppsEdit, allowBoardEdit, banned: existing?.banned || false, ownerAdmin: existing?.ownerAdmin || getCurrentAdminUser(), expiresAt: Date.now() + days * 24 * 60 * 60 * 1000 };
+      const idx = list.findIndex((r) => (r.slug || buildClientSlug(r.name, r.phone)) === slug);
+      if (idx >= 0) list[idx] = record; else list.unshift(record);
+      saveClientActivations(list); ensureClientTenant(record);
+      document.getElementById('generatedPanelClientUrl').value = buildClientActivationUrl(record);
+      document.getElementById('generatedClientCipherCode').value = accessCode;
+      renderClientActivationsList(); showToast(t('toastClientActivated'));
+    };
+
+    function useClientActivationRecord(slug) { const rec = getClientRecordBySlug(slug); if (!rec) return; document.getElementById('clientActName').value = rec.name; document.getElementById('clientActPhone').value = rec.phone; document.getElementById('clientActLogo').value = rec.logo || ''; document.getElementById('clientPermAppsEdit').checked = rec.allowAppsEdit !== false; document.getElementById('clientPermBoardEdit').checked = rec.allowBoardEdit !== false; document.getElementById('generatedPanelClientUrl').value = buildClientActivationUrl(rec); document.getElementById('generatedClientCipherCode').value = rec.accessCode || generateCipherAccessCode(rec.name, rec.phone); }
+    function revokeClientActivation(slug) { saveClientActivations(loadClientActivations().filter((r) => (r.slug || buildClientSlug(r.name, r.phone)) !== slug)); renderClientActivationsList(); showToast(t('toastClientRevoked')); }
+    async function copyPanelClientUrl() { const val = document.getElementById('generatedPanelClientUrl').value.trim(); if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} showToast(t('toastCopiedLink')); }
+    async function copyClientCipherCode() { const val = document.getElementById('generatedClientCipherCode').value.trim(); if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} showToast(currentLanguage === 'ar' ? 'تم نسخ الكود المشفر.' : 'Code chiffré copié.'); }
+    function previewPanelClientUrl() { const val = document.getElementById('generatedPanelClientUrl').value.trim(); if (val) window.open(val, '_blank', 'noopener'); }
+    function sendClientLinkWhatsApp() { const phone = normalizePhone(document.getElementById('clientActPhone').value); const url = document.getElementById('generatedPanelClientUrl').value.trim(); const code = document.getElementById('generatedClientCipherCode').value.trim(); if (!phone || !url) return; const msg = encodeURIComponent(currentLanguage === 'ar' ? `تم تفعيل حسابك.\nكود الدخول المشفر: ${code}\nالرابط: ${url}` : `Votre compte est activé.\nCode d'accès : ${code}\nLien : ${url}`); window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener'); }
+
+    function openClientStoreSyncModal(slug) { managingClientSlug = slug; const rec = getClientRecordBySlug(slug); if (!rec) return; const tenant = ensureClientTenant(rec); document.getElementById('clientStoreSyncTitle').textContent = `لصق وتحديث متجر العميل — ${rec.name}`; document.getElementById('clientStoreSyncTextarea').value = JSON.stringify({ apps: tenant.apps || [] }, null, 2); document.getElementById('clientStoreSyncModal').classList.remove('store-hidden'); }
+    async function copyClientStoreExportForAdmin() { const val = document.getElementById('clientStoreSyncTextarea')?.value || ''; if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} showToast('تم نسخ بيانات متجر العميل.'); }
+    function applyClientStoreSyncPaste() { if (!managingClientSlug) return; const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const raw = (document.getElementById('clientStoreSyncTextarea')?.value || '').trim(); if (!raw) return; try { const parsed = JSON.parse(raw); const apps = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.apps) ? parsed.apps : null); if (!apps) { showToast('صيغة JSON غير صحيحة.'); return; } const map = loadAllClientTenants(); const current = ensureClientTenant(rec); current.apps = apps; map[managingClientSlug] = current; saveAllClientTenants(map); document.getElementById('clientStoreSyncModal').classList.add('store-hidden'); showToast('تم تحديث متجر العميل بنجاح.'); } catch { showToast('تعذر قراءة JSON.'); } }
+    function openClientAppsManager(slug) { managingClientSlug = slug; const rec = getClientRecordBySlug(slug); if (!rec) return; ensureClientTenant(rec); document.getElementById('clientAppsManagerTitle').textContent = `تطبيقات العميل — ${rec.name}`; resetClientAppForm(); renderClientAppsListBox(); document.getElementById('clientAppsManagerModal').classList.remove('store-hidden'); }
+    function resetClientAppForm() { document.getElementById('clientAppEditId').value = ''; document.getElementById('clientAppName').value = ''; document.getElementById('clientAppCategory').value = 'Divertissement & Sport'; document.getElementById('clientAppVersion').value = '1.0.0'; document.getElementById('clientAppSize').value = '45 MB'; document.getElementById('clientAppIcon').value = ''; document.getElementById('clientAppUrl').value = ''; document.getElementById('clientAppDesc').value = ''; }
+    function renderClientAppsListBox() { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const apps = ensureClientTenant(rec).apps || []; document.getElementById('clientAppsListBox').innerHTML = apps.map((a) => `<div class="client-record-row"><div class="client-record-meta"><span class="client-record-name">${escapeHtml(a.name)}</span><span class="client-record-sub">${escapeHtml(a.version)} • ${escapeHtml(a.size)}</span></div><div style="display:flex;gap:5px;"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="editClientApp('${escapeHtml(a.id)}')">${t('editBtn')}</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteClientApp('${escapeHtml(a.id)}')">${t('deleteBtn')}</button></div></div>`).join(''); }
+    function editClientApp(appId) { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const a = (ensureClientTenant(rec).apps || []).find((x) => x.id === appId); if (!a) return; document.getElementById('clientAppEditId').value = a.id; document.getElementById('clientAppName').value = a.name; document.getElementById('clientAppCategory').value = a.category || 'Divertissement & Sport'; document.getElementById('clientAppVersion').value = a.version || '1.0.0'; document.getElementById('clientAppSize').value = a.size || '45 MB'; document.getElementById('clientAppIcon').value = a.iconUrl || ''; document.getElementById('clientAppUrl').value = a.downloadUrl || ''; document.getElementById('clientAppDesc').value = a.description || ''; }
+    function deleteClientApp(appId) { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const map = loadAllClientTenants(); const cur = ensureClientTenant(rec); cur.apps = (cur.apps || []).filter((x) => x.id !== appId); map[managingClientSlug] = cur; saveAllClientTenants(map); renderClientAppsListBox(); }
+    document.getElementById('clientAppAddForm').onsubmit = (e) => { e.preventDefault(); const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const map = loadAllClientTenants(); const cur = ensureClientTenant(rec); const editId = document.getElementById('clientAppEditId').value; const item = { id: editId || ('capp-' + Date.now()), name: document.getElementById('clientAppName').value.trim(), frName: document.getElementById('clientAppName').value.trim(), category: document.getElementById('clientAppCategory').value.trim() || 'Divertissement & Sport', arCategory: 'ترفيه ورياضة', version: document.getElementById('clientAppVersion').value.trim() || '1.0.0', size: document.getElementById('clientAppSize').value.trim() || '45 MB', iconUrl: document.getElementById('clientAppIcon').value.trim(), screenshots: [], svgIcon: TOTD_CUBE_SVG, downloadUrl: document.getElementById('clientAppUrl').value.trim(), description: document.getElementById('clientAppDesc').value.trim(), arDescription: document.getElementById('clientAppDesc').value.trim(), downloads: 0 }; const list = cur.apps || []; const idx = list.findIndex((x) => x.id === editId); if (idx >= 0) list[idx] = { ...list[idx], ...item }; else list.unshift(item); cur.apps = list; map[managingClientSlug] = cur; saveAllClientTenants(map); resetClientAppForm(); renderClientAppsListBox(); showToast(t('toastSaved')); };
+
+    function openClientBoardEditor(slug) { managingClientSlug = slug; const rec = getClientRecordBySlug(slug); if (!rec) return; const pData = ensureClientTenant(rec).panelData; document.getElementById('clientBoardEditorTitle').textContent = `تعديل لوحة العميل — ${rec.name}`; document.getElementById('cBoardWaSupport').value = pData.supportWhatsapp || rec.phone || ''; document.getElementById('cBoardWaVendors').value = pData.vendorsWhatsapp || ''; renderClientBoardLists(); document.getElementById('clientBoardEditorModal').classList.remove('store-hidden'); }
+    function saveClientBoardPhones() { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const map = loadAllClientTenants(); const cur = ensureClientTenant(rec); cur.panelData.supportWhatsapp = normalizePhone(document.getElementById('cBoardWaSupport').value) || rec.phone; cur.panelData.vendorsWhatsapp = normalizePhone(document.getElementById('cBoardWaVendors').value) || DEFAULT_PANEL_DATA.vendorsWhatsapp; map[managingClientSlug] = cur; saveAllClientTenants(map); showToast(t('toastSaved')); }
+    function saveClientBoardOffer() { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const offer = document.getElementById('cBoardOfferName').value; const months = Math.max(1, Number(document.getElementById('cBoardOfferMonths').value || 1)); const price = document.getElementById('cBoardOfferPrice').value.trim() || '10€'; const map = loadAllClientTenants(); const cur = ensureClientTenant(rec); cur.panelData.offers[offer] = cur.panelData.offers[offer] || {}; cur.panelData.offers[offer][months] = { months, price, fr: `${months} mois`, ar: `${months} أشهر` }; map[managingClientSlug] = cur; saveAllClientTenants(map); renderClientBoardLists(); showToast(t('toastSaved')); }
+    function saveClientBoardPanel() { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const name = document.getElementById('cBoardPanelName').value.trim(); const sub = document.getElementById('cBoardPanelSub').value.trim() || 'Panel IPTV'; const url = document.getElementById('cBoardPanelUrl').value.trim(); if (!name || !url) return; const map = loadAllClientTenants(); const cur = ensureClientTenant(rec); cur.panelData.resellerPanels.unshift({ name, sub, url }); map[managingClientSlug] = cur; saveAllClientTenants(map); renderClientBoardLists(); showToast(t('toastSaved')); }
+    function renderClientBoardLists() { const rec = getClientRecordBySlug(managingClientSlug); if (!rec) return; const pData = ensureClientTenant(rec).panelData; const offerRows = []; Object.entries(pData.offers || {}).forEach(([offer, map]) => Object.entries(map || {}).forEach(([m, item]) => offerRows.push(`<div class="client-record-row"><span class="client-record-name">${offer} — ${m}m (${item.price})</span></div>`))); document.getElementById('cBoardOffersList').innerHTML = offerRows.join(''); document.getElementById('cBoardPanelsList').innerHTML = (pData.resellerPanels || []).map((p) => `<div class="client-record-row"><span class="client-record-name">${escapeHtml(p.name)}</span></div>`).join(''); }
+
+    function openSupportTechWhatsApp() { const phone = normalizePhone(activeClientProfile?.phone || panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp); window.open(`https://wa.me/${phone}`, '_blank', 'noopener'); }
+    function openGeneralAdminWhatsApp() { if (isPanelClientMode) return; const phone = normalizePhone(panelData.whatsapp || DEFAULT_PANEL_DATA.whatsapp); window.open(`https://wa.me/${phone}`, '_blank', 'noopener'); }
+
+    function renderServicesTicker() { const track = document.getElementById("servicesTickerTrack"); if (!track) return; const cards = TICKER_SERVICES.map((s) => `<div class="ticker-service-card"><div class="ticker-icon-box ${s.gold ? "gold" : ""}"><svg class="ico-lg"><use href="#${s.icon}"></use></svg></div><div class="ticker-card-body"><div class="ticker-card-title">${currentLanguage === "ar" ? s.arTitle : s.frTitle}</div><div class="ticker-card-desc">${currentLanguage === "ar" ? s.arDesc : s.frDesc}</div></div></div>`).join(""); track.innerHTML = cards + cards; }
+    function getOfferDurations(offer) { const map = panelData.offers?.[offer] || {}; return Object.keys(map).map(Number).sort((a, b) => a - b).map((m) => ({ months: m, price: map[m].price, label: currentLanguage === "ar" ? (map[m].ar || `${m} أشهر`) : (map[m].fr || `${m} mois`) })); }
+    function renderSpecialAppsList() { const list = document.getElementById("specialAppsList"); if (!list) return; const apps = getCurrentAppsList().slice(0, 4); list.innerHTML = apps.map((app) => `<button type="button" class="special-test-row" onclick="openAppDetailModal('${app.id}')"><span class="special-test-name">${escapeHtml(getAppDisplayName(app))}</span><span style="font-size:9px;color:var(--mint-bright);">${t("testBtn")}</span></button>`).join(""); }
+    function selectSpecialPlan(offer) { selectedPopularPlan = offer; document.getElementById("specialOptPro4k")?.classList.toggle("active", offer === "PRO 4K"); document.getElementById("specialOptPremium")?.classList.toggle("active", offer === "PREMIUM VIP"); document.getElementById("selectedPopularServiceTitle").textContent = offer; const rows = getOfferDurations(offer); document.getElementById("popularTableBody").innerHTML = rows.map((d) => `<tr><td>${d.label}</td><td style="color:var(--mint-bright);font-weight:800;">${d.price}</td><td><button type="button" class="pill-btn solid" onclick="orderFromPopularTable('${offer}',${d.months})">${t("orderBtn")}</button></td></tr>`).join(""); }
+    function orderFromPopularTable(offer, months) { const phone = normalizePhone(activeClientProfile?.phone || panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp); const price = panelData.offers?.[offer]?.[months]?.price || ""; const msg = encodeURIComponent(`Bonjour, je souhaite commander ${offer} (${months} mois - ${price}).`); window.open(`https://wa.me/${phone}?text=${msg}`, "_blank", "noopener"); }
+    function syncDurationOptionsForOffer(offerId, durId) { const offer = document.getElementById(offerId)?.value || "PRO 4K"; const sel = document.getElementById(durId); if (!sel) return; const rows = getOfferDurations(offer); sel.innerHTML = rows.map((d) => `<option value="${d.months}">${d.label} — ${d.price}</option>`).join(""); updateFormPriceHint(offerId, durId); }
+    function updateFormPriceHint(offerId, durId) { const offer = document.getElementById(offerId)?.value || "PRO 4K"; const months = Number(document.getElementById(durId)?.value || 1); const price = panelData.offers?.[offer]?.[months]?.price || "10€"; const label = panelData.offers?.[offer]?.[months]?.[currentLanguage] || `${months}m`; if (document.getElementById("formDetailOffer")) document.getElementById("formDetailOffer").textContent = offer; if (document.getElementById("formDetailDuration")) document.getElementById("formDetailDuration").textContent = label; if (document.getElementById("formDetailPrice")) document.getElementById("formDetailPrice").textContent = price; }
+    function sendSubscription(offerId, durId) { const offer = document.getElementById(offerId)?.value || "PRO 4K"; const months = Number(document.getElementById(durId)?.value || 1); orderFromPopularTable(offer, months); }
+    function setTestAppMode(mode) { testAppMode = mode; document.getElementById("modeWithAppBtn")?.classList.toggle("active", mode === "with_app"); document.getElementById("modeWithoutAppBtn")?.classList.toggle("active", mode === "without_app"); document.getElementById("testWithAppBox").style.display = mode === "with_app" ? "" : "none"; document.getElementById("testWithoutAppBox").style.display = mode === "without_app" ? "" : "none"; }
+    function sendTest() { const phone = normalizePhone(activeClientProfile?.phone || panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp); const appName = document.getElementById("testAppName")?.value.trim() || ""; const mac = document.getElementById("testMac")?.value.trim() || ""; const key = document.getElementById("testKey")?.value.trim() || ""; const msg = encodeURIComponent(testAppMode === "with_app" ? `Bonjour, TEST 24H: App=${appName}, MAC=${mac}, Key=${key}` : "Bonjour, je souhaite un TEST IPTV 24H sans application."); window.open(`https://wa.me/${phone}?text=${msg}`, "_blank", "noopener"); }
+    function renderResellerPanels() { const box = document.getElementById("resellerPanelsList"); if (!box) return; box.innerHTML = (panelData.resellerPanels || []).map((p) => `<div class="panel-mini-card"><div class="panel-mini-info"><div class="panel-mini-icon"><svg class="ico"><use href="#i-layers"></use></svg></div><div class="panel-mini-text"><span class="panel-mini-name">${escapeHtml(p.name)}</span><span class="panel-mini-sub">${escapeHtml(p.sub || "")}</span></div></div><a class="btn-lux-open" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">${t("openLinkBtn")}</a></div>`).join(""); }
+    function enterSingleService(id) { restoreMainWorkspace(id, 0); }
+    function returnToMainMenu(e) { if (e) e.preventDefault(); restoreMainWorkspace(null, 0); }
+    function returnToHomePage() { restoreMainWorkspace(null, 0); }
+    function openSupportModal() { document.getElementById("supportModal")?.classList.add("open"); }
+    function closeSupportModal() { document.getElementById("supportModal")?.classList.remove("open"); }
+    function sendSupport() { const txt = document.getElementById("problem")?.value.trim() || ""; if (!txt) { document.getElementById("problemError").style.display = "block"; return; } document.getElementById("problemError").style.display = "none"; const phone = normalizePhone(activeClientProfile?.phone || panelData.supportWhatsapp || DEFAULT_PANEL_DATA.supportWhatsapp); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(txt)}`, "_blank", "noopener"); closeSupportModal(); }
+    function openVendorsModal() { document.getElementById("vendorsModal")?.classList.add("open"); }
+    function closeVendorsModal() { document.getElementById("vendorsModal")?.classList.remove("open"); }
+    function sendVendorCredits() { const name = document.getElementById("vendorWorkerName")?.value.trim() || "Revendeur"; const panel = document.getElementById("vendorPanelName")?.value || "Eagle IPTV"; const credits = document.getElementById("vendorCreditsCount")?.value || "10"; const note = document.getElementById("vendorNote")?.value.trim() || ""; const phone = normalizePhone(activeClientProfile?.phone || panelData.vendorsWhatsapp || DEFAULT_PANEL_DATA.vendorsWhatsapp); const msg = encodeURIComponent(`Crédit Revendeur: ${name} | ${panel} | ${credits} | ${note}`); window.open(`https://wa.me/${phone}?text=${msg}`, "_blank", "noopener"); closeVendorsModal(); }
+    function handleModalBackdropClick(e) { if (e.target.classList.contains("data-modal-backdrop")) e.target.classList.remove("open"); }
+    function showToast(msg) { const wrap = document.getElementById("toast"); const txt = document.getElementById("toastMessage"); if (!wrap || !txt) return; txt.textContent = msg; wrap.classList.add("open"); clearTimeout(toastTimer); toastTimer = setTimeout(() => wrap.classList.remove("open"), 2800); }
+    function hideToast() { document.getElementById("toast")?.classList.remove("open"); }
+
+    function renderAppsSpotlight() { const stage = document.getElementById("appsSpotlightStage"); if (!stage) return; const apps = getCurrentAppsList(); if (!apps.length) return; if (activeAppIndex >= apps.length) activeAppIndex = 0; const app = apps[activeAppIndex]; const thumb = app.iconUrl ? `<img src="${escapeHtml(app.iconUrl)}" alt="${escapeHtml(getAppDisplayName(app))}">` : (app.svgIcon || TOTD_CUBE_SVG); stage.innerHTML = `<div class="app-spotlight-card"><div class="app-spotlight-thumb">${thumb}</div><div class="app-spotlight-body"><div class="app-spotlight-top"><span class="app-spotlight-name">${escapeHtml(getAppDisplayName(app))}</span><span class="app-spotlight-counter">${activeAppIndex + 1}/${apps.length}</span></div><div class="app-spotlight-meta">${escapeHtml(getAppCategory(app))} • v${escapeHtml(app.version)} • ${escapeHtml(app.size)}</div><div class="app-spotlight-badges"><span class="app-spotlight-code">APPS STORE</span><span class="app-spotlight-source">${escapeHtml(getAppDescription(app))}</span></div></div></div>`; }
+    function startAppsSpotlightAutoRotate() { clearInterval(appSwapTimer); appSwapTimer = setInterval(() => { const apps = getCurrentAppsList(); if (apps.length > 1) { activeAppIndex = (activeAppIndex + 1) % apps.length; renderAppsSpotlight(); } }, 3600); }
+
+    let selectedStoreCategory = "ALL";
+    function renderStoreCategories() { const bar = document.getElementById("storeCategoriesBar"); if (!bar) return; const apps = getCurrentAppsList(); const cats = ["ALL", ...new Set(apps.map((a) => getAppCategory(a)))]; bar.innerHTML = cats.map((c) => `<button type="button" class="store-chip ${selectedStoreCategory === c ? "active" : ""}" onclick="selectStoreCategory('${escapeHtml(c)}')">${c === "ALL" ? t("allCats") : escapeHtml(c)}</button>`).join(""); }
+    function selectStoreCategory(cat) { selectedStoreCategory = cat; renderStoreCategories(); renderStoreAppsGrid(); }
+
+    function renderStoreAppsGrid() {
+      const grid = document.getElementById("storeAppsGrid"); if (!grid) return;
+      const q = (document.getElementById("storeSearchInput")?.value || "").trim().toLowerCase();
+      const apps = getCurrentAppsList().filter((a) => {
+        const matchCat = selectedStoreCategory === "ALL" || getAppCategory(a) === selectedStoreCategory;
+        const matchQ = !q || getAppDisplayName(a).toLowerCase().includes(q) || getAppDescription(a).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      grid.innerHTML = apps.map((a) => {
+        const icon = a.iconUrl ? `<img src="${escapeHtml(a.iconUrl)}" alt="${escapeHtml(getAppDisplayName(a))}">` : (a.svgIcon || TOTD_CUBE_SVG);
+        return `<article class="store-card"><div class="store-card-top"><div class="store-app-icon">${icon}</div><div><div class="store-app-name" onclick="openAppDetailModal('${a.id}')">${escapeHtml(getAppDisplayName(a))}</div><div class="store-app-meta"><span>v${escapeHtml(a.version)}</span><span>•</span><span>${escapeHtml(a.size)}</span></div></div></div><p class="store-app-desc">${escapeHtml(getAppDescription(a))}</p><div class="store-card-footer"><button type="button" class="store-btn store-btn-primary store-btn-sm" onclick="openAppDetailModal('${a.id}', true)">${t("downloadBtn")}</button><button type="button" class="store-btn store-btn-outline store-btn-sm" onclick="openAppDetailModal('${a.id}')">${t("detailsBtn")}</button><div class="store-admin-actions"><button type="button" class="store-btn store-btn-soft store-btn-sm" onclick="openStoreForm('${a.id}')">${t("editBtn")}</button><button type="button" class="store-btn store-btn-danger store-btn-sm" onclick="deleteStoreApp('${a.id}')">${t("deleteBtn")}</button></div></div></article>`;
+      }).join("");
+    }
+
+    function openAppsStorePage(skipPush = false) {
+      prevViewBeforeStore = { serviceId: activeSingleServiceId, scrollY: window.scrollY || 0 };
+      document.getElementById("panelAdminPage")?.classList.remove("open");
+      const page = document.getElementById("appsStorePage");
+      if (page) { page.classList.remove("store-hidden"); page.classList.add("open"); }
+      document.getElementById("storeModeBadge")?.classList.toggle("store-hidden", !isPanelClientMode);
+      renderStoreCategories(); renderStoreAppsGrid();
+      if (!skipPush && !storeHistoryPushed) { history.pushState({ storePage: true }, "", location.href); storeHistoryPushed = true; }
+      enforceGateVisibility();
+    }
+
+    function closeAppsStorePage(e) {
+      if (e) e.preventDefault();
+      const page = document.getElementById("appsStorePage");
+      if (page) { page.classList.remove("open"); page.classList.add("store-hidden"); }
+      storeHistoryPushed = false;
+      if (isPanelClientMode && activeClientProfile?.allowBoardEdit === false) { openAppsStorePage(true); return; }
+      restoreMainWorkspace(prevViewBeforeStore.serviceId, prevViewBeforeStore.scrollY);
+    }
+
+    function openAppDetailModal(appId, showInstallBanner = false) {
+      const app = getCurrentAppsList().find((x) => x.id === appId); if (!app) return;
+      activeDetailAppId = app.id; selectedReviewRating = 5;
+      const shots = Array.isArray(app.screenshots) && app.screenshots.length ? app.screenshots : (app.iconUrl ? [app.iconUrl] : []);
+      const mainShot = shots[0] || app.iconUrl || "";
+      const reviews = getAppReviews(app.id);
+      const avg = reviews.length ? (reviews.reduce((s, r) => s + (Number(r.rating) || 5), 0) / reviews.length).toFixed(1) : "5.0";
+      document.getElementById("storeDetailTitle").textContent = getAppDisplayName(app);
+      document.getElementById("storeDetailBody").innerHTML = `
+        ${showInstallBanner ? `<div class="store-install-banner">${t("installBanner")}</div>` : ""}
+        <div style="font-size:12px;color:var(--text-sub);margin-bottom:8px;">${escapeHtml(getAppDescription(app))}</div>
+        ${mainShot ? `<div class="store-shot-preview-wrap"><img id="storeShotMainPreview" class="store-shot-preview" src="${escapeHtml(mainShot)}" alt=""></div>` : ""}
+        ${shots.length > 1 ? `<div class="store-shots-strip">${shots.map((s, i) => `<img class="store-shot-thumb ${i === 0 ? "active" : ""}" src="${escapeHtml(s)}" onclick="switchStoreShotPreview(this,'${escapeHtml(s)}')">`).join("")}</div>` : ""}
+        <div style="margin-top:12px;"><a class="store-btn store-btn-primary store-detail-install-btn" href="${escapeHtml(app.downloadUrl)}" target="_blank" rel="noopener noreferrer">${t("installBtn")} — v${escapeHtml(app.version)} (${escapeHtml(app.size)})</a></div>
+        <div class="lux-reviews-box">
+          <div class="lux-reviews-head"><h4 class="lux-reviews-title">${t("reviewsTitle")}</h4><span class="lux-rating-summary">★ ${avg} (${reviews.length})</span></div>
+          <form class="lux-review-form" onsubmit="submitAppReview(event,'${escapeHtml(app.id)}')">
+            <div class="lux-review-form-row"><input id="luxReviewAuthor" class="lux-review-input" type="text" placeholder="${t("reviewAuthorPh")}"><div class="lux-stars-picker" id="luxStarsPicker">${[1,2,3,4,5].map((n) => `<button type="button" class="lux-star-btn ${n <= selectedReviewRating ? "active" : ""}" onclick="setReviewRating(${n})">★</button>`).join("")}</div></div>
+            <textarea id="luxReviewText" class="lux-review-textarea" placeholder="${t("reviewTextPh")}"></textarea>
+            <button type="submit" class="store-btn store-btn-primary row-btn">${t("publishReviewBtn")}</button>
+          </form>
+          <div class="lux-reviews-list">${reviews.length ? reviews.map((r) => `<div class="lux-review-card"><div class="lux-review-top"><span class="lux-review-author">${escapeHtml(r.author)}</span><span class="lux-review-stars">${renderStarsString(r.rating)}</span></div><p class="lux-review-text">${escapeHtml(r.text)}</p><span class="lux-review-date">${escapeHtml(r.date)}</span></div>`).join("") : `<div class="lux-reviews-empty">${t("noReviewsYet")}</div>`}</div>
+        </div>`;
+      const modal = document.getElementById("storeDetailsModal");
+      modal.classList.remove("store-hidden"); modal.classList.add("open");
+      if (!storeDetailHistoryPushed) { history.pushState({ storeDetail: true }, "", location.href); storeDetailHistoryPushed = true; }
+    }
+
+    function switchStoreShotPreview(thumbEl, src) { const img = document.getElementById("storeShotMainPreview"); if (img) img.src = src; document.querySelectorAll(".store-shot-thumb").forEach((el) => el.classList.remove("active")); thumbEl?.classList.add("active"); }
+    function setReviewRating(n) { selectedReviewRating = n; document.querySelectorAll("#luxStarsPicker .lux-star-btn").forEach((btn, i) => btn.classList.toggle("active", i < n)); }
+    function submitAppReview(e, appId) { e.preventDefault(); const text = (document.getElementById("luxReviewText")?.value || "").trim(); if (!text) { showToast(t("reviewNeedText")); return; } const author = (document.getElementById("luxReviewAuthor")?.value || "").trim() || (currentLanguage === "ar" ? "مستخدم" : "Utilisateur"); const map = loadAllReviews(); const list = Array.isArray(map[appId]) ? map[appId] : []; list.unshift({ author, rating: selectedReviewRating, text, date: new Date().toLocaleDateString(currentLanguage === "ar" ? "ar-MA" : "fr-FR") }); map[appId] = list; saveAllReviews(map); openAppDetailModal(appId); showToast(t("reviewAddedToast")); }
+    function closeStoreDetailsModal() { const modal = document.getElementById("storeDetailsModal"); modal.classList.add("store-hidden"); modal.classList.remove("open"); activeDetailAppId = null; storeDetailHistoryPushed = false; }
+
+    function openStoreForm(appId) {
+      const apps = getCurrentAppsList(); const app = appId ? apps.find((x) => x.id === appId) : null;
+      document.getElementById("storeAppId").value = app?.id || ""; document.getElementById("storeAppName").value = app?.name || ""; document.getElementById("storeAppCategory").value = app?.category || "Divertissement & Sport"; document.getElementById("storeAppVersion").value = app?.version || "1.0.0"; document.getElementById("storeAppSize").value = app?.size || "45 MB"; document.getElementById("storeAppIconUrl").value = app?.iconUrl || ""; document.getElementById("storeAppScreenshots").value = Array.isArray(app?.screenshots) ? app.screenshots.join(", ") : ""; document.getElementById("storeAppUrl").value = app?.downloadUrl || ""; document.getElementById("storeAppDesc").value = app?.description || "";
+      document.getElementById("storeAppFormModal").classList.remove("store-hidden");
+    }
+
+    document.getElementById("storeAppForm").onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById("storeAppId").value || ("app-" + Date.now());
+      const name = document.getElementById("storeAppName").value.trim();
+      const shots = document.getElementById("storeAppScreenshots").value.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean);
+      const item = { id, name, frName: name, category: document.getElementById("storeAppCategory").value, arCategory: "ترفيه ورياضة", version: document.getElementById("storeAppVersion").value.trim() || "1.0.0", size: document.getElementById("storeAppSize").value.trim() || "45 MB", iconUrl: document.getElementById("storeAppIconUrl").value.trim(), screenshots: shots, svgIcon: TOTD_CUBE_SVG, downloadUrl: document.getElementById("storeAppUrl").value.trim(), description: document.getElementById("storeAppDesc").value.trim(), arDescription: document.getElementById("storeAppDesc").value.trim(), downloads: 0 };
+      const list = getCurrentAppsList(); const idx = list.findIndex((x) => x.id === id);
+      if (idx >= 0) list[idx] = { ...list[idx], ...item }; else list.unshift(item);
+      saveCurrentAppsList(list); document.getElementById("storeAppFormModal").classList.add("store-hidden");
+      renderStoreCategories(); renderStoreAppsGrid(); renderAppsSpotlight(); renderSpecialAppsList(); showToast(t("toastSaved"));
+    };
+
+    function deleteStoreApp(appId) { saveCurrentAppsList(getCurrentAppsList().filter((x) => x.id !== appId)); renderStoreCategories(); renderStoreAppsGrid(); renderAppsSpotlight(); renderSpecialAppsList(); showToast(t("toastSaved")); }
+    function openStoreTransferModal(mode = "export") { setStoreTransferMode(mode === "toggle" ? "export" : mode); document.getElementById("storeImportExportModal").classList.remove("store-hidden"); }
+    function setStoreTransferMode(mode) { storeTransferMode = mode === "import" ? "import" : "export"; const ta = document.getElementById("storeTransferTextarea"); if (storeTransferMode === "export" && ta) ta.value = JSON.stringify({ apps: getCurrentAppsList() }, null, 2); document.getElementById("storeTransferApplyBtn").style.display = storeTransferMode === "import" ? "" : "none"; }
+    async function copyStoreTransferJson() { const val = document.getElementById("storeTransferTextarea")?.value || ""; if (!val) return; try { await navigator.clipboard.writeText(val); } catch {} showToast("تم نسخ JSON."); }
+    function applyStoreTransferJson() { try { const parsed = JSON.parse(document.getElementById("storeTransferTextarea").value); const apps = Array.isArray(parsed) ? parsed : parsed.apps; if (!Array.isArray(apps)) return; saveCurrentAppsList(apps); document.getElementById("storeImportExportModal").classList.add("store-hidden"); renderStoreCategories(); renderStoreAppsGrid(); renderAppsSpotlight(); showToast(t("toastSaved")); } catch { showToast("JSON غير صالح."); } }
+
+    function updateClock() { const now = new Date(); const dEl = document.getElementById("liveClockDigits"); const dtEl = document.getElementById("liveClockDate"); if (dEl) dEl.textContent = now.toLocaleTimeString(currentLanguage === "ar" ? "ar-MA" : "fr-FR", { timeZone: PANEL_TIMEZONE, hour12: false }); if (dtEl) dtEl.textContent = now.toLocaleDateString(currentLanguage === "ar" ? "ar-MA" : "fr-FR", { timeZone: PANEL_TIMEZONE, day: "2-digit", month: "short" }); }
+    function changeLanguage() { currentLanguage = currentLanguage === "fr" ? "ar" : "fr"; applyLanguageTexts(); renderAllPanelSections(); }
+    function renderAllPanelSections() { renderServicesTicker(); renderAppsSpotlight(); renderSpecialAppsList(); selectSpecialPlan(selectedPopularPlan || "PRO 4K"); syncDurationOptionsForOffer("subOffer", "duration"); renderResellerPanels(); if (!document.getElementById("appsStorePage")?.classList.contains("store-hidden")) { renderStoreCategories(); renderStoreAppsGrid(); } }
+
+    document.querySelectorAll("[data-store-close]").forEach((btn) => btn.addEventListener("click", () => { const id = btn.getAttribute("data-store-close"); document.getElementById(id)?.classList.add("store-hidden"); document.getElementById(id)?.classList.remove("open"); }));
+    document.getElementById("storeSearchInput")?.addEventListener("input", renderStoreAppsGrid);
+    document.getElementById("btnStoreBackHome")?.addEventListener("click", () => { closeAppsStorePage(); restoreMainWorkspace(null, 0); });
+    document.getElementById("btnStoreAddApp")?.addEventListener("click", () => openStoreForm(null));
+    document.getElementById("btnStoreGenClientLink")?.addEventListener("click", () => { const slug = activeClientProfile?.slug || ""; const base = `${location.origin}${location.pathname}`; document.getElementById("storeGeneratedClientUrl").value = slug ? `${base}#c/${slug}/store` : `${base}#store`; document.getElementById("storeClientLinkModal").classList.remove("store-hidden"); });
+    document.getElementById("btnStoreCopyClientUrl")?.addEventListener("click", async () => { const v = document.getElementById("storeGeneratedClientUrl").value; if (!v) return; try { await navigator.clipboard.writeText(v); } catch {} showToast(t("toastCopiedLink")); });
+    document.getElementById("btnStoreLogout")?.addEventListener("click", logoutPanelAdmin);
+    window.addEventListener("popstate", () => { if (ignoreNextPopState) { ignoreNextPopState = false; return; } if (activeDetailAppId) { closeStoreDetailsModal(); return; } if (storeHistoryPushed) closeAppsStorePage(); });
+    window.addEventListener("hashchange", () => { detectPanelClientMode(); renderAllPanelSections(); });
+
+    (function init() {
+      hydrateSnapshotIfEmpty();
+      detectPanelClientMode();
+      applyLanguageTexts();
+      renderAllPanelSections();
+      startAppsSpotlightAutoRotate();
+      updateClock();
+      setInterval(updateClock, 1000);
+      enforceGateVisibility();
+    })();
   </script>
 </body></html>
