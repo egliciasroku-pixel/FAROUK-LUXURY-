@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAROUK LUXURY | Boutique &amp; IPTV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAROUK LUXURY | Boutique & IPTV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #07090d;
@@ -129,7 +130,7 @@
 
     .store-icon-slot { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(145deg, #161d29, #0c1017); display: grid; place-items: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease; }
     .store-icon-slot.sm { width: 40px; height: 40px; border-radius: 12px; }
-    .store-icon-slot.lg { width: 60px; height: 60px; border-radius: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(212, 175, 55, 0.28); }
+    .store-icon-slot.lg { width: 64px; height: 64px; border-radius: 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(212, 175, 55, 0.28); }
     .store-icon-slot.xl { width: 98px; height: 98px; border-radius: 26px; box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), 0 0 36px rgba(212, 175, 55, 0.22), inset 0 1px 0 rgba(245, 215, 127, 0.42); }
     .store-icon-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .store-icon-slot svg { width: 26px; height: 26px; display: block; }
@@ -231,10 +232,13 @@
     .showcase-chip-count { font-size: 11px; font-weight: 700; color: var(--gold-bright); margin-top: 2px; }
     .showcase-chip-desc { font-size: 11.5px; color: #cbd5e1; line-height: 1.45; }
 
-    .preview-banner { background: linear-gradient(135deg, rgba(245, 215, 127, 0.16), rgba(14, 24, 29, 0.96)); border-radius: 22px; padding: 15px 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(245, 215, 127, 0.3); }
-    .preview-brand-left { display: flex; align-items: center; gap: 12px; }
-    .preview-banner-text { font-size: 14px; font-weight: 800; color: var(--gold-bright); }
-    .preview-banner-sub { font-size: 11.5px; color: #cbd5e1; }
+    /* Organized client preview banner */
+    .preview-banner { background: linear-gradient(135deg, rgba(245, 215, 127, 0.16), rgba(14, 24, 29, 0.96)); border-radius: 22px; padding: 16px 20px; margin-bottom: 16px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(245, 215, 127, 0.3); }
+    .preview-brand-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 320px; }
+    .preview-meta-stack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .preview-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .preview-banner-text { font-size: 15px; font-weight: 800; color: var(--gold-bright); line-height: 1.2; }
+    .preview-banner-sub { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
 
     .vault-card-wrap { display: flex; justify-content: center; margin: 18px 0 8px; }
     .services-vault-card { width: 100%; max-width: 480px; cursor: pointer; background: radial-gradient(circle at 50% 0%, rgba(245, 215, 127, 0.25), transparent 65%), linear-gradient(145deg, rgba(20, 27, 40, 0.96), rgba(10, 20, 22, 0.96)); border-radius: 24px; padding: 24px 22px; display: flex; align-items: center; gap: 16px; text-align: start; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 215, 127, 0.35); }
@@ -245,12 +249,17 @@
     .vault-header-title { font-size: 14.5px; font-weight: 800; color: var(--gold-bright); display: inline-flex; align-items: center; gap: 10px; }
     .vault-header-title img { width: 28px; height: 28px; border-radius: 8px; object-fit: cover; }
 
-    .active-service-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: radial-gradient(circle at 12% 50%, rgba(245, 215, 127, 0.18), transparent 55%), linear-gradient(135deg, rgba(22, 29, 43, 0.96), rgba(11, 22, 25, 0.96)); border-radius: 24px; padding: 18px 20px; margin-bottom: 14px; box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(245, 215, 127, 0.3); }
-    .active-service-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .active-service-meta { display: flex; flex-direction: column; gap: 3px; }
-    .active-service-name { font-size: 19px; font-weight: 800; color: var(--gold-bright); line-height: 1.2; }
-    .active-service-sub { font-size: 12px; color: #cbd5e1; }
+    /* Organized client hero banner */
+    .active-service-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; background: radial-gradient(circle at 12% 50%, rgba(245, 215, 127, 0.18), transparent 55%), linear-gradient(135deg, rgba(22, 29, 43, 0.96), rgba(11, 22, 25, 0.96)); border-radius: 24px; padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow-luxury), inset 0 1px 0 rgba(245, 215, 127, 0.3); }
+    .active-service-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 360px; }
+    .active-service-meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .client-title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .active-service-name { font-size: 20px; font-weight: 800; color: var(--gold-bright); line-height: 1.2; }
+    .active-service-sub { font-size: 12.5px; color: #d8e1ee; line-height: 1.55; max-width: 62ch; }
     .active-service-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .client-phone-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(12, 22, 28, 0.94)); color: #f8fafc; font-size: 12.5px; font-weight: 800; direction: ltr; letter-spacing: 0.5px; text-decoration: none; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(37, 211, 102, 0.4); }
+    .client-phone-chip .wa-dot { width: 7px; height: 7px; border-radius: 50%; background: #25d366; box-shadow: 0 0 8px #25d366; flex-shrink: 0; }
 
     .store-switcher { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin-bottom: 16px; }
     .store-tab { background: var(--glass); color: var(--muted); padding: 10px 16px; border-radius: 15px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; }
@@ -361,7 +370,7 @@
   <section id="demoPickerOnlyScreen" class="demo-picker-only-screen hidden" aria-label="اختيار المتجر أو الخدمة">
     <div class="demo-picker-intro">
       <div class="demo-picker-brand">
-        <div class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"></div>
+        <div class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /></div>
         <h1 class="demo-picker-title latin-title">FAROUK LUXURY</h1>
       </div>
       <p class="demo-picker-desc">
@@ -388,7 +397,7 @@
   <!-- 0) Order Window -->
   <section id="orderGate" class="login-wrap hidden">
     <div class="login-card">
-      <div class="store-icon-slot" style="margin: 0 auto 12px;"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY Entry"></div>
+      <div class="store-icon-slot" style="margin: 0 auto 12px;"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY Entry" /></div>
       <h2>نافذة الطلب <span class="bi-sub">Fenêtre de Commande</span></h2>
       <p class="latin-title">FAROUK LUXURY • Activation Gmail</p>
       <div class="order-box">
@@ -398,7 +407,7 @@
       <div style="display:flex;flex-direction:column;gap:9px;">
         <button type="button" id="btnProceedToGmail" class="btn btn-primary" style="padding:11px;">تم التفعيل • المتابعة إلى بوابة Gmail</button>
       </div>
-      <div class="login-copy">© <span class="copy-year">2026</span> FAROUK LUXURY • جميع الحقوق محفوظة</div>
+      <div class="login-copy">&copy; <span class="copy-year">2026</span> FAROUK LUXURY • جميع الحقوق محفوظة</div>
     </div>
   </section>
 
@@ -408,61 +417,61 @@
       <div class="gate-icons-row">
         <div class="store-icon-slot" title="Gmail">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#4285F4" d="M2 6.5A2.5 2.5 0 0 1 4.5 4H6l6 4.7L18 4h1.5A2.5 2.5 0 0 1 22 6.5v11A2.5 2.5 0 0 1 19.5 20H18V9.8L12 14.5 6 9.8V20H4.5A2.5 2.5 0 0 1 2 17.5v-11z"></path>
-            <path fill="#34A853" d="M18 9.8V20h1.5a2.5 2.5 0 0 0 2.5-2.5v-11L18 9.8z"></path>
-            <path fill="#FBBC05" d="M2 6.5v11A2.5 2.5 0 0 0 4.5 20H6V9.8L2 6.5z"></path>
-            <path fill="#EA4335" d="M6 4l6 4.7L18 4H6z"></path>
+            <path fill="#4285F4" d="M2 6.5A2.5 2.5 0 0 1 4.5 4H6l6 4.7L18 4h1.5A2.5 2.5 0 0 1 22 6.5v11A2.5 2.5 0 0 1 19.5 20H18V9.8L12 14.5 6 9.8V20H4.5A2.5 2.5 0 0 1 2 17.5v-11z"/>
+            <path fill="#34A853" d="M18 9.8V20h1.5a2.5 2.5 0 0 0 2.5-2.5v-11L18 9.8z"/>
+            <path fill="#FBBC05" d="M2 6.5v11A2.5 2.5 0 0 0 4.5 20H6V9.8L2 6.5z"/>
+            <path fill="#EA4335" d="M6 4l6 4.7L18 4H6z"/>
           </svg>
         </div>
-        <div id="gateScopeBadge" class="scope-mini-badge"><span>الكل • Tout</span></div>
+        <div id="gateScopeBadge" class="scope-mini-badge hidden"></div>
       </div>
       <h2>بوابة التحقق عبر Gmail</h2>
       <p>البريد المفعّل فقط يدخل إلى المتجر المخصص له</p>
       <div id="loginError" class="error-msg hidden"></div>
 
-      <div id="gmailStage" class="hidden">
-        <div class="field"><label for="loginGmail">بريد Gmail المفعّل</label><input id="loginGmail" type="email" required="" autocomplete="email" placeholder="name@gmail.com"></div>
+      <div id="gmailStage">
+        <div class="field"><label for="loginGmail">بريد Gmail المفعّل</label><input id="loginGmail" type="email" required autocomplete="email" placeholder="name@gmail.com" /></div>
         <button type="button" id="btnVerifyGmail" class="btn btn-dark" style="width:100%;padding:11px;">تحقق من Gmail</button>
         <button type="button" id="btnBackToOrder" class="btn btn-outline" style="width:100%;padding:9px;margin-top:8px;">العودة لنافذة الطلب</button>
       </div>
 
-      <div id="credsStage" class="" style="padding-top:12px;">
-        <div class="gmail-verified-box"><span id="verifiedGmailLabel">egliciasroku@gmail.com (الكل • Tout)</span><button type="button" id="btnChangeGmail" class="btn btn-outline btn-sm">تغيير</button></div>
+      <div id="credsStage" class="hidden" style="padding-top:12px;">
+        <div class="gmail-verified-box"><span id="verifiedGmailLabel"></span><button type="button" id="btnChangeGmail" class="btn btn-outline btn-sm">تغيير</button></div>
         <div id="clientPortalDirectBox" class="hidden" style="margin-bottom:10px;">
           <button type="button" id="btnEnterClientPortal" class="btn btn-primary" style="width:100%;padding:12px;">دخول إلى متجري المخصص</button>
         </div>
         <div id="adminCredsFields">
-          <div class="field"><label for="loginUser">اسم المستخدم</label><input id="loginUser" type="text" autocomplete="username"></div>
-          <div class="field"><label for="loginPass">كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+          <div class="field"><label for="loginUser">اسم المستخدم</label><input id="loginUser" type="text" autocomplete="username" /></div>
+          <div class="field"><label for="loginPass">كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password" /></div>
           <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">دخول إلى الإدارة</button>
         </div>
       </div>
-      <div class="login-copy">© <span class="copy-year">2026</span> FAROUK LUXURY • جميع الحقوق محفوظة</div>
+      <div class="login-copy">&copy; <span class="copy-year">2026</span> FAROUK LUXURY • جميع الحقوق محفوظة</div>
     </form>
   </section>
 
   <!-- 2) Store Shell -->
-  <div id="storeShell" class="">
+  <div id="storeShell" class="hidden">
     <header class="topbar" id="mainTopbar">
       <div class="topbar-inner">
         <a href="#top" class="brand">
-          <div id="headerStoreIcon" class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"></div>
+          <div id="headerStoreIcon" class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /></div>
           <div><span id="brandTitle" class="brand-title latin-title">FAROUK LUXURY</span><span id="brandSub" class="brand-sub">خدمات FAROUK LUXURY</span></div>
         </a>
 
-        <div class="search-box" id="searchBoxWrap"><input id="searchInput" type="search" placeholder="ابحث • Rechercher..."></div>
+        <div class="search-box hidden" id="searchBoxWrap"><input id="searchInput" type="search" placeholder="ابحث • Rechercher..." /></div>
 
         <div id="clientPreviewBar" class="admin-actions header-actions-card hidden">
           <button type="button" class="btn btn-outline row-btn hidden" id="btnNavBack">← رجوع • Retour</button>
           <button type="button" class="btn btn-link-luxury row-btn hidden" id="btnCopyBuyerCatalog">رابط الزبناء</button>
-          <button type="button" class="btn btn-emerald row-btn hidden" id="btnExportClientWa"><span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span><span>تصدير للوتساب</span></button>
-          <button type="button" class="btn btn-primary row-btn hidden" id="btnOpenCart" title="Panier" aria-label="Panier"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span class="cart-pill-count" id="cartCountBadge">2</span></button>
-          <a class="btn btn-wa row-btn" id="btnTopOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20demander%20des%20informations%20sur%20PLAY%20STORE." target="_blank" rel="noopener"><span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span><span>طلب عبر واتساب</span></a>
+          <button type="button" class="btn btn-emerald row-btn hidden" id="btnExportClientWa"><span class="wa-slot"></span><span>تصدير للوتساب</span></button>
+          <button type="button" class="btn btn-primary row-btn hidden" id="btnOpenCart" title="Panier" aria-label="Panier"><span class="cart-ico-slot"></span><span class="cart-pill-count" id="cartCountBadge">0</span></button>
+          <a class="btn btn-wa row-btn" id="btnTopOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20commander." target="_blank" rel="noopener"><span class="wa-slot"></span><span>طلب عبر واتساب</span></a>
           <button type="button" class="btn btn-danger btn-sm hidden" id="btnClientPortalLogout">خروج</button>
         </div>
 
-        <div id="adminToolbar" class="admin-actions header-actions-card">
-          <button type="button" class="btn btn-primary btn-sm" id="btnAddItem">+ إضافة</button>
+        <div id="adminToolbar" class="admin-actions header-actions-card hidden">
+          <button type="button" class="btn btn-primary btn-sm hidden" id="btnAddItem">+ إضافة</button>
           <button type="button" class="btn btn-link-luxury btn-sm" id="btnGenArtisansLink">✦ رابط الحرفيين</button>
           <button type="button" class="btn btn-link-luxury btn-sm" id="btnGenBannerLink">✦ رابط الإشهار</button>
           <button type="button" class="btn btn-link-luxury btn-sm" id="btnGenClientLink">✦ رابط العميل</button>
@@ -477,20 +486,26 @@
     <main class="container">
       <section class="platform-crown-bar" id="platformCrownBar">
         <div class="platform-crown-brand">
-          <div class="store-icon-slot lg"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"></div>
+          <div class="store-icon-slot lg"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /></div>
           <div>
             <div class="platform-crown-title latin-title">FAROUK LUXURY</div>
-            <div class="brand-meta-row" id="platformCrownMeta"><span class="meta-info-pill">المدير: egliciasroku@gmail.com</span><a class="wa-number-pill" href="https://wa.me/212630473498" target="_blank" rel="noopener"><span class="wa-number-dot"></span><span>+212 630 473 498</span></a></div>
+            <div class="brand-meta-row" id="platformCrownMeta">
+              <span class="meta-info-pill">منصة متكاملة للتطبيقات والمنتجات وIPTV</span>
+              <a class="wa-number-pill" href="https://wa.me/212630473498" target="_blank" rel="noopener">
+                <span class="wa-number-dot"></span>
+                <span>+212 630 473 498</span>
+              </a>
+            </div>
           </div>
         </div>
-        <div class="platform-crown-pills"><span class="crown-pill" id="crownModeBadge">ADMIN PORTAL</span></div>
+        <div class="platform-crown-pills"><span class="crown-pill" id="crownModeBadge">BANNER PORTAL</span></div>
       </section>
 
       <!-- Luxury Banner-Only Animated Showcase -->
       <section class="luxury-banner-stage hidden" id="luxuryBannerStage" aria-label="بانر التفعيلات والمتاجر والاشتراكات">
         <div class="banner-header-mini">
           <div class="banner-brand-lockup">
-            <div class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"></div>
+            <div class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /></div>
             <div>
               <div class="banner-brand-name latin-title">FAROUK LUXURY</div>
               <div class="brand-meta-row" id="bannerWaSub"></div>
@@ -508,30 +523,36 @@
         </div>
       </section>
 
-      <section class="platform-showcase-banner" id="platformShowcaseBanner" aria-label="كل ما في المنصة"><button type="button" class="showcase-chip active" data-banner-key="apps"><div class="showcase-chip-top"><div class="store-icon-slot sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.7L14.4 13.5 3.6 21.3c-.4-.3-.6-.8-.6-1.4V4.1c0-.6.2-1.1.6-1.4z"></path><path fill="#34A853" d="M14.4 13.5l3.5-3.5L6.2 2.4c-.9-.5-1.9-.3-2.6.3l10.8 10.8z"></path><path fill="#FBBC05" d="M17.9 10l-3.5 3.5 3.5 3.5 3.2-1.8c1-.6 1-2 0-2.6L17.9 10z"></path><path fill="#EA4335" d="M14.4 13.5L3.6 21.3c.7.7 1.7.9 2.6.3l11.7-6.6-3.5-1.5z"></path></svg></div><div><div class="showcase-chip-title">PLAY STORE</div><div class="showcase-chip-count">2 تطبيق</div></div></div><p class="showcase-chip-desc">تطبيقات أصلية وموثوقة مع روابط تحميل مباشرة.</p></button><button type="button" class="showcase-chip " data-banner-key="products"><div class="showcase-chip-top"><div class="store-icon-slot sm"><img src="https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg" alt="المنتجات"></div><div><div class="showcase-chip-title">متجر المنتجات</div><div class="showcase-chip-count">2 منتج</div></div></div><p class="showcase-chip-desc">أجهزة بث 4K وإكسسوارات وطلب فوري عبر واتساب.</p></button><button type="button" class="showcase-chip " data-banner-key="iptv"><div class="showcase-chip-top"><div class="store-icon-slot sm"><img src="https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp" alt="IPTV"></div><div><div class="showcase-chip-title">تفعيلات IPTV</div><div class="showcase-chip-count">2 باقة</div></div></div><p class="showcase-chip-desc">اشتراكات بث مباشر 4K ومكتبات ترفيهية مستقرة.</p></button><button type="button" class="showcase-chip " data-banner-key="artisans"><div class="showcase-chip-top"><div class="store-icon-slot sm"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke="#f5d77f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><div class="showcase-chip-title">الحرفيون والمهنيون</div><div class="showcase-chip-count">0 محترف مفعّل</div></div></div><p class="showcase-chip-desc">تواصل مباشر مع الحرفيين والمهنيين المفعّلين.</p></button><button type="button" class="showcase-chip " data-banner-key="studio"><div class="showcase-chip-top"><div class="store-icon-slot sm"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5" stroke="#f5d77f" stroke-width="2"></rect><path d="M8 20h8M12 18v2M7.5 11l2.5 2.5L13 10l3.5 3.5" stroke="#14b885" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div><div class="showcase-chip-title">صناعة التطبيقات والويب</div><div class="showcase-chip-count">3 مشروع • Admin</div></div></div><p class="showcase-chip-desc">خدمة خاصة بك كأدمن فقط.</p></button></section>
+      <section class="platform-showcase-banner" id="platformShowcaseBanner" aria-label="كل ما في المنصة"></section>
 
       <div id="previewBanner" class="preview-banner hidden">
         <div class="preview-brand-left">
-          <div class="store-icon-slot sm" id="previewBrandIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.7L14.4 13.5 3.6 21.3c-.4-.3-.6-.8-.6-1.4V4.1c0-.6.2-1.1.6-1.4z"></path><path fill="#34A853" d="M14.4 13.5l3.5-3.5L6.2 2.4c-.9-.5-1.9-.3-2.6.3l10.8 10.8z"></path><path fill="#FBBC05" d="M17.9 10l-3.5 3.5 3.5 3.5 3.2-1.8c1-.6 1-2 0-2.6L17.9 10z"></path><path fill="#EA4335" d="M14.4 13.5L3.6 21.3c.7.7 1.7.9 2.6.3l11.7-6.6-3.5-1.5z"></path></svg></div>
-          <div><div class="preview-banner-text" id="previewBannerTitle">FAROUK LUXURY • الكل • Tout</div><div class="preview-banner-sub" id="previewBannerSub">تصفح الكتالوج واطلب مباشرة عبر واتساب • +212 630 473 498</div></div>
+          <div class="store-icon-slot lg" id="previewBrandIcon"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /></div>
+          <div class="preview-meta-stack">
+            <div class="preview-meta-line">
+              <div class="preview-banner-text" id="previewBannerTitle">FAROUK LUXURY • كتالوج العميل</div>
+              <span id="previewPhoneSlot"></span>
+            </div>
+            <div class="preview-banner-sub" id="previewBannerSub">تصفح الكتالوج الخاص بك واطلب مباشرة عبر واتساب</div>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-outline row-btn hidden" id="btnBannerBack">← رجوع للبانر</button>
-          <button type="button" class="btn btn-primary row-btn hidden" id="btnBannerOpenCart" title="Panier" aria-label="Panier"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span class="cart-pill-count" id="bannerCartCount">2</span></button>
-          <a class="btn btn-wa row-btn" id="btnBannerOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20demander%20des%20informations%20sur%20PLAY%20STORE." target="_blank" rel="noopener"><span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span><span>واتساب للطلب</span></a>
+          <button type="button" class="btn btn-primary row-btn hidden" id="btnBannerOpenCart" title="Panier" aria-label="Panier"><span class="cart-ico-slot"></span><span class="cart-pill-count" id="bannerCartCount">0</span></button>
+          <a class="btn btn-wa row-btn" id="btnBannerOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20commander%20depuis%20le%20catalogue." target="_blank" rel="noopener"><span class="wa-slot"></span><span>واتساب للطلب</span></a>
         </div>
       </div>
 
-      <div id="vaultCardWrap" class="vault-card-wrap hidden">
+      <div id="vaultCardWrap" class="vault-card-wrap">
         <button type="button" id="btnOpenServicesVault" class="services-vault-card">
-          <div class="store-icon-slot"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="خدمات FAROUK LUXURY"></div>
+          <div class="store-icon-slot"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="خدمات FAROUK LUXURY" /></div>
           <div><div class="services-vault-title">خدمات <span class="latin-title">FAROUK LUXURY</span></div><div class="services-vault-sub">اضغط هنا لعرض المتاجر والخدمات</div></div>
         </button>
       </div>
 
-      <div id="revealedVault" class="">
+      <div id="revealedVault" class="hidden">
         <div class="vault-header-bar">
-          <div class="vault-header-title"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"><span>خدمات <span class="latin-title">FAROUK LUXURY</span></span></div>
+          <div class="vault-header-title"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY" /><span>خدمات <span class="latin-title">FAROUK LUXURY</span></span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" id="btnVaultBackToCatalog" class="btn btn-soft btn-sm hidden">← الكتالوج الشامل</button>
             <button type="button" id="btnHideServicesVault" class="btn btn-outline btn-sm">رجوع • Retour</button>
@@ -543,47 +564,48 @@
           <button type="button" class="store-tab" data-store="products">2. متجر المنتجات</button>
           <button type="button" class="store-tab" data-store="iptv">3. تفعيلات IPTV</button>
           <button type="button" class="store-tab" data-store="artisans">5. الحرفيون والمهنيون</button>
-          <button type="button" class="store-tab" data-store="studio" id="btnStudioTab">6. صناعة التطبيقات والويب</button>
+          <button type="button" class="store-tab hidden" data-store="studio" id="btnStudioTab">6. صناعة التطبيقات والويب</button>
           <button type="button" class="store-tab" data-store="clients" id="btnClientsTab">4. العملاء</button>
         </div>
 
         <section id="activeServiceBanner" class="active-service-banner">
           <div class="active-service-left">
-            <div id="activeStoreIcon" class="store-icon-slot lg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.7L14.4 13.5 3.6 21.3c-.4-.3-.6-.8-.6-1.4V4.1c0-.6.2-1.1.6-1.4z"></path><path fill="#34A853" d="M14.4 13.5l3.5-3.5L6.2 2.4c-.9-.5-1.9-.3-2.6.3l10.8 10.8z"></path><path fill="#FBBC05" d="M17.9 10l-3.5 3.5 3.5 3.5 3.2-1.8c1-.6 1-2 0-2.6L17.9 10z"></path><path fill="#EA4335" d="M14.4 13.5L3.6 21.3c.7.7 1.7.9 2.6.3l11.7-6.6-3.5-1.5z"></path></svg></div>
+            <div id="activeStoreIcon" class="store-icon-slot lg"></div>
             <div class="active-service-meta">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span id="activeStoreName" class="active-service-name latin-title">PLAY STORE</span>
-                <span id="activeStoreBadge" class="badge">FAROUK LUXURY • PLAY STORE • APPLICATIONS</span>
+              <div class="client-title-row" id="clientTitleRow">
+                <span id="activeStoreName" class="active-service-name">PLAY STORE</span>
+                <span id="activeStoreBadge" class="badge">PLAY STORE • APPLICATIONS</span>
+                <span id="clientPhoneSlot"></span>
               </div>
-              <div id="activeStoreSub" class="active-service-sub">طلب مباشر عبر واتساب • +212 630 473 498</div>
+              <div id="activeStoreSub" class="active-service-sub">تطبيقات أصلية وموثوقة</div>
             </div>
           </div>
-          <div id="activeServiceActions" class="active-service-actions"><button type="button" class="btn btn-primary btn-sm" id="btnBannerAdd">+ إضافة في PLAY STORE</button></div>
+          <div id="activeServiceActions" class="active-service-actions"></div>
         </section>
 
         <div id="catalogView">
-          <div class="categories" id="categoriesBar"><button type="button" class="chip active" data-c="الكل • Tout">الكل • Tout</button><button type="button" class="chip " data-c="ترفيه ورياضة • Sport">ترفيه ورياضة • Sport</button><button type="button" class="chip " data-c="تواصل • Social">تواصل • Social</button></div>
-          <div class="grid" id="itemsGrid"><article class="card "><div class="card-top"><div class="app-icon"><img src="https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp" alt="apps"></div><div><div class="app-name">TOD PLAYER</div><div class="app-meta"><span>ترفيه ورياضة • Sport</span></div><div class="badges-row"></div></div></div><p class="app-desc">مشغل TOD الرسمي • Lecteur officiel TOD</p><div class="card-footer"><a class="btn btn-primary btn-sm" href="https://www.tod.tv/" target="_blank" rel="noopener">تحميل</a><button type="button" class="btn btn-soft btn-sm" data-edit="tod-player">تعديل</button><button type="button" class="btn btn-danger btn-sm" data-del="tod-player">حذف</button></div></article><article class="card "><div class="card-top"><div class="app-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.7L14.4 13.5 3.6 21.3c-.4-.3-.6-.8-.6-1.4V4.1c0-.6.2-1.1.6-1.4z"></path><path fill="#34A853" d="M14.4 13.5l3.5-3.5L6.2 2.4c-.9-.5-1.9-.3-2.6.3l10.8 10.8z"></path><path fill="#FBBC05" d="M17.9 10l-3.5 3.5 3.5 3.5 3.2-1.8c1-.6 1-2 0-2.6L17.9 10z"></path><path fill="#EA4335" d="M14.4 13.5L3.6 21.3c.7.7 1.7.9 2.6.3l11.7-6.6-3.5-1.5z"></path></svg></div><div><div class="app-name">WhatsApp Messenger</div><div class="app-meta"><span>تواصل • Social</span></div><div class="badges-row"></div></div></div><p class="app-desc">مراسلة سريعة وآمنة • Messagerie sécurisée</p><div class="card-footer"><a class="btn btn-primary btn-sm" href="https://www.whatsapp.com/android" target="_blank" rel="noopener">تحميل</a><button type="button" class="btn btn-soft btn-sm" data-edit="whatsapp">تعديل</button><button type="button" class="btn btn-danger btn-sm" data-del="whatsapp">حذف</button></div></article></div>
+          <div class="categories" id="categoriesBar"></div>
+          <div class="grid" id="itemsGrid"></div>
         </div>
       </div>
     </main>
 
     <footer class="store-footer">
-      <strong class="latin-title">FAROUK LUXURY</strong><span>•</span><span>© <span class="copy-year">2026</span> جميع الحقوق محفوظة</span><span>•</span><span>Tous droits réservés</span>
+      <strong class="latin-title">FAROUK LUXURY</strong><span>•</span><span>&copy; <span class="copy-year">2026</span> جميع الحقوق محفوظة</span><span>•</span><span>Tous droits réservés</span>
     </footer>
   </div>
 
   <!-- Modals -->
-  <div id="artisansLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط المهنيين والحرفيين المفعّلين</h3><button type="button" class="close-btn" data-close="artisansLinkModal">×</button></div><div class="field"><label for="generatedArtisansUrl">URL Artisans &amp; Pros</label><input id="generatedArtisansUrl" type="text" readonly=""></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenArtisansPreviewLink" target="_blank" rel="noopener">فتح الرابط</a><button type="button" class="btn btn-primary row-btn" id="btnCopyArtisansUrl">نسخ</button></div></div></div>
-  <div id="bannerLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط الإشهار النظيف</h3><button type="button" class="close-btn" data-close="bannerLinkModal">×</button></div><div class="field"><label for="generatedBannerUrl">URL Promo Banner</label><input id="generatedBannerUrl" type="text" readonly=""></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenBannerPreviewLink" target="_blank" rel="noopener">فتح الرابط</a><button type="button" class="btn btn-primary row-btn" id="btnCopyBannerUrl">نسخ</button></div></div></div>
+  <div id="artisansLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط المهنيين والحرفيين المفعّلين</h3><button type="button" class="close-btn" data-close="artisansLinkModal">&times;</button></div><div class="field"><label for="generatedArtisansUrl">URL Artisans & Pros</label><input id="generatedArtisansUrl" type="text" readonly /></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenArtisansPreviewLink" target="_blank" rel="noopener">فتح الرابط</a><button type="button" class="btn btn-primary row-btn" id="btnCopyArtisansUrl">نسخ</button></div></div></div>
+  <div id="bannerLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط الإشهار النظيف</h3><button type="button" class="close-btn" data-close="bannerLinkModal">&times;</button></div><div class="field"><label for="generatedBannerUrl">URL Promo Banner</label><input id="generatedBannerUrl" type="text" readonly /></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenBannerPreviewLink" target="_blank" rel="noopener">فتح الرابط</a><button type="button" class="btn btn-primary row-btn" id="btnCopyBannerUrl">نسخ</button></div></div></div>
 
   <div id="clientsToolsModal" class="modal-backdrop hidden">
     <div class="modal wide">
-      <div class="modal-header"><h3>إدارة العملاء والتفعيل</h3><button type="button" class="close-btn" data-close="clientsToolsModal">×</button></div>
+      <div class="modal-header"><h3>إدارة العملاء والتفعيل</h3><button type="button" class="close-btn" data-close="clientsToolsModal">&times;</button></div>
       <section class="modal-section">
         <h4><span>تفعيل العملاء وتوليد رابط الكتالوج</span><span style="font-size:11px;color:var(--muted);" id="activatedCountLabel"></span></h4>
         <form id="activateGmailForm" class="activation-form">
-          <input id="clientGmailInput" type="email" required="" placeholder="client@gmail.com">
+          <input id="clientGmailInput" type="email" required placeholder="client@gmail.com" />
           <select id="clientStoreScope">
             <option value="products">2. متجر المنتجات</option>
             <option value="iptv">3. تفعيلات IPTV</option>
@@ -591,9 +613,9 @@
             <option value="artisans">5. الحرفيون والمهنيون</option>
             <option value="all">الكل (إدارة شاملة)</option>
           </select>
-          <input id="clientServiceInput" type="text" placeholder="اسم الخدمة">
-          <input id="clientLogoInput" type="url" placeholder="رابط اللوغو (اختياري)">
-          <input id="clientWhatsappInput" type="tel" placeholder="واتساب (212630473498)">
+          <input id="clientServiceInput" type="text" placeholder="اسم الخدمة" />
+          <input id="clientLogoInput" type="url" placeholder="رابط اللوغو (اختياري)" />
+          <input id="clientWhatsappInput" type="tel" placeholder="واتساب (212630473498)" />
           <button type="submit" class="btn btn-emerald row-btn">تفعيل</button>
         </form>
         <div class="activation-list" id="activatedGmailsList"></div>
@@ -620,14 +642,14 @@
     </div>
   </div>
 
-  <div id="cartModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3><span class="cart-ico-slot lg"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span>Panier</span></h3><button type="button" class="close-btn" data-close="cartModal">×</button></div><div id="cartItemsList"></div><div class="invoice-paper" style="margin-top:10px;"><div class="invoice-row invoice-total"><span>الإجمالي</span><span id="cartTotalLabel">0 MAD</span></div></div><div class="modal-footer"><button type="button" class="btn btn-danger row-btn" id="btnClearCart">إفراغ</button><button type="button" class="btn btn-wa row-btn" id="btnSendCartWa"><span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span><span>إرسال الطلب في الوتساب</span></button></div></div></div>
-  <div id="itemFormModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="itemFormTitle">إضافة</h3><button type="button" class="close-btn" data-close="itemFormModal">×</button></div><form id="itemForm"><input type="hidden" id="itemId"><div class="field"><label for="itemName">الاسم</label><input id="itemName" type="text" required=""></div><div class="field" id="serviceField"><label for="itemService">الخدمة</label><input id="itemService" type="text"></div><div class="field"><label for="itemCategory">الفئة</label><select id="itemCategory"></select></div><div class="field" id="priceField"><label for="itemPrice">السعر (MAD)</label><input id="itemPrice" type="number" min="0" value="200"></div><div class="field" id="stockField"><label for="itemStock">الكمية</label><input id="itemStock" type="number" min="0" value="10"></div><div class="field" id="durationField"><label for="itemDuration">المدة</label><input id="itemDuration" type="text" value="12 Months • 12 Mois"></div><div class="field" id="whatsappField"><label for="itemWhatsapp">واتساب</label><input id="itemWhatsapp" type="tel"></div><div class="field" id="metaField"><label for="itemMeta">الإصدار</label><input id="itemMeta" type="text" value="v1.0.0"></div><div class="field"><label for="itemIconUrl">اللوغو</label><input id="itemIconUrl" type="url"></div><div class="field" id="urlField"><label for="itemUrl">الرابط</label><input id="itemUrl" type="url"></div><div class="field"><label for="itemDesc">الوصف</label><textarea id="itemDesc" rows="2" required=""></textarea></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="itemFormModal">إلغاء</button><button type="submit" class="btn btn-primary row-btn">حفظ</button></div></form></div></div>
-  <div id="clientFormModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>إضافة عميل</h3><button type="button" class="close-btn" data-close="clientFormModal">×</button></div><form id="clientForm"><div class="field"><label for="newClientName">الاسم</label><input id="newClientName" type="text" required=""></div><div class="field"><label for="newClientContact">التواصل</label><input id="newClientContact" type="text" required=""></div><div class="field"><label for="newClientSection">القسم</label><select id="newClientSection"><option value="artisans">الحرفيون والمهنيون</option><option value="products">متجر المنتجات</option><option value="iptv">تفعيلات IPTV</option><option value="apps">PLAY STORE</option></select></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="clientFormModal">إلغاء</button><button type="submit" class="btn btn-primary row-btn">حفظ</button></div></form></div></div>
-  <div id="checkoutModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="checkoutTitle">إصدار فاتورة</h3><button type="button" class="close-btn" data-close="checkoutModal">×</button></div><form id="checkoutForm"><input type="hidden" id="checkoutKind"><input type="hidden" id="checkoutItemId"><div class="field"><label for="clientName">العميل</label><input id="clientName" type="text" required=""></div><div class="field"><label for="clientContact">التواصل</label><input id="clientContact" type="text" required=""></div><div class="field"><label for="checkoutItemLabel">العنصر</label><input id="checkoutItemLabel" type="text" required=""></div><div class="field"><label for="checkoutQty">الكمية</label><input id="checkoutQty" type="number" min="1" value="1" required=""></div><div class="field"><label for="checkoutUnitPrice">السعر</label><input id="checkoutUnitPrice" type="number" min="0" value="150" required=""></div><div class="field"><label for="checkoutCode">كود / MAC</label><input id="checkoutCode" type="text"></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="checkoutModal">إلغاء</button><button type="submit" class="btn btn-emerald row-btn">حفظ</button></div></form></div></div>
-  <div id="invoiceModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>فاتورة رسمية</h3><button type="button" class="close-btn" data-close="invoiceModal">×</button></div><div id="invoicePrintArea" class="invoice-paper"></div><div class="modal-footer"><button type="button" class="btn btn-wa row-btn" id="btnShareInvoiceWa"><span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span><span>واتساب</span></button><button type="button" class="btn btn-primary row-btn" onclick="window.print()">طباعة</button></div></div></div>
-  <div id="invoicesArchiveModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="invoicesArchiveTitle">سجل الفواتير</h3><button type="button" class="close-btn" data-close="invoicesArchiveModal">×</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>العميل</th><th>العنصر</th><th>الكمية</th><th>المبلغ</th><th>عرض</th></tr></thead><tbody id="archiveInvoicesBody"></tbody></table></div></div></div>
-  <div id="clientLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط العميل</h3><button type="button" class="close-btn" data-close="clientLinkModal">×</button></div><div class="field"><label for="generatedClientUrl">URL Client</label><input id="generatedClientUrl" type="text" readonly=""></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenClientPreviewLink" target="_blank" rel="noopener">معاينة</a><button type="button" class="btn btn-primary row-btn" id="btnCopyClientUrl">نسخ</button></div></div></div>
-  <div id="passModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>تغيير كلمة المرور</h3><button type="button" class="close-btn" data-close="passModal">×</button></div><form id="passForm"><div class="field"><label for="newPass">كلمة المرور الجديدة</label><input id="newPass" type="password" required="" minlength="4"></div><div class="modal-footer"><button type="submit" class="btn btn-primary row-btn">تحديث</button></div></form></div></div>
+  <div id="cartModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3><span class="cart-ico-slot lg"></span><span>Panier</span></h3><button type="button" class="close-btn" data-close="cartModal">&times;</button></div><div id="cartItemsList"></div><div class="invoice-paper" style="margin-top:10px;"><div class="invoice-row invoice-total"><span>الإجمالي</span><span id="cartTotalLabel">0 MAD</span></div></div><div class="modal-footer"><button type="button" class="btn btn-danger row-btn" id="btnClearCart">إفراغ</button><button type="button" class="btn btn-wa row-btn" id="btnSendCartWa"><span class="wa-slot"></span><span>إرسال الطلب في الوتساب</span></button></div></div></div>
+  <div id="itemFormModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="itemFormTitle">إضافة</h3><button type="button" class="close-btn" data-close="itemFormModal">&times;</button></div><form id="itemForm"><input type="hidden" id="itemId" /><div class="field"><label for="itemName">الاسم</label><input id="itemName" type="text" required /></div><div class="field" id="serviceField"><label for="itemService">الخدمة</label><input id="itemService" type="text" /></div><div class="field"><label for="itemCategory">الفئة</label><select id="itemCategory"></select></div><div class="field" id="priceField"><label for="itemPrice">السعر (MAD)</label><input id="itemPrice" type="number" min="0" value="200" /></div><div class="field" id="stockField"><label for="itemStock">الكمية</label><input id="itemStock" type="number" min="0" value="10" /></div><div class="field" id="durationField"><label for="itemDuration">المدة</label><input id="itemDuration" type="text" value="12 Months • 12 Mois" /></div><div class="field" id="whatsappField"><label for="itemWhatsapp">واتساب</label><input id="itemWhatsapp" type="tel" /></div><div class="field" id="metaField"><label for="itemMeta">الإصدار</label><input id="itemMeta" type="text" value="v1.0.0" /></div><div class="field"><label for="itemIconUrl">اللوغو</label><input id="itemIconUrl" type="url" /></div><div class="field" id="urlField"><label for="itemUrl">الرابط</label><input id="itemUrl" type="url" /></div><div class="field"><label for="itemDesc">الوصف</label><textarea id="itemDesc" rows="2" required></textarea></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="itemFormModal">إلغاء</button><button type="submit" class="btn btn-primary row-btn">حفظ</button></div></form></div></div>
+  <div id="clientFormModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>إضافة عميل</h3><button type="button" class="close-btn" data-close="clientFormModal">&times;</button></div><form id="clientForm"><div class="field"><label for="newClientName">الاسم</label><input id="newClientName" type="text" required /></div><div class="field"><label for="newClientContact">التواصل</label><input id="newClientContact" type="text" required /></div><div class="field"><label for="newClientSection">القسم</label><select id="newClientSection"><option value="artisans">الحرفيون والمهنيون</option><option value="products">متجر المنتجات</option><option value="iptv">تفعيلات IPTV</option><option value="apps">PLAY STORE</option></select></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="clientFormModal">إلغاء</button><button type="submit" class="btn btn-primary row-btn">حفظ</button></div></form></div></div>
+  <div id="checkoutModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="checkoutTitle">إصدار فاتورة</h3><button type="button" class="close-btn" data-close="checkoutModal">&times;</button></div><form id="checkoutForm"><input type="hidden" id="checkoutKind" /><input type="hidden" id="checkoutItemId" /><div class="field"><label for="clientName">العميل</label><input id="clientName" type="text" required /></div><div class="field"><label for="clientContact">التواصل</label><input id="clientContact" type="text" required /></div><div class="field"><label for="checkoutItemLabel">العنصر</label><input id="checkoutItemLabel" type="text" required /></div><div class="field"><label for="checkoutQty">الكمية</label><input id="checkoutQty" type="number" min="1" value="1" required /></div><div class="field"><label for="checkoutUnitPrice">السعر</label><input id="checkoutUnitPrice" type="number" min="0" value="150" required /></div><div class="field"><label for="checkoutCode">كود / MAC</label><input id="checkoutCode" type="text" /></div><div class="modal-footer"><button type="button" class="btn btn-outline row-btn" data-close="checkoutModal">إلغاء</button><button type="submit" class="btn btn-emerald row-btn">حفظ</button></div></form></div></div>
+  <div id="invoiceModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>فاتورة رسمية</h3><button type="button" class="close-btn" data-close="invoiceModal">&times;</button></div><div id="invoicePrintArea" class="invoice-paper"></div><div class="modal-footer"><button type="button" class="btn btn-wa row-btn" id="btnShareInvoiceWa"><span class="wa-slot"></span><span>واتساب</span></button><button type="button" class="btn btn-primary row-btn" onclick="window.print()">طباعة</button></div></div></div>
+  <div id="invoicesArchiveModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3 id="invoicesArchiveTitle">سجل الفواتير</h3><button type="button" class="close-btn" data-close="invoicesArchiveModal">&times;</button></div><div class="table-wrap"><table><thead><tr><th>#</th><th>العميل</th><th>العنصر</th><th>الكمية</th><th>المبلغ</th><th>عرض</th></tr></thead><tbody id="archiveInvoicesBody"></tbody></table></div></div></div>
+  <div id="clientLinkModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>رابط العميل</h3><button type="button" class="close-btn" data-close="clientLinkModal">&times;</button></div><div class="field"><label for="generatedClientUrl">URL Client</label><input id="generatedClientUrl" type="text" readonly /></div><div class="modal-footer"><a class="btn btn-emerald row-btn" id="btnOpenClientPreviewLink" target="_blank" rel="noopener">معاينة</a><button type="button" class="btn btn-primary row-btn" id="btnCopyClientUrl">نسخ</button></div></div></div>
+  <div id="passModal" class="modal-backdrop hidden"><div class="modal"><div class="modal-header"><h3>تغيير كلمة المرور</h3><button type="button" class="close-btn" data-close="passModal">&times;</button></div><form id="passForm"><div class="field"><label for="newPass">كلمة المرور الجديدة</label><input id="newPass" type="password" required minlength="4" /></div><div class="modal-footer"><button type="submit" class="btn btn-primary row-btn">تحديث</button></div></form></div></div>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -916,15 +938,15 @@
         whatsapp: scope === 'artisans' ? cleanPhone(x.whatsapp || data.whatsapp || '') : x.whatsapp
       }));
 
-      const mergeByOwner = (currentList, keyName) => {
+      const mergeByOwner = (currentList) => {
         if (!email) return taggedItems;
         const others = currentList.filter((x) => String(x.ownerEmail || '').trim().toLowerCase() !== email);
         return [...taggedItems, ...others];
       };
 
-      if (scope === 'products') { state.products = mergeByOwner(state.products, 'products'); saveCol(KEYS.products, state.products); }
-      if (scope === 'iptv') { state.iptv = mergeByOwner(state.iptv, 'iptv'); saveCol(KEYS.iptv, state.iptv); }
-      if (scope === 'apps') { state.apps = mergeByOwner(state.apps, 'apps'); saveCol(KEYS.apps, state.apps); }
+      if (scope === 'products') { state.products = mergeByOwner(state.products); saveCol(KEYS.products, state.products); }
+      if (scope === 'iptv') { state.iptv = mergeByOwner(state.iptv); saveCol(KEYS.iptv, state.iptv); }
+      if (scope === 'apps') { state.apps = mergeByOwner(state.apps); saveCol(KEYS.apps, state.apps); }
       if (scope === 'artisans') {
         const others = state.artisans.filter((x) => email && String(x.email || x.ownerEmail || '').trim().toLowerCase() !== email);
         state.artisans = [...taggedItems, ...others];
@@ -1055,15 +1077,38 @@
 
     function openClientsModal() { if (!isAdminSession()) return; renderActivatedGmails(); renderClients(); openModalSolo('clientsToolsModal'); }
 
+    function phoneChipHtml(phone) {
+      const clean = cleanPhone(phone);
+      const formatted = formatDisplayPhone(clean);
+      if (!clean || !formatted) return '';
+      return `<a class="client-phone-chip" href="https://wa.me/${clean}" target="_blank" rel="noopener"><span class="wa-dot"></span><span>${formatted}</span></a>`;
+    }
+
     function syncActiveServiceBanner() {
       const store = state.activeStore; const meta = STORE_META[store] || STORE_META.apps;
-      const customLogo = (state.isClientPortalIsolated || state.isBuyerCatalogMode) ? (state.clientIconUrl || '') : '';
+      const isClientView = state.isClientPortalIsolated || state.isBuyerCatalogMode;
+      const customLogo = isClientView ? (state.clientIconUrl || '') : '';
+      const customTitle = isClientView && state.clientServiceName ? state.clientServiceName : meta.title;
+      const phone = activeWaPhone();
+
       document.getElementById('activeStoreIcon').innerHTML = nativeIconHtml(store, customLogo);
       const nameEl = document.getElementById('activeStoreName');
-      const customTitle = (state.isClientPortalIsolated || state.isBuyerCatalogMode) && state.clientServiceName ? state.clientServiceName : meta.title;
-      nameEl.textContent = customTitle; nameEl.classList.toggle('latin-title', !(state.isClientPortalIsolated || state.isBuyerCatalogMode) && !!meta.isLatin);
-      document.getElementById('activeStoreBadge').textContent = state.isBuyerCatalogMode ? 'كتالوج الزبناء' : (state.isClientPortalIsolated ? 'متجر مفعّل • صلاحية التعديل' : (state.isArtisansOnlyMode ? 'ARTISANS & PROS' : `${PLATFORM_NAME} • ${meta.badge}`));
-      document.getElementById('activeStoreSub').textContent = `طلب مباشر عبر واتساب • ${formatDisplayPhone(activeWaPhone())}`;
+      nameEl.textContent = customTitle;
+      nameEl.classList.toggle('latin-title', !isClientView && !!meta.isLatin);
+
+      document.getElementById('activeStoreBadge').textContent = state.isBuyerCatalogMode
+        ? 'كتالوج الزبناء'
+        : state.isClientPortalIsolated
+          ? 'متجر مفعّل • صلاحية التعديل'
+          : state.isArtisansOnlyMode
+            ? 'ARTISANS & PROS'
+            : `${PLATFORM_NAME} • ${meta.badge}`;
+
+      document.getElementById('clientPhoneSlot').innerHTML = phoneChipHtml(phone);
+      document.getElementById('activeStoreSub').textContent = isClientView
+        ? 'تصفح المنتجات والخدمات المتاحة واطلب مباشرة عبر واتساب بدون وسطاء.'
+        : meta.heroSub;
+
       const actionsEl = document.getElementById('activeServiceActions');
       if (!canManageActiveStore()) { actionsEl.innerHTML = ''; return; }
       const btns = [`<button type="button" class="btn btn-primary btn-sm" id="btnBannerAdd">+ إضافة في ${meta.title}</button>`];
@@ -1077,11 +1122,18 @@
       const brandTitle = document.getElementById('brandTitle'); brandTitle.textContent = PLATFORM_NAME; brandTitle.classList.add('latin-title');
       document.getElementById('brandSub').textContent = `خدمات ${PLATFORM_NAME}`;
       const storeMeta = STORE_META[state.activeStore] || STORE_META.apps;
-      const customLogo = (state.isClientPortalIsolated || state.isBuyerCatalogMode) ? (state.clientIconUrl || '') : '';
+      const isClientView = state.isClientPortalIsolated || state.isBuyerCatalogMode;
+      const customLogo = isClientView ? (state.clientIconUrl || '') : '';
+      const phone = activeWaPhone();
+
       document.getElementById('previewBrandIcon').innerHTML = customLogo ? nativeIconHtml(state.activeStore, customLogo) : (state.isArtisansOnlyMode ? ARTISANS_SVG : nativeIconHtml(state.activeStore));
-      document.getElementById('previewBannerTitle').textContent = (state.isClientPortalIsolated || state.isBuyerCatalogMode) && state.clientServiceName ? state.clientServiceName : (state.isClientMode ? `${storeMeta.title} • ${PLATFORM_NAME}` : `${PLATFORM_NAME} • ${scopeText(state.clientScope)}`);
-      document.getElementById('previewBannerSub').textContent = `تصفح الكتالوج واطلب مباشرة عبر واتساب • ${formatDisplayPhone(activeWaPhone())}`;
-      const waHref = orderWaUrl((state.isClientPortalIsolated || state.isBuyerCatalogMode) && state.clientServiceName ? state.clientServiceName : storeMeta.title);
+      document.getElementById('previewBannerTitle').textContent = isClientView && state.clientServiceName ? state.clientServiceName : (state.isClientMode ? `${storeMeta.title} • ${PLATFORM_NAME}` : `${PLATFORM_NAME} • ${scopeText(state.clientScope)}`);
+      document.getElementById('previewPhoneSlot').innerHTML = phoneChipHtml(phone);
+      document.getElementById('previewBannerSub').textContent = isClientView
+        ? `واجهة ${storeMeta.title} • طلب مباشر عبر واتساب`
+        : 'تصفح الكتالوج واطلب مباشرة عبر واتساب';
+
+      const waHref = orderWaUrl(isClientView && state.clientServiceName ? state.clientServiceName : storeMeta.title);
       document.getElementById('btnTopOrderWa').href = waHref; document.getElementById('btnBannerOrderWa').href = waHref;
       document.getElementById('btnCopyBuyerCatalog').classList.toggle('hidden', !state.isClientPortalIsolated);
       document.getElementById('btnExportClientWa').classList.toggle('hidden', !state.isClientPortalIsolated);
@@ -1319,6 +1371,5 @@
 
     syncYear(); syncCartIcons(); syncWaIcons(); detectMode(); applyLayout();
   </script>
-
-
-</body></html>
+</body>
+</html>
