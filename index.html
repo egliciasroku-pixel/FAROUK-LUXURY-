@@ -151,7 +151,7 @@
     .brand-domain-logo-btn {
       width: 28px;
       height: 28px;
-      border-radius: 9px;
+      border-radius: 100%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -164,7 +164,61 @@
       overflow: hidden;
     }
     .brand-domain-logo-btn:hover { transform: translateY(-1px) scale(1.06); filter: brightness(1.08); }
+    .brand-domain-logo-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 100%; display: block; }
     .brand-domain-logo-btn svg { width: 15px; height: 15px; display: block; }
+
+    .domain-round-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 100%;
+      object-fit: cover;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .client-bottom-badge {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 13px 7px 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 240, 184, 0.24), transparent 60%),
+        linear-gradient(135deg, rgba(24, 34, 52, 0.92), rgba(9, 14, 22, 0.96));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 248, 214, 0.36);
+      transition: transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+    }
+    .client-bottom-badge:hover { transform: translateY(-2px); }
+    .client-bottom-badge-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: #121822;
+      box-shadow: 0 0 0 1px rgba(245, 215, 127, 0.45);
+    }
+    .client-bottom-badge-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 100%; display: block; }
+    .client-bottom-badge-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
 
     #platformCrownBar,
     #previewBanner,
@@ -414,7 +468,7 @@
     .gmail-scope { background: rgba(20, 184, 133, 0.2); color: #6ee7b7; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; }
     .gmail-admin-badge { background: linear-gradient(135deg, var(--gold), #b48a1e); color: #090c10; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
     .gmail-wa-badge { background: rgba(37, 211, 102, 0.16); color: #86efac; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; direction: ltr; }
-    .gmail-domain-badge { background: rgba(245, 215, 127, 0.16); color: var(--gold-bright); padding: 2px 8px; border-radius: 999px; font-size: 10.5px; direction: ltr; }
+    .gmail-domain-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(245, 215, 127, 0.16); color: var(--gold-bright); padding: 2px 8px; border-radius: 999px; font-size: 10.5px; direction: ltr; }
     .gmail-link-box { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: flex-end; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
@@ -569,7 +623,7 @@
       </div>
       <h2>Portail de Vérification Gmail</h2>
       <p>Seul un e-mail activé accède à sa boutique dédiée</p>
-      <div id="loginError" class="error-msg hidden"></div>
+      <div id="loginError" class="error-msg hidden">Adresse Gmail valide requise</div>
 
       <div id="gmailStage" class="hidden">
         <div class="field"><label for="loginGmail">Adresse Gmail activée</label><input id="loginGmail" type="email" required="" autocomplete="email" placeholder="name@gmail.com"></div>
@@ -762,6 +816,11 @@
         </a>
       </div>
     </div>
+
+    <a id="clientBottomBadge" class="client-bottom-badge hidden" href="#" target="_blank" rel="noopener" aria-label="Boutique client">
+      <span class="client-bottom-badge-logo"><img id="clientBottomBadgeLogo" src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt=""></span>
+      <span id="clientBottomBadgeName" class="client-bottom-badge-name"></span>
+    </a>
 
     <footer class="store-footer">
       <strong class="latin-title">FAROUK LUXURY</strong><span>•</span><span>© <span class="copy-year">2026</span> Tous droits réservés</span>
@@ -1029,13 +1088,7 @@
           <input id="clientServiceInput" type="text" placeholder="Nom du service / boutique">
           <input id="clientLogoInput" type="url" placeholder="URL logo (visible dans la boutique)">
           <input id="clientDomainInput" type="url" placeholder="Domain / Lien clients (ex: https://shop.example.com)">
-          <select id="clientDomainIconSelect" title="لوغو صغير للرابط">
-            <option value="link">لوغو الرابط: رابط (Chain)</option>
-            <option value="globe">لوغو الرابط: ويب (Globe)</option>
-            <option value="store">لوغو الرابط: متجر (Store)</option>
-            <option value="crown">لوغو الرابط: VIP (Crown)</option>
-            <option value="bolt">لوغو الرابط: سريع (Bolt)</option>
-          </select>
+          <input id="clientDomainLogoInput" type="url" placeholder="URL لوغو الرابط (صورة دائرية 100%)">
           <input id="clientWhatsappInput" type="tel" placeholder="WhatsApp client (ex: 212650443149)">
           <button type="submit" class="btn btn-emerald row-btn">Activer</button>
         </form>
@@ -1093,6 +1146,14 @@
     function slugifyShop(input) { return String(input || '').trim().toLowerCase().replace(/@gmail\.com$/i, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
     function findClientByShopSlug(slug) { const target = slugifyShop(slug); if (!target) return null; return (state.activatedGmails || []).find((g) => !isAdminAccount(g.email) && (slugifyShop(g.email) === target || slugifyShop(g.serviceName) === target)) || null; }
 
+    function domainLogoHtml(logoUrl, fallbackType = 'link') {
+      const cleanUrl = normalizeDomainUrl(logoUrl);
+      if (cleanUrl) {
+        return `<img src="${cleanUrl}" alt="Domain logo" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"/><span style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${domainLogoSvg(fallbackType)}</span>`;
+      }
+      return domainLogoSvg(fallbackType);
+    }
+
     function domainLogoSvg(type) {
       const t = String(type || 'link').toLowerCase();
       if (t === 'globe') return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.1"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" stroke="currentColor" stroke-width="2"/></svg>`;
@@ -1125,7 +1186,7 @@
       clients: { title: 'Clients', sub: 'Historique & activations', badge: 'CLIENTS', heroSub: 'Gestion des clients', isLatin: false }
     };
 
-    const DEFAULT_ACTIVATED_GMAILS = [{"email":"hotyounes244@gmail.com","scope":"apps","serviceName":"YOUNES TECHNIQUE","iconUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","domain":"https://egliciasroku-pixel.github.io/appora/","catalogUrl":"https://egliciasroku-pixel.github.io/appora/","domainIcon":"link","whatsapp":"212650443149","isAdmin":false},{"email":"egliciasroku@gmail.com","scope":"all","serviceName":"Administration Plateforme","iconUrl":"https://i.ibb.co/KcPcksW2/1793306924381.jpg","whatsapp":"212630473498","isAdmin":true,"catalogUrl":"","domain":"","domainIcon":"link"}];
+    const DEFAULT_ACTIVATED_GMAILS = [{"email":"hotyounes244@gmail.com","scope":"apps","serviceName":"YOUNES TECHNIQUE","iconUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","whatsapp":"212650443149","catalogUrl":"https://egliciasroku-pixel.github.io/appora/","domain":"https://egliciasroku-pixel.github.io/appora/","domainLogoUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","domainIcon":"link","isAdmin":false},{"email":"egliciasroku@gmail.com","scope":"all","serviceName":"Administration Plateforme","iconUrl":"https://i.ibb.co/KcPcksW2/1793306924381.jpg","whatsapp":"212630473498","isAdmin":true,"catalogUrl":"","domain":"","domainIcon":"link","domainLogoUrl":""}];
     const DEFAULT_APPS = [{"id":"tod-player","name":"TOD PLAYER","category":"ترفيه ورياضة • Sport","meta":"v3.4.0 • 58 MB","iconUrl":"https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp","downloadUrl":"https://www.tod.tv/","description":"مشغل TOD الرسمي • Lecteur officiel TOD"},{"id":"whatsapp","name":"WhatsApp Messenger","category":"تواصل • Social","meta":"v2.26.1 • 72 MB","iconUrl":"","downloadUrl":"https://www.whatsapp.com/android","description":"مراسلة سريعة وآمنة • Messagerie sécurisée"}];
     const DEFAULT_PRODUCTS = [{"id":"tv-box-4k","name":"Android TV Box 4K Ultra","category":"أجهزة • TV Box","price":590,"stock":12,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"جهاز بث 4K سريع • Boîtier 4K Ultra HD"},{"id":"smart-watch","name":"Luxury Smart Watch","category":"إكسسوارات • Montres","price":340,"stock":8,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"ساعة ذكية فاخرة • Montre connectée"}];
     const DEFAULT_IPTV = [{"id":"sub-1798498822834","ownerEmail":"hotyounes244@gmail.com","name":"Abonnement Xtream/M3U (1 mois)","category":"Abonnements","price":0,"duration":"1 mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"Exp: 28/01/2027"},{"id":"iptv-12m","name":"VIP IPTV 12 Months","category":"اشتراكات • Abonnements","price":350,"duration":"12 Months • 12 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"بث مباشر 4K + مكتبة أفلام • Flux 4K & VOD"},{"id":"iptv-6m","name":"VIP IPTV 6 Months","category":"اشتراكات • Abonnements","price":220,"duration":"6 Months • 6 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"اشتراك 6 أشهر مستقر • Pack 6 mois stable"}];
@@ -1158,8 +1219,8 @@
       bannerIndex: 0, bannerPlaying: true, bannerDemosOpen: false, isDemoPureStore: false, adminCleanMode: true, clientMgmtExpanded: false,
       apps: [], products: [], iptv: [], artisans: [], studio: [], panels: [], invoices: [], clients: [], iptvLedger: [], activatedGmails: [], cart: [],
       category: 'Tout', search: '', isClientMode: false, isClientPortalIsolated: false, isSoloClientView: false, isBuyerCatalogMode: false,
-      clientScope: 'all', clientEmail: '', clientWhatsapp: '', clientServiceName: '', clientIconUrl: '', clientDomain: '', clientDomainIcon: 'link',
-      isAuthenticated: false, showOrderScreen: false, gmailVerified: false, verifiedGmail: '', verifiedScope: 'all', verifiedWhatsapp: '', verifiedServiceName: '', verifiedIconUrl: '', verifiedDomain: '', verifiedDomainIcon: 'link',
+      clientScope: 'all', clientEmail: '', clientWhatsapp: '', clientServiceName: '', clientIconUrl: '', clientDomain: '', clientDomainLogoUrl: '', clientDomainIcon: 'link',
+      isAuthenticated: false, showOrderScreen: false, gmailVerified: false, verifiedGmail: '', verifiedScope: 'all', verifiedWhatsapp: '', verifiedServiceName: '', verifiedIconUrl: '', verifiedDomain: '', verifiedDomainLogoUrl: '', verifiedDomainIcon: 'link',
       editingId: null, activeInvoice: null
     };
 
@@ -1186,6 +1247,7 @@
       state.clientScope = sc; state.activeStore = sc; state.clientEmail = entry.email || '';
       state.clientServiceName = entry.serviceName || scopeText(sc); state.clientIconUrl = entry.iconUrl || '';
       state.clientDomain = normalizeDomainUrl(entry.domain || entry.catalogUrl || '');
+      state.clientDomainLogoUrl = normalizeDomainUrl(entry.domainLogoUrl || entry.iconUrl || '');
       state.clientDomainIcon = entry.domainIcon || 'link';
       state.clientWhatsapp = cleanPhone(entry.whatsapp || '');
       state.category = 'Tout'; state.vaultOpen = true; state.navStage = 'solo-client';
@@ -1238,7 +1300,7 @@
       state.isClientPortalIsolated = false; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.isClientMode = false;
       state.isArtisansOnlyMode = false; state.isBannerPromoMode = false; state.bannerDemosOpen = false; state.isDemoPureStore = false;
       state.adminCleanMode = true; state.vaultOpen = false; state.clientMgmtExpanded = false;
-      state.clientEmail = ''; state.clientServiceName = ''; state.clientIconUrl = ''; state.clientDomain = ''; state.clientDomainIcon = 'link'; state.clientWhatsapp = '';
+      state.clientEmail = ''; state.clientServiceName = ''; state.clientIconUrl = ''; state.clientDomain = ''; state.clientDomainLogoUrl = ''; state.clientDomainIcon = 'link'; state.clientWhatsapp = '';
       state.navStage = 'store'; applyLayout();
     }
 
@@ -1250,6 +1312,7 @@
       state.isArtisansOnlyMode = sc === 'artisans'; state.clientScope = sc; state.activeStore = sc;
       state.clientEmail = state.verifiedGmail; state.clientServiceName = state.verifiedServiceName || '';
       state.clientIconUrl = state.verifiedIconUrl || ''; state.clientDomain = normalizeDomainUrl(state.verifiedDomain || '');
+      state.clientDomainLogoUrl = normalizeDomainUrl(state.verifiedDomainLogoUrl || state.verifiedIconUrl || '');
       state.clientDomainIcon = state.verifiedDomainIcon || 'link';
       state.clientWhatsapp = cleanPhone(state.verifiedWhatsapp || '');
       state.vaultOpen = true; state.navStage = 'client-mgmt'; applyLayout();
@@ -1276,7 +1339,7 @@
 
     function ensureAdminInGmails() {
       const idx = state.activatedGmails.findIndex((g) => g.email === ADMIN_GMAIL);
-      const adminEntry = { email: ADMIN_GMAIL, scope: 'all', serviceName: 'Administration Plateforme', iconUrl: PLATFORM_LOGO_URL, whatsapp: ADMIN_WHATSAPP, catalogUrl: '', domain: '', domainIcon: 'link', isAdmin: true };
+      const adminEntry = { email: ADMIN_GMAIL, scope: 'all', serviceName: 'Administration Plateforme', iconUrl: PLATFORM_LOGO_URL, whatsapp: ADMIN_WHATSAPP, catalogUrl: '', domain: '', domainLogoUrl: '', domainIcon: 'link', isAdmin: true };
       if (idx >= 0) state.activatedGmails[idx] = { ...state.activatedGmails[idx], ...adminEntry }; else state.activatedGmails.unshift(adminEntry);
       state.activatedGmails.forEach((g) => { if (g.email !== ADMIN_GMAIL) g.isAdmin = false; });
       saveCol(KEYS.gmails, state.activatedGmails);
@@ -1677,6 +1740,7 @@
       const phone = activeWaPhone();
       const titleText = isClientView && state.clientServiceName ? state.clientServiceName : (state.isClientMode ? `${storeMeta.title} • ${PLATFORM_NAME}` : PLATFORM_NAME);
       const customDomain = isClientView ? normalizeDomainUrl(state.clientDomain || state.verifiedDomain || '') : '';
+      const domainLogoUrl = isClientView ? normalizeDomainUrl(state.clientDomainLogoUrl || state.verifiedDomainLogoUrl || state.clientIconUrl || '') : '';
       const domainIconType = isClientView ? (state.clientDomainIcon || state.verifiedDomainIcon || 'link') : 'link';
 
       const topCard = document.getElementById('mainTopbar');
@@ -1694,13 +1758,28 @@
       if (domainBtn) {
         if (customDomain) {
           domainBtn.href = customDomain;
-          domainBtn.innerHTML = domainLogoSvg(domainIconType);
+          domainBtn.innerHTML = domainLogoHtml(domainLogoUrl, domainIconType);
           domainBtn.title = customDomain.replace(/^https?:\/\//i, '').replace(/\/$/, '');
           domainBtn.setAttribute('aria-label', domainBtn.title);
           domainBtn.classList.remove('hidden');
         } else {
           domainBtn.classList.add('hidden');
           domainBtn.href = '#';
+        }
+      }
+
+      const bottomBadge = document.getElementById('clientBottomBadge');
+      if (bottomBadge) {
+        const showBottomBadge = Boolean(state.isBuyerCatalogMode);
+        bottomBadge.classList.toggle('hidden', !showBottomBadge);
+        if (showBottomBadge) {
+          const badgeName = state.clientServiceName || storeMeta.title;
+          const badgeLogo = domainLogoUrl || customLogo || PLATFORM_LOGO_URL;
+          document.getElementById('clientBottomBadgeName').textContent = badgeName;
+          const badgeImg = document.getElementById('clientBottomBadgeLogo');
+          badgeImg.src = badgeLogo;
+          badgeImg.alt = badgeName;
+          bottomBadge.href = customDomain || (phone ? `https://wa.me/${phone}` : '#');
         }
       }
 
@@ -1743,6 +1822,7 @@
         state.isArtisansOnlyMode = sc === 'artisans'; state.clientScope = sc; state.activeStore = sc;
         state.clientEmail = matched?.email || ''; state.clientServiceName = matched?.serviceName || shopSlug.toUpperCase();
         state.clientIconUrl = matched?.iconUrl || ''; state.clientDomain = normalizeDomainUrl(matched?.domain || matched?.catalogUrl || '');
+        state.clientDomainLogoUrl = normalizeDomainUrl(matched?.domainLogoUrl || matched?.iconUrl || '');
         state.clientDomainIcon = matched?.domainIcon || 'link';
         state.clientWhatsapp = cleanPhone(matched?.whatsapp || '');
         state.vaultOpen = true; return;
@@ -1876,9 +1956,10 @@
       document.getElementById('activatedGmailsList').innerHTML = state.activatedGmails.map((g) => {
         const wa = cleanPhone(g.whatsapp || ''); const safeScope = g.scope;
         const customDomain = normalizeDomainUrl(g.domain || g.catalogUrl || '');
+        const domainLogoUrl = normalizeDomainUrl(g.domainLogoUrl || g.iconUrl || '');
         const buyerLink = safeScope === 'all' ? buildClientCatalogUrl(g.email, 'products', wa, g.serviceName || '') : buildBuyerCatalogUrl(safeScope, wa, g.serviceName || '', g.iconUrl || '', g.email, customDomain);
         const lockedAdmin = isAdminAccount(g.email);
-        return `<div class="gmail-row"><div class="gmail-meta"><span>${g.email}</span>${lockedAdmin ? '<span class="gmail-admin-badge">ADMIN</span>' : ''}<span class="gmail-scope">${scopeText(safeScope)}</span>${customDomain ? `<span class="gmail-domain-badge">${domainLogoSvg(g.domainIcon)} ${customDomain.replace(/^https?:\/\//i, '')}</span>` : ''}${wa ? `<span class="gmail-wa-badge">+${wa}</span>` : ''}</div><div class="gmail-link-box"><a class="btn btn-emerald btn-sm" href="${buyerLink}" target="_blank" rel="noopener">Ouvrir</a><button type="button" class="btn btn-soft btn-sm" data-copy-link="${buyerLink}">Copier lien clients</button>${lockedAdmin ? '' : `<button type="button" class="btn btn-danger btn-sm" data-rm="${g.email}">×</button>`}</div></div>`;
+        return `<div class="gmail-row"><div class="gmail-meta"><span>${g.email}</span>${lockedAdmin ? '<span class="gmail-admin-badge">ADMIN</span>' : ''}<span class="gmail-scope">${scopeText(safeScope)}</span>${customDomain ? `<span class="gmail-domain-badge">${domainLogoUrl ? `<img class="domain-round-thumb" src="${domainLogoUrl}" alt="">` : domainLogoSvg(g.domainIcon)} ${customDomain.replace(/^https?:\/\//i, '')}</span>` : ''}${wa ? `<span class="gmail-wa-badge">+${wa}</span>` : ''}</div><div class="gmail-link-box"><a class="btn btn-emerald btn-sm" href="${buyerLink}" target="_blank" rel="noopener">Ouvrir</a><button type="button" class="btn btn-soft btn-sm" data-copy-link="${buyerLink}">Copier lien clients</button>${lockedAdmin ? '' : `<button type="button" class="btn btn-danger btn-sm" data-rm="${g.email}">×</button>`}</div></div>`;
       }).join('');
       document.querySelectorAll('[data-copy-link]').forEach((b) => { b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copyLink); } catch {} toast('Lien clients copié'); }; });
       document.querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { if (b.dataset.rm === ADMIN_GMAIL) return; state.activatedGmails = state.activatedGmails.filter((x) => x.email !== b.dataset.rm); ensureAdminInGmails(); renderActivatedGmails(); renderPlatformShowcaseBanner(); }; });
@@ -1994,8 +2075,8 @@
     function resetClientPortalSession() {
       state.isClientPortalIsolated = false; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.isClientMode = false; state.isArtisansOnlyMode = false;
       state.clientMgmtExpanded = false;
-      state.clientEmail = ''; state.clientScope = 'all'; state.clientWhatsapp = ''; state.clientServiceName = ''; state.clientIconUrl = ''; state.clientDomain = ''; state.clientDomainIcon = 'link';
-      state.gmailVerified = false; state.verifiedGmail = ''; state.verifiedScope = 'all'; state.verifiedWhatsapp = ''; state.verifiedServiceName = ''; state.verifiedIconUrl = ''; state.verifiedDomain = ''; state.verifiedDomainIcon = 'link';
+      state.clientEmail = ''; state.clientScope = 'all'; state.clientWhatsapp = ''; state.clientServiceName = ''; state.clientIconUrl = ''; state.clientDomain = ''; state.clientDomainLogoUrl = ''; state.clientDomainIcon = 'link';
+      state.gmailVerified = false; state.verifiedGmail = ''; state.verifiedScope = 'all'; state.verifiedWhatsapp = ''; state.verifiedServiceName = ''; state.verifiedIconUrl = ''; state.verifiedDomain = ''; state.verifiedDomainLogoUrl = ''; state.verifiedDomainIcon = 'link';
       state.vaultOpen = false; state.isAuthenticated = false;
       document.getElementById('credsStage')?.classList.add('hidden'); document.getElementById('gmailStage')?.classList.remove('hidden'); applyLayout();
     }
@@ -2197,82 +2278,93 @@
     document.getElementById('btnClearSyncPaste').onclick = () => { document.getElementById('clientSyncPasteInput').value = ''; document.getElementById('clientSyncStatus').textContent = ''; };
     document.getElementById('btnCopyBuyerCatalog').onclick = async () => { const url = getCurrentClientUrl(); try { await navigator.clipboard.writeText(url); } catch {} toast('Lien clients copié'); };
     document.getElementById('btnOpenServicesVault').onclick = () => { state.vaultOpen = true; pushNavState('store', state.activeStore); applyLayout(); };
-    document.getElementById('btnOpenCart').onclick = openCartModal; document.getElementById('btnBannerOpenCart').onclick = openCartModal;
-    document.getElementById('btnClearCart').onclick = () => { state.cart = []; saveCol(KEYS.cart, state.cart); syncCartBadges(); openCartModal(); };
-    document.getElementById('btnSendCartWa').onclick = () => {
-      const wa = activeWaPhone();
-      if (!wa) { toast('Numéro WhatsApp client non défini'); return; }
-      if (!state.cart.length) { toast('Panier vide'); return; }
-      const lines = state.cart.map((x) => `- ${x.name} × ${x.qty} (${Number(x.price || 0) * Number(x.qty || 1)} MAD)`);
-      const total = state.cart.reduce((s, x) => s + Number(x.price || 0) * Number(x.qty || 1), 0);
-      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Bonjour :\n${lines.join('\n')}\nTotal : ${total} MAD`)}`, '_blank', 'noopener');
-    };
+    document.querySelectorAll('.store-tab').forEach((tab) => { tab.onclick = () => { if (state.isClientPortalIsolated || state.isBuyerCatalogMode) return; state.activeStore = tab.dataset.store; state.category = 'Tout'; pushNavState('store', state.activeStore); renderVaultContent(); }; });
+    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderCatalog(); renderIptvLedger(); };
+
     document.getElementById('btnProceedToGmail').onclick = () => { state.showOrderScreen = false; applyLayout(); };
-
     document.getElementById('btnVerifyGmail').onclick = () => {
-      const email = document.getElementById('loginGmail').value.trim().toLowerCase();
-      const found = state.activatedGmails.find((g) => g.email === email && email.endsWith('@gmail.com'));
-      const err = document.getElementById('loginError');
-      if (!found) { err.textContent = 'Cet e-mail n’est pas activé sur le portail'; err.classList.remove('hidden'); return; }
-      err.classList.add('hidden'); state.gmailVerified = true; state.verifiedGmail = found.email;
-      state.verifiedScope = isAdminAccount(found.email) ? 'all' : (found.scope || 'products');
-      state.verifiedWhatsapp = cleanPhone(found.whatsapp || ''); state.verifiedServiceName = found.serviceName || ''; state.verifiedIconUrl = found.iconUrl || '';
-      state.verifiedDomain = normalizeDomainUrl(found.domain || found.catalogUrl || '');
-      state.verifiedDomainIcon = found.domainIcon || 'link';
-      syncNativeIcons(); document.getElementById('gmailStage').classList.add('hidden'); document.getElementById('credsStage').classList.remove('hidden');
-      document.getElementById('verifiedGmailLabel').textContent = `${found.email} (${scopeText(state.verifiedScope)})`;
-      const isAdminEmail = isAdminAccount(found.email); document.getElementById('clientPortalDirectBox').classList.toggle('hidden', isAdminEmail); document.getElementById('adminCredsFields').classList.toggle('hidden', !isAdminEmail);
+      const email = document.getElementById('loginGmail').value.trim().toLowerCase(); const err = document.getElementById('loginError');
+      if (!email.endsWith('@gmail.com')) { err.textContent = 'Adresse Gmail valide requise'; err.classList.remove('hidden'); return; }
+      const entry = state.activatedGmails.find((g) => g.email === email);
+      if (!entry) { err.textContent = 'Gmail non activé'; err.classList.remove('hidden'); return; }
+      err.classList.add('hidden'); state.gmailVerified = true; state.verifiedGmail = email; state.verifiedScope = entry.scope; state.verifiedWhatsapp = cleanPhone(entry.whatsapp || '');
+      state.verifiedServiceName = entry.serviceName || ''; state.verifiedIconUrl = entry.iconUrl || ''; state.verifiedDomain = normalizeDomainUrl(entry.domain || entry.catalogUrl || '');
+      state.verifiedDomainLogoUrl = normalizeDomainUrl(entry.domainLogoUrl || entry.iconUrl || ''); state.verifiedDomainIcon = entry.domainIcon || 'link';
+      document.getElementById('gmailStage').classList.add('hidden'); document.getElementById('credsStage').classList.remove('hidden');
+      document.getElementById('verifiedGmailLabel').textContent = `${email} (${scopeText(entry.scope)})`;
+      const isAdm = isAdminAccount(email);
+      document.getElementById('clientPortalDirectBox').classList.toggle('hidden', isAdm);
+      document.getElementById('adminCredsFields').classList.toggle('hidden', !isAdm);
+      syncNativeIcons();
     };
-
     document.getElementById('btnEnterClientPortal').onclick = () => {
       if (!state.gmailVerified || isAdminAccount(state.verifiedGmail)) return;
-      const scopedStore = ['apps', 'products', 'iptv', 'artisans', 'studio', 'panels'].includes(state.verifiedScope) ? state.verifiedScope : 'products';
-      state.isAuthenticated = false; state.isBannerPromoMode = false; state.bannerDemosOpen = false; state.isDemoPureStore = false; state.isBuyerCatalogMode = false; state.isSoloClientView = false; state.adminCleanMode = false;
+      const sc = ['apps', 'products', 'iptv', 'artisans', 'studio', 'panels'].includes(state.verifiedScope) ? state.verifiedScope : 'products';
+      state.isAuthenticated = false; state.isBannerPromoMode = false; state.bannerDemosOpen = false; state.isDemoPureStore = false; state.isBuyerCatalogMode = false; state.adminCleanMode = false;
       state.clientMgmtExpanded = false;
-      state.isClientMode = true; state.isClientPortalIsolated = true; state.isArtisansOnlyMode = scopedStore === 'artisans';
-      state.clientScope = scopedStore; state.activeStore = scopedStore; state.clientEmail = state.verifiedGmail;
-      state.clientWhatsapp = cleanPhone(state.verifiedWhatsapp || ''); state.clientServiceName = state.verifiedServiceName || ''; state.clientIconUrl = state.verifiedIconUrl || '';
-      state.clientDomain = normalizeDomainUrl(state.verifiedDomain || '');
-      state.clientDomainIcon = state.verifiedDomainIcon || 'link';
-      state.category = 'Tout'; state.vaultOpen = true; applyLayout();
+      state.isClientMode = true; state.isClientPortalIsolated = true; state.isSoloClientView = false; state.isArtisansOnlyMode = sc === 'artisans';
+      state.clientScope = sc; state.activeStore = sc; state.clientEmail = state.verifiedGmail; state.clientServiceName = state.verifiedServiceName || scopeText(sc);
+      state.clientIconUrl = state.verifiedIconUrl || ''; state.clientDomain = normalizeDomainUrl(state.verifiedDomain || '');
+      state.clientDomainLogoUrl = normalizeDomainUrl(state.verifiedDomainLogoUrl || state.verifiedIconUrl || ''); state.clientDomainIcon = state.verifiedDomainIcon || 'link';
+      state.clientWhatsapp = cleanPhone(state.verifiedWhatsapp || ''); state.vaultOpen = true; state.navStage = 'client-mgmt';
+      pushNavState('client-mgmt', sc); applyLayout();
+    };
+    document.getElementById('btnChangeGmail').onclick = () => { state.gmailVerified = false; state.verifiedGmail = ''; document.getElementById('credsStage').classList.add('hidden'); document.getElementById('gmailStage').classList.remove('hidden'); syncNativeIcons(); };
+    document.getElementById('loginForm').onsubmit = (e) => {
+      e.preventDefault(); const err = document.getElementById('loginError');
+      if (!state.gmailVerified || !isAdminAccount(state.verifiedGmail)) { err.textContent = 'Compte Admin Gmail requis'; err.classList.remove('hidden'); return; }
+      const auth = JSON.parse(localStorage.getItem(KEYS.auth) || '{"user":"admin","pass":"1234"}');
+      if (document.getElementById('loginUser').value.trim() === auth.user && document.getElementById('loginPass').value === auth.pass) { sessionStorage.setItem(KEYS.session, '1'); state.isAuthenticated = true; state.isBannerPromoMode = false; state.isArtisansOnlyMode = false; state.isClientMode = false; state.isClientPortalIsolated = false; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.isDemoPureStore = false; state.adminCleanMode = true; state.vaultOpen = false; err.classList.add('hidden'); applyLayout(); }
+      else { err.textContent = 'Identifiants incorrects'; err.classList.remove('hidden'); }
     };
 
-    document.getElementById('btnChangeGmail').onclick = () => { state.gmailVerified = false; syncNativeIcons(); document.getElementById('credsStage').classList.add('hidden'); document.getElementById('gmailStage').classList.remove('hidden'); };
-    document.getElementById('loginForm').onsubmit = (e) => { e.preventDefault(); const creds = JSON.parse(localStorage.getItem(KEYS.auth) || 'null') || { user: 'admin', pass: '1234' }; if (state.gmailVerified && isAdminAccount(state.verifiedGmail) && document.getElementById('loginUser').value.trim() === creds.user && document.getElementById('loginPass').value === creds.pass) { sessionStorage.setItem(KEYS.session, '1'); state.isAuthenticated = true; state.adminCleanMode = true; state.clientMgmtExpanded = false; state.isClientPortalIsolated = false; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.vaultOpen = false; applyLayout(); } else { const err = document.getElementById('loginError'); err.textContent = 'Identifiants invalides'; err.classList.remove('hidden'); } };
     document.getElementById('activateGmailForm').onsubmit = (e) => {
-      e.preventDefault();
-      const email = document.getElementById('clientGmailInput').value.trim().toLowerCase();
-      const scope = document.getElementById('clientStoreScope').value;
-      const serviceName = document.getElementById('clientServiceInput').value.trim();
-      const iconUrl = document.getElementById('clientLogoInput').value.trim();
-      const domain = normalizeDomainUrl(document.getElementById('clientDomainInput').value.trim());
-      const domainIcon = document.getElementById('clientDomainIconSelect').value || 'link';
-      const whatsapp = cleanPhone(document.getElementById('clientWhatsappInput').value.trim());
-      if (!email.endsWith('@gmail.com')) { toast('Gmail requis'); return; }
-      if (isAdminAccount(email)) { toast('Compte admin protégé'); return; }
-      const existingIdx = state.activatedGmails.findIndex((g) => g.email === email);
-      const existing = existingIdx >= 0 ? state.activatedGmails[existingIdx] : {};
-      const entry = { email, scope: scope === 'all' ? 'products' : scope, serviceName: serviceName || existing.serviceName || '', iconUrl: iconUrl || existing.iconUrl || '', domain, catalogUrl: domain, domainIcon, whatsapp, isAdmin: false };
-      if (existingIdx >= 0) state.activatedGmails[existingIdx] = entry; else state.activatedGmails.unshift(entry);
-      saveCol(KEYS.gmails, state.activatedGmails);
-      if (scope === 'artisans' && whatsapp) { const artId = `art-${email.replace(/[^a-z0-9]/g, '')}`; const artEntry = { id: artId, email, activated: true, name: serviceName || 'Service pro', serviceName: serviceName || 'Service pro', category: 'Pros', whatsapp, iconUrl, description: 'Service professionnel activé pour commande directe WhatsApp' }; const ai = state.artisans.findIndex((a) => a.email === email || a.id === artId); if (ai >= 0) state.artisans[ai] = artEntry; else state.artisans.unshift(artEntry); saveCol(KEYS.artisans, state.artisans); }
-      renderActivatedGmails(); renderPlatformShowcaseBanner(); toast('Compte activé');
+      e.preventDefault(); if (!isAdminSession()) return;
+      const email = document.getElementById('clientGmailInput').value.trim().toLowerCase(); if (!email.endsWith('@gmail.com')) return;
+      const scope = document.getElementById('clientStoreScope').value; const serviceName = document.getElementById('clientServiceInput').value.trim() || scopeText(scope);
+      const iconUrl = document.getElementById('clientLogoInput').value.trim(); const whatsapp = cleanPhone(document.getElementById('clientWhatsappInput').value);
+      const domain = normalizeDomainUrl(document.getElementById('clientDomainInput').value);
+      const domainLogoUrl = normalizeDomainUrl(document.getElementById('clientDomainLogoInput').value) || iconUrl;
+      const isAdm = isAdminAccount(email);
+      const existing = state.activatedGmails.find((g) => g.email === email);
+      const entry = { email, scope: isAdm ? 'all' : scope, serviceName: isAdm ? 'Administration Plateforme' : serviceName, iconUrl: isAdm ? PLATFORM_LOGO_URL : iconUrl, whatsapp: isAdm ? ADMIN_WHATSAPP : whatsapp, catalogUrl: isAdm ? '' : domain, domain: isAdm ? '' : domain, domainLogoUrl: isAdm ? '' : domainLogoUrl, domainIcon: 'link', isAdmin: isAdm };
+      if (existing) Object.assign(existing, entry); else state.activatedGmails.unshift(entry);
+      ensureAdminInGmails(); e.target.reset(); renderActivatedGmails(); renderPlatformShowcaseBanner(); toast('Activé');
     };
-    document.getElementById('btnAddClient').onclick = () => { document.getElementById('clientForm').reset(); openModalSolo('clientFormModal'); };
-    document.getElementById('clientForm').onsubmit = (e) => { e.preventDefault(); upsertClientFromSale(document.getElementById('newClientName').value.trim(), document.getElementById('newClientContact').value.trim(), document.getElementById('newClientSection').value, 0); closeAllModals('clientsToolsModal'); renderClients(); toast('Client ajouté'); };
-    document.getElementById('btnCopyArtisansUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedArtisansUrl').value); } catch {} toast('Lien copié'); };
-    document.getElementById('btnCopyBannerUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedBannerUrl').value); } catch {} toast('Lien copié'); };
-    document.getElementById('btnCopyClientUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedClientUrl').value); } catch {} toast('Lien copié'); };
-    document.querySelectorAll('.store-tab').forEach((tab) => { tab.onclick = () => { if (state.isClientPortalIsolated || state.isBuyerCatalogMode) return; state.activeStore = tab.dataset.store; state.category = 'Tout'; renderVaultContent(); }; });
-    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderCatalog(); renderIptvLedger(); };
-    document.getElementById('itemForm').onsubmit = (e) => { e.preventDefault(); if (!canManageActiveStore()) return; const store = state.activeStore; const id = document.getElementById('itemId').value || `${store}-${Date.now()}`; const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || state.verifiedGmail || '') : ''; const obj = { id, ownerEmail, name: document.getElementById('itemName').value.trim(), serviceName: document.getElementById('itemService').value.trim(), category: document.getElementById('itemCategory').value, price: Number(document.getElementById('itemPrice').value || 0), stock: Number(document.getElementById('itemStock').value || 0), duration: document.getElementById('itemDuration').value.trim(), whatsapp: cleanPhone(document.getElementById('itemWhatsapp').value.trim()), meta: document.getElementById('itemMeta').value.trim(), iconUrl: document.getElementById('itemIconUrl').value.trim(), downloadUrl: document.getElementById('itemUrl').value.trim() || '#', description: document.getElementById('itemDesc').value.trim() }; const saveList = (key, arr) => { const idx = arr.findIndex((x) => x.id === id); if (idx >= 0) arr[idx] = obj; else arr.unshift(obj); saveCol(key, arr); }; if (store === 'products') saveList(KEYS.products, state.products); if (store === 'iptv') saveList(KEYS.iptv, state.iptv); if (store === 'artisans') saveList(KEYS.artisans, state.artisans); if (store === 'studio') saveList(KEYS.studio, state.studio); if (store === 'panels') saveList(KEYS.panels, state.panels); if (store === 'apps') saveList(KEYS.apps, state.apps); closeAllModals(''); renderPlatformShowcaseBanner(); renderCategories(); renderCatalog(); toast('Enregistré'); };
-    document.getElementById('checkoutForm').onsubmit = (e) => { e.preventDefault(); const kind = document.getElementById('checkoutKind').value; const itemId = document.getElementById('checkoutItemId').value; const qty = Math.max(1, Number(document.getElementById('checkoutQty').value || 1)); const unitPrice = Number(document.getElementById('checkoutUnitPrice').value || 0); const clientName = document.getElementById('clientName').value.trim(); const clientContact = document.getElementById('clientContact').value.trim(); if (kind === 'products' && itemId) { const p = state.products.find((x) => x.id === itemId); if (p) { if (Number(p.stock) < qty) { toast('Stock insuffisant'); return; } p.stock = Number(p.stock) - qty; saveCol(KEYS.products, state.products); } } const inv = { id: String(Date.now()).slice(-6), date: new Date().toLocaleDateString('fr-MA'), kind, clientName, clientContact, itemLabel: document.getElementById('checkoutItemLabel').value.trim(), qty, unitPrice, total: qty * unitPrice }; state.invoices.unshift(inv); saveCol(KEYS.invoices, state.invoices); upsertClientFromSale(clientName, clientContact, kind, inv.total); closeAllModals(''); renderCatalog(); showInvoice(inv); };
-    document.getElementById('btnShareInvoiceWa').onclick = () => { const inv = state.activeInvoice; const wa = activeWaPhone(); if (!inv || !wa) return; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(`Facture #${inv.id} • ${inv.clientName} • ${inv.itemLabel} • ${inv.total} DH`)}`, '_blank', 'noopener'); };
-    document.getElementById('passForm').onsubmit = (e) => { e.preventDefault(); const creds = JSON.parse(localStorage.getItem(KEYS.auth) || 'null') || { user: 'admin', pass: '1234' }; creds.pass = document.getElementById('newPass').value; localStorage.setItem(KEYS.auth, JSON.stringify(creds)); closeAllModals(''); toast('Mot de passe mis à jour'); };
+
+    document.getElementById('btnAddClient').onclick = () => { if (!isAdminSession()) return; openModalSolo('clientFormModal'); };
+    document.getElementById('clientForm').onsubmit = (e) => { e.preventDefault(); if (!isAdminSession()) return; upsertClientFromSale(document.getElementById('newClientName').value.trim(), document.getElementById('newClientContact').value.trim(), document.getElementById('newClientSection').value, 0); e.target.reset(); closeAllModals('clientsToolsModal'); renderClients(); };
+
+    document.getElementById('itemForm').onsubmit = (e) => {
+      e.preventDefault(); if (!canManageActiveStore()) return;
+      const store = state.activeStore; const id = state.editingId || `${store}-${Date.now()}`;
+      const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || state.verifiedGmail || '') : '';
+      const base = { id, ownerEmail, name: document.getElementById('itemName').value.trim(), category: document.getElementById('itemCategory').value, iconUrl: document.getElementById('itemIconUrl').value.trim(), description: document.getElementById('itemDesc').value.trim() };
+      const upsert = (arr) => { const idx = arr.findIndex((x) => x.id === id); if (idx >= 0) arr[idx] = { ...arr[idx], ...base }; else arr.unshift(base); return arr; };
+      if (store === 'products') { base.price = Number(document.getElementById('itemPrice').value || 0); base.stock = Number(document.getElementById('itemStock').value || 0); state.products = upsert(state.products); saveCol(KEYS.products, state.products); }
+      else if (store === 'iptv') { base.price = Number(document.getElementById('itemPrice').value || 0); base.duration = document.getElementById('itemDuration').value.trim(); state.iptv = upsert(state.iptv); saveCol(KEYS.iptv, state.iptv); }
+      else if (store === 'artisans') { base.serviceName = document.getElementById('itemService').value.trim() || base.name; base.whatsapp = cleanPhone(document.getElementById('itemWhatsapp').value) || activeWaPhone(); state.artisans = upsert(state.artisans); saveCol(KEYS.artisans, state.artisans); }
+      else if (store === 'studio') { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.studio = upsert(state.studio); saveCol(KEYS.studio, state.studio); }
+      else if (store === 'panels') { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.panels = upsert(state.panels); saveCol(KEYS.panels, state.panels); }
+      else { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.apps = upsert(state.apps); saveCol(KEYS.apps, state.apps); }
+      closeAllModals(''); renderPlatformShowcaseBanner(); renderCategories(); renderCatalog(); toast('Enregistré');
+    };
+
+    document.getElementById('checkoutForm').onsubmit = (e) => { e.preventDefault(); const kind = document.getElementById('checkoutKind').value; const itemId = document.getElementById('checkoutItemId').value; const qty = Number(document.getElementById('checkoutQty').value || 1); const unitPrice = Number(document.getElementById('checkoutUnitPrice').value || 0); const total = qty * unitPrice; const clientName = document.getElementById('clientName').value.trim(); const clientContact = document.getElementById('clientContact').value.trim(); if (kind === 'products' && itemId) { const p = state.products.find((x) => x.id === itemId); if (p) { p.stock = Math.max(0, Number(p.stock || 0) - qty); saveCol(KEYS.products, state.products); } } const inv = { id: String(Date.now()).slice(-6), date: new Date().toLocaleDateString('fr-MA'), kind, clientName, clientContact, itemLabel: document.getElementById('checkoutItemLabel').value.trim(), qty, unitPrice, total }; state.invoices.unshift(inv); saveCol(KEYS.invoices, state.invoices); upsertClientFromSale(clientName, clientContact, kind, total); closeAllModals(''); renderCatalog(); showInvoice(inv); };
+    document.getElementById('btnOpenCart').onclick = openCartModal;
+    document.getElementById('btnBannerOpenCart').onclick = openCartModal;
+    document.getElementById('btnClearCart').onclick = () => { state.cart = []; saveCol(KEYS.cart, state.cart); syncCartBadges(); openCartModal(); };
+    document.getElementById('btnSendCartWa').onclick = () => { const phone = activeWaPhone(); if (!phone || !state.cart.length) return; const lines = state.cart.map((i) => `- ${i.name} × ${i.qty} (${i.price * i.qty} MAD)`); const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Commande ${state.clientServiceName || PLATFORM_NAME}:\n${lines.join('\n')}\nTotal: ${total} MAD`)}`, '_blank', 'noopener'); };
+    document.getElementById('btnShareInvoiceWa').onclick = () => { const inv = state.activeInvoice; const phone = activeWaPhone(); if (!inv || !phone) return; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Facture #${inv.id} - ${inv.clientName}: ${inv.total} DH`)}`, '_blank', 'noopener'); };
+    document.getElementById('btnCopyClientUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedClientUrl').value); } catch {} toast('Copié'); };
+    document.getElementById('btnCopyArtisansUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedArtisansUrl').value); } catch {} toast('Copié'); };
+    document.getElementById('btnCopyBannerUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedBannerUrl').value); } catch {} toast('Copié'); };
+    document.getElementById('passForm').onsubmit = (e) => { e.preventDefault(); if (!isAdminSession()) return; const auth = JSON.parse(localStorage.getItem(KEYS.auth) || '{"user":"admin","pass":"1234"}'); auth.pass = document.getElementById('newPass').value; localStorage.setItem(KEYS.auth, JSON.stringify(auth)); closeAllModals(''); toast('Mot de passe mis à jour'); };
     document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => closeAllModals(''); });
 
     syncYear(); syncCartIcons(); syncWaIcons(); detectMode(); applyLayout();
   </script>
+
 
 
 </body></html>
