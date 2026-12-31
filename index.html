@@ -629,7 +629,7 @@
       <section class="hidden" id="platformCrownBar"><div id="platformCrownMeta"></div></section>
       <div id="previewBanner" class="hidden">
         <div id="previewBrandIcon"></div><div id="previewBannerTitle"></div><span id="previewPhoneSlot"></span><div id="previewBannerSub"></div>
-        <button type="button" class="hidden" id="btnBannerOpenCart"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span id="bannerCartCount">1</span></button>
+        <button type="button" class="hidden" id="btnBannerOpenCart"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span id="bannerCartCount">0</span></button>
         <a class="hidden" id="btnBannerOrderWa" href="#"></a>
       </div>
 
@@ -744,13 +744,13 @@
 
     <div id="bottomProductDock" class="bottom-product-dock hidden" aria-label="Panier produits et commande">
       <div class="bottom-dock-summary">
-        <span id="dockCartTotal">340 MAD</span>
+        <span id="dockCartTotal">0 MAD</span>
       </div>
       <div class="bottom-dock-actions">
         <button type="button" class="btn btn-primary row-btn dock-mini-btn" id="btnOpenCart" title="Panier" aria-label="Panier">
           <span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span>
           <span>Panier</span>
-          <span class="cart-pill-count" id="cartCountBadge">1</span>
+          <span class="cart-pill-count" id="cartCountBadge">0</span>
         </button>
         <a class="btn btn-wa row-btn dock-mini-btn" id="btnTopOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20PLAY%20STORE." target="_blank" rel="noopener">
           <span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span>
@@ -1189,7 +1189,7 @@
     };
 
     const DEFAULT_ACTIVATED_GMAILS = [{"email":"hotyounes244@gmail.com","scope":"apps_reseller","serviceName":"YOUNES-TECHNIQUE","iconUrl":"https://i.ibb.co/xtmVVKTn/IMG-20261220-185042.webp","domain":"https://egliciasroku-pixel.github.io/appora/","domainLabel":"APPORA","domainLogoUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","domainIcon":"link","catalogUrl":"https://egliciasroku-pixel.github.io/appora/","whatsapp":"212650443149","isAdmin":false},{"email":"egliciasroku@gmail.com","scope":"all","serviceName":"Administration Plateforme","iconUrl":"https://i.ibb.co/KcPcksW2/1793306924381.jpg","whatsapp":"212630473498","isAdmin":true,"catalogUrl":"","domain":"","domainIcon":"link","domainLogoUrl":"","domainLabel":"","panelName":"","credits":0}];
-    const DEFAULT_APPS = [{"id":"tod-player","name":"TOD PLAYER","category":"ترفيه ورياضة • Sport","meta":"v3.4.0 • 58 MB","iconUrl":"https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp","downloadUrl":"https://www.tod.tv/","description":"مشغل TOD الرسمي • Lecteur officiel TOD"},{"id":"whatsapp","name":"WhatsApp Messenger","category":"تواصل • Social","meta":"v2.26.1 • 72 MB","iconUrl":"","downloadUrl":"https://www.whatsapp.com/android","description":"مراسلة سريعة وآمنة • Messagerie sécurisée"}];
+    const DEFAULT_APPS = [{"id":"apps-1798710990951","ownerEmail":"hotyounes244@gmail.com","name":"Ultra","category":"Sport & Divertissement","iconUrl":"https://i.ibb.co/1JncbJJV/file-00000000e35892108a679a6815658fac.png","description":"Film séries Live","meta":"v1.0.0","downloadUrl":"#"},{"id":"tod-player","name":"TOD PLAYER","category":"ترفيه ورياضة • Sport","meta":"v3.4.0 • 58 MB","iconUrl":"https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp","downloadUrl":"https://www.tod.tv/","description":"مشغل TOD الرسمي • Lecteur officiel TOD"},{"id":"whatsapp","name":"WhatsApp Messenger","category":"تواصل • Social","meta":"v2.26.1 • 72 MB","iconUrl":"","downloadUrl":"https://www.whatsapp.com/android","description":"مراسلة سريعة وآمنة • Messagerie sécurisée"}];
     const DEFAULT_PRODUCTS = [{"id":"tv-box-4k","name":"Android TV Box 4K Ultra","category":"أجهزة • TV Box","price":590,"stock":12,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"جهاز بث 4K سريع • Boîtier 4K Ultra HD"},{"id":"smart-watch","name":"Luxury Smart Watch","category":"إكسسوارات • Montres","price":340,"stock":8,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"ساعة ذكية فاخرة • Montre connectée"}];
     const DEFAULT_IPTV = [{"id":"sub-1798498822834","ownerEmail":"hotyounes244@gmail.com","name":"Abonnement Xtream/M3U (1 mois)","category":"Abonnements","price":0,"duration":"1 mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"Exp: 28/01/2027"},{"id":"iptv-12m","name":"VIP IPTV 12 Months","category":"اشتراكات • Abonnements","price":350,"duration":"12 Months • 12 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"بث مباشر 4K + مكتبة أفلام • Flux 4K & VOD"},{"id":"iptv-6m","name":"VIP IPTV 6 Months","category":"اشتراكات • Abonnements","price":220,"duration":"6 Months • 6 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"اشتراك 6 أشهر مستقر • Pack 6 mois stable"}];
     const DEFAULT_RESELLER = [{"id":"res-dino-10","name":"Panel Dino — Pack 10 Credits","panelName":"Dino","credits":10,"price":1200,"category":"Panels","iconUrl":"","description":"لوحة موزعين Dino جاهزة مع 10 Credits وتفعيل فوري."},{"id":"res-mega-20","name":"Panel Mega OTT — Pack 20 Credits","panelName":"Mega OTT","credits":20,"price":1800,"category":"Panels","iconUrl":"","description":"لوحة موزعين Mega OTT مع 20 Credits ودعم كامل."},{"id":"res-strong-50","name":"Panel Strong 4K — Pack 50 Credits","panelName":"Strong 4K","credits":50,"price":3500,"category":"Credits","iconUrl":"","description":"لوحة موزعين Strong 4K مع 50 Credits بأسعار الجملة."}];
@@ -2503,6 +2503,7 @@
 
     syncYear(); syncCartIcons(); syncWaIcons(); detectMode(); renderBannerDemoDock(); applyLayout();
   </script>
+
 
 
 
