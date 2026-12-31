@@ -386,11 +386,168 @@
     .store-tab { background: var(--glass); color: var(--muted); padding: 10px 16px; border-radius: 15px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; }
     .store-tab.active { background: linear-gradient(135deg, var(--gold-bright), var(--gold)); color: #090c10; }
 
-    .activation-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .activation-form input, .activation-form select { padding: 10px 13px; border-radius: 11px; background: rgba(255, 255, 255, 0.06); color: var(--text); font-family: inherit; font-size: 12.5px; }
-    .activation-form input { flex: 1 1 175px; }
-    .activation-form select { flex: 0 1 220px; }
-    .activation-form select option { background: #0e131b; color: #f8fafc; }
+    /* قائمة الاختيار والنماذج في التفعيل — داكنة وراقية جداً */
+    .activation-panel-box {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(245, 215, 127, 0.14), transparent 55%),
+        radial-gradient(circle at 92% 100%, rgba(20, 184, 133, 0.1), transparent 55%),
+        linear-gradient(155deg, rgba(16, 22, 34, 0.97), rgba(7, 10, 17, 0.99));
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: inset 0 1px 0 rgba(245, 215, 127, 0.28), 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+    .activation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) { .activation-grid { grid-template-columns: 1fr; } }
+
+    .luxury-scope-select-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: linear-gradient(145deg, rgba(25, 34, 52, 0.92), rgba(10, 15, 25, 0.98));
+      border-radius: 16px;
+      padding: 11px 13px;
+      box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.26), 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .luxury-scope-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--gold-bright);
+    }
+    .luxury-scope-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      background: rgba(245, 215, 127, 0.14);
+      color: #fff2c2;
+    }
+
+    /* قائمة Luxury مخصصة بديلة عن قائمة النظام البيضاء */
+    .luxury-scope-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .luxury-scope-group-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 4px 0;
+    }
+    .luxury-scope-option {
+      width: 100%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 14px;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text);
+      background: linear-gradient(145deg, rgba(22, 30, 46, 0.9), rgba(9, 13, 21, 0.98));
+      box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.16);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .luxury-scope-option:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.42);
+    }
+    .luxury-scope-option.active {
+      background:
+        radial-gradient(circle at 0% 50%, rgba(245, 215, 127, 0.22), transparent 65%),
+        linear-gradient(145deg, rgba(36, 33, 22, 0.96), rgba(13, 18, 27, 0.99));
+      box-shadow:
+        inset 0 0 0 1px rgba(245, 215, 127, 0.72),
+        0 10px 24px rgba(212, 175, 55, 0.18);
+    }
+    .luxury-scope-opt-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .luxury-scope-opt-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .luxury-scope-option.active .luxury-scope-opt-title {
+      color: var(--gold-bright);
+    }
+    .luxury-scope-opt-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .luxury-scope-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 2px rgba(245, 215, 127, 0.45);
+    }
+    .luxury-scope-option.active .luxury-scope-radio {
+      box-shadow: inset 0 0 0 2px var(--gold-bright);
+    }
+    .luxury-scope-option.active .luxury-scope-radio::after {
+      content: '';
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff0b8, var(--gold));
+      box-shadow: 0 0 10px rgba(245, 215, 127, 0.75);
+    }
+
+    .activation-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .activation-form input, .activation-form select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(9, 13, 21, 0.92);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.22), inset 0 3px 10px rgba(0, 0, 0, 0.4);
+      transition: box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .activation-form input:focus, .activation-form select:focus {
+      background: rgba(14, 21, 34, 0.98);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.65), 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+    .activation-form select option,
+    .field select option {
+      background: #0a0e16;
+      color: #f8fafc;
+      padding: 10px;
+    }
+    .activation-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
 
     .sync-paste-box { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; padding-top: 12px; box-shadow: inset 0 1px 0 rgba(245, 215, 127, 0.16); }
     .sync-paste-box textarea { width: 100%; min-height: 92px; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.36); color: #f8fafc; font-family: monospace; font-size: 11.5px; resize: vertical; }
@@ -398,7 +555,7 @@
     .sync-paste-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 
     .activation-list { display: flex; flex-direction: column; gap: 8px; }
-    .gmail-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 9px 12px; }
+    .gmail-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(9, 13, 21, 0.92)); border-radius: 14px; padding: 10px 13px; box-shadow: inset 0 0 0 1px rgba(245, 215, 127, 0.12); }
     .gmail-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--gold-bright); }
     .gmail-scope { background: rgba(20, 184, 133, 0.2); color: #6ee7b7; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; }
     .gmail-admin-badge { background: linear-gradient(135deg, var(--gold), #b48a1e); color: #090c10; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
@@ -629,7 +786,7 @@
       <section class="hidden" id="platformCrownBar"><div id="platformCrownMeta"></div></section>
       <div id="previewBanner" class="hidden">
         <div id="previewBrandIcon"></div><div id="previewBannerTitle"></div><span id="previewPhoneSlot"></span><div id="previewBannerSub"></div>
-        <button type="button" class="hidden" id="btnBannerOpenCart"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span id="bannerCartCount">0</span></button>
+        <button type="button" class="hidden" id="btnBannerOpenCart"><span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span><span id="bannerCartCount">1</span></button>
         <a class="hidden" id="btnBannerOrderWa" href="#"></a>
       </div>
 
@@ -714,7 +871,7 @@
         </section>
       </div>
 
-      <section class="luxury-banner-stage hidden" id="luxuryBannerStage" aria-label="Bannière activations et boutiques">
+      <section class="luxury-banner-stage hidden" id="luxuryBannerStage" aria-label="Bannière catalogue clients">
         <div class="banner-header-mini">
           <div class="banner-brand-lockup">
             <div class="store-icon-slot sm"><img src="https://i.ibb.co/KcPcksW2/1793306924381.jpg" alt="FAROUK LUXURY"></div>
@@ -727,12 +884,8 @@
         </div>
         <div id="bannerSlideViewport"></div>
 
-        <div class="banner-demo-dock" aria-label="Services administration et catalogue activé">
+        <div class="banner-demo-dock" aria-label="Catalogue clients activés">
           <div class="banner-dock-actions">
-            <button type="button" class="demo-master-btn" id="btnToggleBannerDemos">
-              <span>✦</span>
-              <span>خدمات Admin — FAROUK LUXURY<span class="demo-master-sub">تطبيقات • لوحات • تفعيلات • Reseller • متاجر</span></span>
-            </button>
             <button type="button" class="demo-master-btn secondary" id="btnOpenActivatedCatalog">
               <span>◈</span>
               <span>Catalogue Services &amp; Boutiques Activées<span class="demo-master-sub" id="bannerActivatedCatalogCount">1 boutique(s) &amp; service(s)</span></span>
@@ -744,13 +897,13 @@
 
     <div id="bottomProductDock" class="bottom-product-dock hidden" aria-label="Panier produits et commande">
       <div class="bottom-dock-summary">
-        <span id="dockCartTotal">0 MAD</span>
+        <span id="dockCartTotal">340 MAD</span>
       </div>
       <div class="bottom-dock-actions">
         <button type="button" class="btn btn-primary row-btn dock-mini-btn" id="btnOpenCart" title="Panier" aria-label="Panier">
           <span class="cart-ico-slot"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 7H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="9.5" cy="19.5" r="1.6" fill="currentColor"></circle><circle cx="17.5" cy="19.5" r="1.6" fill="currentColor"></circle></svg></span>
           <span>Panier</span>
-          <span class="cart-pill-count" id="cartCountBadge">0</span>
+          <span class="cart-pill-count" id="cartCountBadge">1</span>
         </button>
         <a class="btn btn-wa row-btn dock-mini-btn" id="btnTopOrderWa" href="https://wa.me/212630473498?text=Bonjour%2C%20je%20souhaite%20commander%20%3A%20PLAY%20STORE." target="_blank" rel="noopener">
           <span class="wa-slot"><svg class="wa-official-ico" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#25D366"></circle><path fill="#FFFFFF" d="M23.7 8.2A10.8 10.8 0 0 0 6.5 21.2L5 26.8l5.8-1.5a10.8 10.8 0 0 0 5.2 1.3h.01A10.8 10.8 0 0 0 23.7 8.2zm-7.7 16.6a8.9 8.9 0 0 1-4.5-1.2l-.3-.2-3.4.9.9-3.3-.2-.3a8.9 8.9 0 1 1 7.6 4.2zm4.9-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.1.2-.3.2-.6.1a7.2 7.2 0 0 1-2.1-1.3 8 8 0 0 1-1.5-1.8c-.2-.3 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.8-2c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 1.9 3 4.7 4.1.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"></path></svg></span>
@@ -764,7 +917,7 @@
     </footer>
   </div>
 
-  <!-- Domain Viewer Modal (Ouvrir - lien masqué) -->
+  <!-- Domain Viewer Modal -->
   <div id="domainViewerModal" class="modal-backdrop hidden">
     <div class="modal browser-modal">
       <div class="modal-header">
@@ -881,9 +1034,7 @@
       <form id="newActivationForm">
         <div class="field">
           <label for="actClientSelect">Client</label>
-          <select id="actClientSelect">
-            <option value="">Sélectionner un client</option>
-          </select>
+          <select id="actClientSelect"><option value="">Sélectionner un client</option></select>
         </div>
         <div class="iptv-grid-3">
           <div class="field"><label for="actClientName">Nom du client</label><input id="actClientName" type="text" required="" placeholder="Nom du client"></div>
@@ -948,14 +1099,10 @@
           </div>
           <div class="iptv-hint">Collez le lien M3U : extraction auto des identifiants et de la validité.</div>
         </div>
-
         <div class="field">
           <label for="subClientSelect">Client</label>
-          <select id="subClientSelect">
-            <option value="">Sélectionner un client</option>
-          </select>
+          <select id="subClientSelect"><option value="">Sélectionner un client</option></select>
         </div>
-
         <div class="iptv-grid-2">
           <div class="field"><label for="subClientName">Nom du client</label><input id="subClientName" type="text" required="" placeholder="Nom du client"></div>
           <div class="field">
@@ -969,12 +1116,7 @@
             </select>
           </div>
         </div>
-
-        <div class="field">
-          <label for="subServerUrl">🌐 Xtream Server / URL</label>
-          <input id="subServerUrl" type="text" placeholder="http://server.com:8080">
-        </div>
-
+        <div class="field"><label for="subServerUrl">🌐 Xtream Server / URL</label><input id="subServerUrl" type="text" placeholder="http://server.com:8080"></div>
         <div class="iptv-grid-3">
           <div class="field"><label for="subUsername">👤 Username</label><input id="subUsername" type="text" placeholder="Username"></div>
           <div class="field"><label for="subPassword">🔑 Password</label><input id="subPassword" type="text" placeholder="Password"></div>
@@ -988,26 +1130,18 @@
             </select>
           </div>
         </div>
-
         <div class="iptv-grid-3">
           <div class="field"><label for="subStartDate">📅 Date début</label><input id="subStartDate" type="date" required=""></div>
           <div class="field"><label for="subExpiryPreview">⏳ Date d'expiration (Détectée)</label><div id="subExpiryPreview" class="iptv-expiry-preview">Ex: —</div></div>
           <div class="field"><label for="subPrice">Prix (DH)</label><input id="subPrice" type="number" min="0" step="0.01" value="0.00" required=""></div>
         </div>
-
-        <div class="field">
-          <label for="subNote">📝 Note / Remarque</label>
-          <textarea id="subNote" rows="2" placeholder="Remarque / Server / Détails"></textarea>
-        </div>
-
-        <div class="modal-footer">
-          <button type="submit" class="btn btn-emerald iptv-submit-btn">📡+ Créer l'abonnement</button>
-        </div>
+        <div class="field"><label for="subNote">📝 Note / Remarque</label><textarea id="subNote" rows="2" placeholder="Remarque / Server / Détails"></textarea></div>
+        <div class="modal-footer"><button type="submit" class="btn btn-emerald iptv-submit-btn">📡+ Créer l'abonnement</button></div>
       </form>
     </div>
   </div>
 
-  <!-- Activated Services & Stores Catalog Modal (Liens clients uniquement) -->
+  <!-- Activated Services & Stores Catalog Modal -->
   <div id="activatedCatalogModal" class="modal-backdrop hidden">
     <div class="modal wide">
       <div class="modal-header">
@@ -1028,56 +1162,130 @@
       <section class="modal-section">
         <h4><span>Activation Gmail &amp; Lien Catalogue Client</span><span style="font-size:11px;color:var(--muted);" id="activatedCountLabel">2 activé(s)</span></h4>
         <form id="activateGmailForm" class="activation-form">
-          <input id="clientGmailInput" type="email" required="" placeholder="client@gmail.com">
-          <select id="clientStoreScope">
-            <option value="reseller">Reseller Vendeur</option>
-            <option value="apps_reseller">PLAY STORE + Reseller Vendeur (معاً)</option>
-            <option value="apps">1. PLAY STORE (لوحده)</option>
-            <option value="products">المتاجر والخدمات (Boutique)</option>
-            <option value="iptv">التفعيلات (IPTV &amp; Activations)</option>
-            <option value="artisans">Artisans &amp; Pros</option>
-            <option value="studio">صناعة التطبيقات (Apps/APK)</option>
-            <option value="panels">اللوحات (Panels &amp; Dashboards)</option>
-            <option value="all">Tout (Admin complet)</option>
-          </select>
-          <input id="clientServiceInput" type="text" placeholder="Nom du service / boutique">
-          <input id="clientLogoInput" type="url" placeholder="URL logo (visible dans la boutique)">
-          <input id="clientDomainLabelInput" type="text" placeholder="اسم الرابط المخفي (يظهر مع Ouvrir)">
-          <input id="clientDomainInput" type="url" placeholder="Domain / Lien مخفي (ex: https://shop.example.com)">
-          <input id="clientDomainLogoInput" type="url" placeholder="URL لوغو الرابط (صورة دائرية 100%)">
-          <input id="clientWhatsappInput" type="tel" placeholder="WhatsApp client (ex: 212650443149)">
-          <button type="submit" id="btnSubmitActivateGmail" class="btn btn-emerald row-btn">Activer</button>
-          <button type="button" id="btnCancelEditGmail" class="btn btn-outline btn-sm hidden">إلغاء التعديل</button>
-        </form>
-        <div class="activation-list" id="activatedGmailsList">
-          <div class="gmail-row">
-            <div class="gmail-meta">
-              <span>hotyounes244@gmail.com</span>
-              
-              <span class="gmail-scope">PLAY STORE + Reseller</span>
-              <span class="gmail-domain-badge"><img class="domain-round-thumb" src="https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png" alt=""> APPORA</span>
-              <span class="gmail-wa-badge">+212650443149</span>
-            </div>
-            <div class="gmail-link-box">
-              <a class="btn btn-emerald btn-sm" href="http://localhost:8080/stream.html?shop=hotyounes244" target="_blank" rel="noopener">Ouvrir</a>
-              <button type="button" class="btn btn-soft btn-sm" data-copy-link="http://localhost:8080/stream.html?shop=hotyounes244">Copier lien clients</button>
-              <button type="button" class="btn btn-primary btn-sm" data-edit-gmail="hotyounes244@gmail.com">تعديل</button><button type="button" class="btn btn-danger btn-sm" data-rm="hotyounes244@gmail.com">×</button>
+          <div class="activation-panel-box">
+            <div class="activation-grid">
+              <div class="luxury-scope-select-wrap" style="grid-column: 1 / -1;">
+                <div class="luxury-scope-label"><span>✦ GMAIL CLIENT</span><span class="luxury-scope-tag">ACCESS</span></div>
+                <input id="clientGmailInput" type="email" required="" placeholder="client@gmail.com">
+              </div>
+
+              <div class="luxury-scope-select-wrap" style="grid-column: 1 / -1;">
+                <div class="luxury-scope-label">
+                  <span>◈ اختيار الخدمة أو المتجر (Luxury List)</span>
+                  <span class="luxury-scope-tag" id="scopePreviewBadge">RESELLER VENDEUR</span>
+                </div>
+                <select id="clientStoreScope" class="hidden" aria-label="اختيار الخدمة أو المتجر">
+                  <option value="reseller">Reseller Vendeur</option>
+                  <option value="apps_reseller">PLAY STORE + Reseller Vendeur</option>
+                  <option value="apps">PLAY STORE</option>
+                  <option value="products">المتاجر والخدمات</option>
+                  <option value="iptv">التفعيلات (IPTV)</option>
+                  <option value="artisans">Artisans &amp; Pros</option>
+                  <option value="studio">صناعة التطبيقات</option>
+                  <option value="panels">اللوحات (Panels)</option>
+                  <option value="all">Tout (Admin complet)</option>
+                </select>
+                <div id="luxuryScopePicker" class="luxury-scope-picker" role="radiogroup" aria-label="قائمة الخدمات">
+        <div class="luxury-scope-group-title">توزيع ومبيعات</div>
+        
+          <button type="button" class="luxury-scope-option active" role="radio" aria-checked="true" data-scope-val="reseller">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">Reseller Vendeur</span>
+              <span class="luxury-scope-opt-sub">Panels &amp; Credits للموزعين</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="apps_reseller">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">PLAY STORE + Reseller Vendeur</span>
+              <span class="luxury-scope-opt-sub">تطبيقات رسمية + توزيع معاً</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="products">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">المتاجر والخدمات</span>
+              <span class="luxury-scope-opt-sub">Boutique • منتجات وفواتير</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+      
+        <div class="luxury-scope-group-title">تطبيقات واشتراكات</div>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="apps">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">PLAY STORE</span>
+              <span class="luxury-scope-opt-sub">متجر التطبيقات (لوحده)</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="iptv">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">التفعيلات • IPTV &amp; Activations</span>
+              <span class="luxury-scope-opt-sub">إدارة الاشتراكات والزبائن</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="artisans">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">Artisans &amp; Pros</span>
+              <span class="luxury-scope-opt-sub">دليل المهنيين وطلب WhatsApp</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+      
+        <div class="luxury-scope-group-title">إدارة وتقنية</div>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="studio">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">صناعة التطبيقات • Apps / APK</span>
+              <span class="luxury-scope-opt-sub">تطوير واجهات وتطبيقات</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="panels">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">اللوحات • Panels &amp; Dashboards</span>
+              <span class="luxury-scope-opt-sub">لوحات التحكم والتفعيل</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+          <button type="button" class="luxury-scope-option " role="radio" aria-checked="false" data-scope-val="all">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">Tout • Admin Complet</span>
+              <span class="luxury-scope-opt-sub">صلاحيات كاملة للمنصة</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        
+      </div>
+              </div>
             </div>
           </div>
-          <div class="gmail-row">
-            <div class="gmail-meta">
-              <span>egliciasroku@gmail.com</span>
-              <span class="gmail-admin-badge">ADMIN</span>
-              <span class="gmail-scope">Tout</span>
-              
-              <span class="gmail-wa-badge">+212630473498</span>
-            </div>
-            <div class="gmail-link-box">
-              <a class="btn btn-emerald btn-sm" href="http://localhost:8080/stream.html?shop=egliciasroku" target="_blank" rel="noopener">Ouvrir</a>
-              <button type="button" class="btn btn-soft btn-sm" data-copy-link="http://localhost:8080/stream.html?shop=egliciasroku">Copier lien clients</button>
-              
-            </div>
-          </div></div>
+
+          <div class="activation-grid">
+            <input id="clientServiceInput" type="text" placeholder="Nom du service / boutique">
+            <input id="clientLogoInput" type="url" placeholder="URL logo (visible dans la boutique)">
+            <input id="clientDomainLabelInput" type="text" placeholder="اسم الرابط المخفي (يظهر مع Ouvrir)">
+            <input id="clientDomainInput" type="url" placeholder="Domain / Lien مخفي (ex: https://shop.example.com)">
+            <input id="clientDomainLogoInput" type="url" placeholder="URL لوغو الرابط (صورة دائرية 100%)">
+            <input id="clientWhatsappInput" type="tel" placeholder="WhatsApp client (ex: 212650443149)">
+          </div>
+
+          <div class="activation-actions-bar">
+            <button type="button" id="btnCancelEditGmail" class="btn btn-outline btn-sm hidden">إلغاء التعديل</button>
+            <button type="submit" id="btnSubmitActivateGmail" class="btn btn-primary row-btn">✦ Activer</button>
+          </div>
+        </form>
+        <div class="activation-list" id="activatedGmailsList"></div>
 
         <div class="sync-paste-box">
           <h4><span>Coller et appliquer les données client (FAROUK_SYNC / FAROUK_SYNC_PART)</span></h4>
@@ -1096,7 +1304,7 @@
           <div class="stat-card"><div class="stat-label">Clients produits</div><div class="stat-val" id="statClientsProducts">0</div></div>
           <div class="stat-card"><div class="stat-label">Clients IPTV</div><div class="stat-val" id="statClientsIptv">1</div></div>
         </div>
-        <div class="table-wrap"><table><thead><tr><th>Client</th><th>Contact</th><th>Section</th><th>Opérations</th><th>Total</th><th>Action</th></tr></thead><tbody id="clientsTableBody"><tr><td><strong>Farouk</strong></td><td>IPTV</td><td>التفعيلات (IPTV)</td><td>1</td><td>0 MAD</td><td><button type="button" class="btn btn-danger btn-sm" data-rm-client="1798498822838">Supprimer</button></td></tr></tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th>Client</th><th>Contact</th><th>Section</th><th>Opérations</th><th>Total</th><th>Action</th></tr></thead><tbody id="clientsTableBody"></tbody></table></div>
       </section>
     </div>
   </div>
@@ -1118,6 +1326,59 @@
     const ADMIN_GMAIL = 'egliciasroku@gmail.com';
     const ADMIN_WHATSAPP = '212630473498';
     const SYNC_CHUNK_SIZE = 700;
+
+    const SCOPE_GROUPS = [
+      {
+        label: 'توزيع ومبيعات',
+        items: [
+          { value: 'reseller', title: 'Reseller Vendeur', sub: 'Panels & Credits للموزعين' },
+          { value: 'apps_reseller', title: 'PLAY STORE + Reseller Vendeur', sub: 'تطبيقات رسمية + توزيع معاً' },
+          { value: 'products', title: 'المتاجر والخدمات', sub: 'Boutique • منتجات وفواتير' }
+        ]
+      },
+      {
+        label: 'تطبيقات واشتراكات',
+        items: [
+          { value: 'apps', title: 'PLAY STORE', sub: 'متجر التطبيقات (لوحده)' },
+          { value: 'iptv', title: 'التفعيلات • IPTV & Activations', sub: 'إدارة الاشتراكات والزبائن' },
+          { value: 'artisans', title: 'Artisans & Pros', sub: 'دليل المهنيين وطلب WhatsApp' }
+        ]
+      },
+      {
+        label: 'إدارة وتقنية',
+        items: [
+          { value: 'studio', title: 'صناعة التطبيقات • Apps / APK', sub: 'تطوير واجهات وتطبيقات' },
+          { value: 'panels', title: 'اللوحات • Panels & Dashboards', sub: 'لوحات التحكم والتفعيل' },
+          { value: 'all', title: 'Tout • Admin Complet', sub: 'صلاحيات كاملة للمنصة' }
+        ]
+      }
+    ];
+
+    function renderLuxuryScopePicker() {
+      const sel = document.getElementById('clientStoreScope');
+      const host = document.getElementById('luxuryScopePicker');
+      if (!sel || !host) return;
+      const current = sel.value || 'reseller';
+      host.innerHTML = SCOPE_GROUPS.map((grp) => `
+        <div class="luxury-scope-group-title">${grp.label}</div>
+        ${grp.items.map((it) => `
+          <button type="button" class="luxury-scope-option ${it.value === current ? 'active' : ''}" role="radio" aria-checked="${it.value === current}" data-scope-val="${it.value}">
+            <span class="luxury-scope-opt-left">
+              <span class="luxury-scope-opt-title">${it.title}</span>
+              <span class="luxury-scope-opt-sub">${it.sub}</span>
+            </span>
+            <span class="luxury-scope-radio"></span>
+          </button>
+        `).join('')}
+      `).join('');
+
+      host.querySelectorAll('[data-scope-val]').forEach((btn) => {
+        btn.onclick = () => {
+          sel.value = btn.dataset.scopeVal;
+          sel.dispatchEvent(new Event('change'));
+        };
+      });
+    }
 
     function cleanPhone(v) { return String(v || '').replace(/[^\d]/g, ''); }
     function normalizeDomainUrl(v) {
@@ -1188,8 +1449,8 @@
       clients: { title: 'Clients', sub: 'Historique & activations', badge: 'CLIENTS', heroSub: 'Gestion des clients', isLatin: false }
     };
 
-    const DEFAULT_ACTIVATED_GMAILS = [{"email":"hotyounes244@gmail.com","scope":"apps_reseller","serviceName":"YOUNES-TECHNIQUE","iconUrl":"https://i.ibb.co/xtmVVKTn/IMG-20261220-185042.webp","domain":"https://egliciasroku-pixel.github.io/appora/","domainLabel":"APPORA","domainLogoUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","domainIcon":"link","catalogUrl":"https://egliciasroku-pixel.github.io/appora/","whatsapp":"212650443149","isAdmin":false},{"email":"egliciasroku@gmail.com","scope":"all","serviceName":"Administration Plateforme","iconUrl":"https://i.ibb.co/KcPcksW2/1793306924381.jpg","whatsapp":"212630473498","isAdmin":true,"catalogUrl":"","domain":"","domainIcon":"link","domainLogoUrl":"","domainLabel":"","panelName":"","credits":0}];
-    const DEFAULT_APPS = [{"id":"apps-1798710990951","ownerEmail":"hotyounes244@gmail.com","name":"Ultra","category":"Sport & Divertissement","iconUrl":"https://i.ibb.co/1JncbJJV/file-00000000e35892108a679a6815658fac.png","description":"Film séries Live","meta":"v1.0.0","downloadUrl":"#"},{"id":"tod-player","name":"TOD PLAYER","category":"ترفيه ورياضة • Sport","meta":"v3.4.0 • 58 MB","iconUrl":"https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp","downloadUrl":"https://www.tod.tv/","description":"مشغل TOD الرسمي • Lecteur officiel TOD"},{"id":"whatsapp","name":"WhatsApp Messenger","category":"تواصل • Social","meta":"v2.26.1 • 72 MB","iconUrl":"","downloadUrl":"https://www.whatsapp.com/android","description":"مراسلة سريعة وآمنة • Messagerie sécurisée"}];
+    const DEFAULT_ACTIVATED_GMAILS = [{"email":"hotyounes244@gmail.com","scope":"iptv","serviceName":"YOUNES-TECHNIQUE","iconUrl":"https://i.ibb.co/xtmVVKTn/IMG-20261220-185042.webp","domain":"https://egliciasroku-pixel.github.io/appora/","domainLabel":"APPORA","domainLogoUrl":"https://i.ibb.co/pvSPRDyc/file-000000008c249210a674a1f2c0bcec6f.png","domainIcon":"link","catalogUrl":"https://egliciasroku-pixel.github.io/appora/","whatsapp":"212650443149","isAdmin":false},{"email":"egliciasroku@gmail.com","scope":"all","serviceName":"Administration Plateforme","iconUrl":"https://i.ibb.co/KcPcksW2/1793306924381.jpg","whatsapp":"212630473498","isAdmin":true,"catalogUrl":"","domain":"","domainIcon":"link","domainLogoUrl":"","domainLabel":"","panelName":"","credits":0}];
+    const DEFAULT_APPS = [{"id":"tod-player","name":"TOD PLAYER","category":"ترفيه ورياضة • Sport","meta":"v3.4.0 • 58 MB","iconUrl":"https://i.ibb.co/TBZDvxCz/IMG-20261108-WA0017.webp","downloadUrl":"https://www.tod.tv/","description":"مشغل TOD الرسمي • Lecteur officiel TOD"},{"id":"whatsapp","name":"WhatsApp Messenger","category":"تواصل • Social","meta":"v2.26.1 • 72 MB","iconUrl":"","downloadUrl":"https://www.whatsapp.com/android","description":"مراسلة سريعة وآمنة • Messagerie sécurisée"}];
     const DEFAULT_PRODUCTS = [{"id":"tv-box-4k","name":"Android TV Box 4K Ultra","category":"أجهزة • TV Box","price":590,"stock":12,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"جهاز بث 4K سريع • Boîtier 4K Ultra HD"},{"id":"smart-watch","name":"Luxury Smart Watch","category":"إكسسوارات • Montres","price":340,"stock":8,"iconUrl":"https://i.ibb.co/Z6Pfs4Yh/IMG-20261104-145706.jpg","description":"ساعة ذكية فاخرة • Montre connectée"}];
     const DEFAULT_IPTV = [{"id":"sub-1798498822834","ownerEmail":"hotyounes244@gmail.com","name":"Abonnement Xtream/M3U (1 mois)","category":"Abonnements","price":0,"duration":"1 mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"Exp: 28/01/2027"},{"id":"iptv-12m","name":"VIP IPTV 12 Months","category":"اشتراكات • Abonnements","price":350,"duration":"12 Months • 12 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"بث مباشر 4K + مكتبة أفلام • Flux 4K & VOD"},{"id":"iptv-6m","name":"VIP IPTV 6 Months","category":"اشتراكات • Abonnements","price":220,"duration":"6 Months • 6 Mois","iconUrl":"https://i.ibb.co/NnC9j23x/IMG-20261017-004416.webp","description":"اشتراك 6 أشهر مستقر • Pack 6 mois stable"}];
     const DEFAULT_RESELLER = [{"id":"res-dino-10","name":"Panel Dino — Pack 10 Credits","panelName":"Dino","credits":10,"price":1200,"category":"Panels","iconUrl":"","description":"لوحة موزعين Dino جاهزة مع 10 Credits وتفعيل فوري."},{"id":"res-mega-20","name":"Panel Mega OTT — Pack 20 Credits","panelName":"Mega OTT","credits":20,"price":1800,"category":"Panels","iconUrl":"","description":"لوحة موزعين Mega OTT مع 20 Credits ودعم كامل."},{"id":"res-strong-50","name":"Panel Strong 4K — Pack 50 Credits","panelName":"Strong 4K","credits":50,"price":3500,"category":"Credits","iconUrl":"","description":"لوحة موزعين Strong 4K مع 50 Credits بأسعار الجملة."}];
@@ -1371,6 +1632,12 @@
     function saveCol(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
     function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.add('hidden'), 2600); }
     function scopeText(scope) { return ({ all: 'Tout', apps: 'PLAY STORE', products: 'المتاجر والخدمات', iptv: 'التفعيلات (IPTV)', reseller: 'Reseller Vendeur', apps_reseller: 'PLAY STORE + Reseller', artisans: 'Artisans & Pros', studio: 'صناعة التطبيقات', panels: 'اللوحات (Panels)' })[scope] || 'المتاجر والخدمات'; }
+    function syncScopePreviewBadge() {
+      const sel = document.getElementById('clientStoreScope');
+      const badge = document.getElementById('scopePreviewBadge');
+      if (sel && badge) badge.textContent = scopeText(sel.value).toUpperCase();
+      renderLuxuryScopePicker();
+    }
 
     function buildBuyerCatalogUrl(scope, _whatsapp, serviceName = '', _iconUrl = '', email = '', domain = '') {
       const safeScope = ['apps', 'products', 'iptv', 'reseller', 'apps_reseller', 'artisans', 'studio', 'panels'].includes(scope) ? scope : 'products';
@@ -1525,13 +1792,30 @@
 
     function buildBannerSlides() {
       const slides = [];
-      state.reseller.forEach((r) => slides.push({ kind: 'reseller', storeLabel: 'Reseller Vendeur • Admin', title: r.name, desc: `${r.description || ''} (Panel: ${r.panelName || '—'} • ${r.credits || 0} Credits)`, iconUrl: r.iconUrl || '', badge1: `${r.credits || 0} Credits`, phone: formatDisplayPhone(ADMIN_WHATSAPP), waUrl: orderWaUrl(r.name, ADMIN_WHATSAPP) }));
-      state.studio.forEach((st) => slides.push({ kind: 'studio', storeLabel: 'صناعة التطبيقات • Admin', title: st.name, desc: `${st.description} (${st.meta || 'Custom Build'})`, iconUrl: st.iconUrl || '', badge1: st.category || 'Apps • Web', phone: formatDisplayPhone(ADMIN_WHATSAPP), waUrl: orderWaUrl(st.name, ADMIN_WHATSAPP) }));
-      state.panels.forEach((pn) => slides.push({ kind: 'panels', storeLabel: 'اللوحات • Admin', title: pn.name, desc: `${pn.description} (${pn.meta || 'Panel'})`, iconUrl: pn.iconUrl || '', badge1: pn.category || 'Panels', phone: formatDisplayPhone(ADMIN_WHATSAPP), waUrl: orderWaUrl(pn.name, ADMIN_WHATSAPP) }));
-      state.activatedGmails.filter((g) => !isAdminAccount(g.email)).forEach((g) => {
-        const wa = cleanPhone(g.whatsapp || ''); const scopeLabel = scopeText(g.scope); const isArt = g.scope === 'artisans';
-        slides.push({ kind: g.scope === 'products' ? 'products' : g.scope === 'iptv' ? 'iptv' : (g.scope === 'reseller' || g.scope === 'apps_reseller') ? 'reseller' : g.scope === 'panels' ? 'panels' : g.scope === 'studio' ? 'studio' : isArt ? 'artisans' : 'clients', storeLabel: isArt ? 'Artisans & Pros' : `Boutique activée • ${scopeLabel}`, title: g.serviceName || (isArt ? 'Service pro' : scopeLabel), desc: isArt ? 'Service professionnel activé pour commande directe WhatsApp.' : `Boutique ${scopeLabel} disponible.`, iconUrl: g.iconUrl || '', badge1: scopeLabel, phone: formatDisplayPhone(wa), waUrl: wa ? `https://wa.me/${wa}` : '#' });
-      });
+      state.activatedGmails
+        .filter((g) => !isAdminAccount(g.email))
+        .forEach((g) => {
+          const wa = cleanPhone(g.whatsapp || '');
+          const scopeLabel = scopeText(g.scope);
+          const isArt = g.scope === 'artisans';
+          slides.push({
+            kind: g.scope === 'products' ? 'products'
+              : g.scope === 'iptv' ? 'iptv'
+              : (g.scope === 'reseller' || g.scope === 'apps_reseller') ? 'reseller'
+              : g.scope === 'panels' ? 'panels'
+              : g.scope === 'studio' ? 'studio'
+              : isArt ? 'artisans' : 'clients',
+            storeLabel: isArt ? 'Catalogue Client • Artisans & Pros' : `Catalogue Client • ${scopeLabel}`,
+            title: g.serviceName || (isArt ? 'Service pro' : scopeLabel),
+            desc: isArt
+              ? 'Service professionnel activé pour commande directe WhatsApp.'
+              : `Boutique ${scopeLabel} disponible dans le catalogue clients.`,
+            iconUrl: g.iconUrl || '',
+            badge1: scopeLabel,
+            phone: formatDisplayPhone(wa),
+            waUrl: wa ? `https://wa.me/${wa}` : '#'
+          });
+        });
       return slides;
     }
 
@@ -1553,15 +1837,23 @@
       const hideBanner = state.adminCleanMode || state.bannerDemosOpen || state.isClientPortalIsolated || state.isBuyerCatalogMode || state.isDemoPureStore;
       if (hideBanner) { stage.classList.add('hidden'); stopBannerLoop(); return; }
       stage.classList.remove('hidden');
-      document.getElementById('bannerWaSub').innerHTML = `<span class="meta-info-pill">Boutiques & services activés</span><a class="wa-number-pill" href="https://wa.me/${ADMIN_WHATSAPP}" target="_blank" rel="noopener"><span class="wa-number-dot"></span><span>${formatDisplayPhone(ADMIN_WHATSAPP)}</span></a>`;
-      const slides = buildBannerSlides(); state.bannerIndex = state.bannerIndex % slides.length; const cur = slides[state.bannerIndex];
+      document.getElementById('bannerWaSub').innerHTML = `<span class="meta-info-pill">Catalogue clients & boutiques activées</span><a class="wa-number-pill" href="https://wa.me/${ADMIN_WHATSAPP}" target="_blank" rel="noopener"><span class="wa-number-dot"></span><span>${formatDisplayPhone(ADMIN_WHATSAPP)}</span></a>`;
+      const slides = buildBannerSlides();
+      if (!slides.length) {
+        document.getElementById('bannerSlideViewport').innerHTML = `<div class="banner-slide-card"><div class="store-icon-slot xl">${nativeIconHtml('clients')}</div><div><div class="banner-store-tag">Catalogue Clients</div><div class="banner-item-title">Aucune boutique client activée</div><p class="banner-item-desc">Activez un compte client depuis Administration → Clients & Activation.</p></div><div></div></div>`;
+        document.getElementById('bannerSlideCounter').textContent = '0 / 0';
+        stopBannerLoop();
+        return;
+      }
+      state.bannerIndex = state.bannerIndex % slides.length;
+      const cur = slides[state.bannerIndex];
       document.getElementById('bannerSlideViewport').innerHTML = `<div class="banner-slide-card"><div class="store-icon-slot xl">${nativeIconHtml(cur.kind, cur.iconUrl)}</div><div><div class="banner-store-tag">${cur.storeLabel}</div><div class="banner-item-title">${cur.title}</div><p class="banner-item-desc">${cur.desc}</p><div class="banner-item-meta-grid"><span class="badge">${cur.badge1}</span>${cur.phone ? `<span class="banner-num-pill">${cur.phone}</span>` : ''}</div></div><div>${cur.waUrl !== '#' ? `<a class="btn btn-wa row-btn" href="${cur.waUrl}" target="_blank" rel="noopener">${WA_OFFICIAL_SVG}<span>WhatsApp</span></a>` : ''}</div></div>`;
       document.getElementById('bannerSlideCounter').textContent = `${state.bannerIndex + 1} / ${slides.length}`;
       startBannerLoop();
     }
 
     function stopBannerLoop() { if (bannerTimer) { clearInterval(bannerTimer); bannerTimer = null; } }
-    function startBannerLoop() { stopBannerLoop(); if (!state.bannerPlaying || state.bannerDemosOpen || state.adminCleanMode) return; bannerTimer = setInterval(() => { const slides = buildBannerSlides(); state.bannerIndex = (state.bannerIndex + 1) % slides.length; renderLuxuryBannerStage(); }, BANNER_SLIDE_MS); }
+    function startBannerLoop() { stopBannerLoop(); if (!state.bannerPlaying || state.bannerDemosOpen || state.adminCleanMode) return; bannerTimer = setInterval(() => { const slides = buildBannerSlides(); if (!slides.length) return; state.bannerIndex = (state.bannerIndex + 1) % slides.length; renderLuxuryBannerStage(); }, BANNER_SLIDE_MS); }
 
     function renderPlatformShowcaseBanner() {
       const banner = document.getElementById('platformShowcaseBanner');
@@ -2009,8 +2301,10 @@
       editingActivatedEmail = '';
       const form = document.getElementById('activateGmailForm');
       if (form) form.reset();
+      document.getElementById('clientStoreScope').value = 'reseller';
+      syncScopePreviewBadge();
       const submitBtn = document.getElementById('btnSubmitActivateGmail');
-      if (submitBtn) submitBtn.textContent = 'Activer';
+      if (submitBtn) submitBtn.textContent = '✦ Activer';
       document.getElementById('btnCancelEditGmail')?.classList.add('hidden');
     }
 
@@ -2021,6 +2315,7 @@
       editingActivatedEmail = target.email;
       document.getElementById('clientGmailInput').value = target.email || '';
       document.getElementById('clientStoreScope').value = target.scope || 'products';
+      syncScopePreviewBadge();
       document.getElementById('clientServiceInput').value = target.serviceName || '';
       document.getElementById('clientLogoInput').value = target.iconUrl || '';
       document.getElementById('clientDomainLabelInput').value = target.domainLabel || '';
@@ -2283,67 +2578,84 @@
     document.getElementById('btnClientReturnToMgmt').onclick = clientReturnToMgmt;
     document.getElementById('btnToggleActivatedVault').onclick = () => { state.activatedVaultExpanded = !state.activatedVaultExpanded; renderActivatedVault(); };
     document.getElementById('btnOpenActivatedCatalog').onclick = openActivatedCatalogModal;
-    document.getElementById('btnToggleBannerDemos').onclick = openDemoPickerOnly;
     document.getElementById('btnDemoOpenGmailGate').onclick = openGmailGateFromDemo;
-    document.getElementById('btnProceedToGmail').onclick = () => { state.showOrderScreen = false; applyLayout(); };
-    document.getElementById('btnOpenServicesVault').onclick = () => { state.vaultOpen = true; applyLayout(); };
-    document.getElementById('btnOpenCart').onclick = openCartModal;
-    document.getElementById('btnBannerOpenCart').onclick = openCartModal;
-    document.getElementById('btnClientPortalLogout').onclick = resetClientPortalSession;
     document.getElementById('btnExportClientWa').onclick = exportClientDataToAdminWa;
     document.getElementById('btnApplyClientSync').onclick = applyClientSyncPayload;
     document.getElementById('btnClearSyncPaste').onclick = () => { document.getElementById('clientSyncPasteInput').value = ''; document.getElementById('clientSyncStatus').textContent = ''; };
-    document.getElementById('btnClearCart').onclick = () => { state.cart = []; saveCol(KEYS.cart, state.cart); syncCartBadges(); openCartModal(); };
-    document.getElementById('btnSendCartWa').onclick = () => { if (!state.cart.length) { toast('Panier vide'); return; } const phone = activeWaPhone(); if (!phone) { toast('Numéro WhatsApp non défini'); return; } let total = 0; const lines = state.cart.map((x) => { const sub = Number(x.price || 0) * Number(x.qty || 1); total += sub; return `- ${x.name} × ${x.qty} = ${sub} MAD`; }); window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Bonjour, nouvelle commande :\n${lines.join('\n')}\nTotal : ${total} MAD`) }`, '_blank', 'noopener'); };
-    document.getElementById('btnCopyBuyerCatalog').onclick = async () => { const url = getCurrentClientUrl(); try { await navigator.clipboard.writeText(url); } catch {} toast('Lien clients copié'); };
+    document.getElementById('btnClientPortalLogout').onclick = resetClientPortalSession;
+    document.getElementById('btnProceedToGmail').onclick = () => { state.showOrderScreen = false; document.getElementById('gmailStage').classList.remove('hidden'); document.getElementById('credsStage').classList.add('hidden'); applyLayout(); };
+    document.getElementById('btnOpenServicesVault').onclick = () => { state.vaultOpen = true; applyLayout(); };
+    document.getElementById('clientStoreScope').onchange = syncScopePreviewBadge;
+    document.getElementById('btnCancelEditGmail').onclick = resetActivateGmailForm;
 
     document.getElementById('btnVerifyGmail').onclick = () => {
-      const email = document.getElementById('loginGmail').value.trim().toLowerCase(); const err = document.getElementById('loginError'); ensureAdminInGmails();
-      const found = state.activatedGmails.find((g) => g.email === email);
-      if (!found) { err.textContent = 'Adresse Gmail non activée.'; err.classList.remove('hidden'); return; }
-      err.classList.add('hidden'); state.gmailVerified = true; state.verifiedGmail = email; state.verifiedScope = found.scope; state.verifiedWhatsapp = cleanPhone(found.whatsapp || ''); state.verifiedServiceName = found.serviceName || ''; state.verifiedIconUrl = found.iconUrl || ''; state.verifiedDomain = normalizeDomainUrl(found.domain || found.catalogUrl || ''); state.verifiedDomainLabel = String(found.domainLabel || found.serviceName || '').trim(); state.verifiedDomainLogoUrl = normalizeDomainUrl(found.domainLogoUrl || found.iconUrl || ''); state.verifiedDomainIcon = found.domainIcon || 'link';
-      document.getElementById('verifiedGmailLabel').textContent = `${email} (${scopeText(found.scope)})`; document.getElementById('gmailStage').classList.add('hidden'); document.getElementById('credsStage').classList.remove('hidden');
-      const isAdm = isAdminAccount(email); document.getElementById('clientPortalDirectBox').classList.toggle('hidden', isAdm); document.getElementById('adminCredsFields').classList.toggle('hidden', !isAdm); syncNativeIcons();
+      const email = document.getElementById('loginGmail').value.trim().toLowerCase();
+      const found = state.activatedGmails.find((g) => g.email.toLowerCase() === email);
+      if (!found) { document.getElementById('loginError').textContent = 'Cet e-mail Gmail n’est pas activé.'; document.getElementById('loginError').classList.remove('hidden'); return; }
+      document.getElementById('loginError').classList.add('hidden');
+      state.gmailVerified = true; state.verifiedGmail = found.email; state.verifiedScope = found.scope; state.verifiedWhatsapp = cleanPhone(found.whatsapp || ''); state.verifiedServiceName = found.serviceName || ''; state.verifiedIconUrl = found.iconUrl || ''; state.verifiedDomain = normalizeDomainUrl(found.domain || found.catalogUrl || ''); state.verifiedDomainLabel = String(found.domainLabel || found.serviceName || '').trim(); state.verifiedDomainLogoUrl = normalizeDomainUrl(found.domainLogoUrl || found.iconUrl || ''); state.verifiedDomainIcon = found.domainIcon || 'link';
+      document.getElementById('verifiedGmailLabel').textContent = `${found.email} (${scopeText(found.scope)})`;
+      document.getElementById('gmailStage').classList.add('hidden'); document.getElementById('credsStage').classList.remove('hidden');
+      const isAdmin = isAdminAccount(found.email);
+      document.getElementById('clientPortalDirectBox').classList.toggle('hidden', isAdmin);
+      document.getElementById('adminCredsFields').classList.toggle('hidden', !isAdmin); syncNativeIcons();
     };
     document.getElementById('btnChangeGmail').onclick = () => { state.gmailVerified = false; document.getElementById('credsStage').classList.add('hidden'); document.getElementById('gmailStage').classList.remove('hidden'); syncNativeIcons(); };
     document.getElementById('btnEnterClientPortal').onclick = () => {
       if (!state.gmailVerified || isAdminAccount(state.verifiedGmail)) return;
-      const rawScope = state.verifiedScope || 'products'; const sc = defaultStoreForScope(rawScope);
-      state.isClientMode = true; state.isClientPortalIsolated = true; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.clientMgmtExpanded = false; state.isArtisansOnlyMode = rawScope === 'artisans'; state.clientScope = rawScope; state.activeStore = sc; state.clientEmail = state.verifiedGmail; state.clientWhatsapp = cleanPhone(state.verifiedWhatsapp || ''); state.clientServiceName = state.verifiedServiceName || scopeText(rawScope); state.clientIconUrl = state.verifiedIconUrl || ''; state.clientDomain = normalizeDomainUrl(state.verifiedDomain || ''); state.clientDomainLabel = String(state.verifiedDomainLabel || state.verifiedServiceName || '').trim(); state.clientDomainLogoUrl = normalizeDomainUrl(state.verifiedDomainLogoUrl || state.verifiedIconUrl || ''); state.clientDomainIcon = state.verifiedDomainIcon || 'link'; state.category = 'Tout'; state.vaultOpen = true; state.navStage = 'client-mgmt'; pushNavState('client-mgmt', sc); applyLayout();
+      const rawScope = state.verifiedScope || 'products';
+      state.isClientMode = true; state.isClientPortalIsolated = true; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.adminCleanMode = false;
+      state.clientMgmtExpanded = false;
+      state.isArtisansOnlyMode = rawScope === 'artisans'; state.clientScope = rawScope; state.activeStore = defaultStoreForScope(rawScope);
+      state.clientEmail = state.verifiedGmail; state.clientWhatsapp = cleanPhone(state.verifiedWhatsapp || ''); state.clientServiceName = state.verifiedServiceName || '';
+      state.clientIconUrl = state.verifiedIconUrl || ''; state.clientDomain = normalizeDomainUrl(state.verifiedDomain || '');
+      state.clientDomainLabel = String(state.verifiedDomainLabel || state.verifiedServiceName || '').trim();
+      state.clientDomainLogoUrl = normalizeDomainUrl(state.verifiedDomainLogoUrl || state.verifiedIconUrl || '');
+      state.clientDomainIcon = state.verifiedDomainIcon || 'link';
+      state.vaultOpen = true; state.navStage = 'client-mgmt'; pushNavState('client-mgmt', state.activeStore); applyLayout();
     };
     document.getElementById('loginForm').onsubmit = (e) => {
-      e.preventDefault(); const err = document.getElementById('loginError');
-      if (!state.gmailVerified || !isAdminAccount(state.verifiedGmail)) { err.textContent = 'Vérifiez d’abord le Gmail admin.'; err.classList.remove('hidden'); return; }
-      const auth = JSON.parse(localStorage.getItem(KEYS.auth) || '{"user":"admin","pass":"1234"}');
-      if (document.getElementById('loginUser').value.trim() === auth.user && document.getElementById('loginPass').value === auth.pass) { state.isAuthenticated = true; state.adminCleanMode = true; state.vaultOpen = false; sessionStorage.setItem(KEYS.session, '1'); err.classList.add('hidden'); applyLayout(); }
-      else { err.textContent = 'Identifiants incorrects.'; err.classList.remove('hidden'); }
+      e.preventDefault();
+      if (!state.gmailVerified || !isAdminAccount(state.verifiedGmail)) { document.getElementById('loginError').textContent = 'Vérifiez d’abord le Gmail admin.'; document.getElementById('loginError').classList.remove('hidden'); return; }
+      const auth = JSON.parse(localStorage.getItem(KEYS.auth) || '{"user":"admin","pass":"admin123"}');
+      if (document.getElementById('loginUser').value.trim() === auth.user && document.getElementById('loginPass').value === auth.pass) { sessionStorage.setItem(KEYS.session, '1'); state.isAuthenticated = true; state.isClientMode = false; state.isClientPortalIsolated = false; state.isSoloClientView = false; state.isBuyerCatalogMode = false; state.isBannerPromoMode = false; state.adminCleanMode = true; state.vaultOpen = false; applyLayout(); }
+      else { document.getElementById('loginError').textContent = 'Identifiants incorrects.'; document.getElementById('loginError').classList.remove('hidden'); }
     };
-
-    document.getElementById('btnCancelEditGmail').onclick = resetActivateGmailForm;
+    document.getElementById('btnCopyBuyerCatalog').onclick = async () => { const url = getCurrentClientUrl(); try { await navigator.clipboard.writeText(url); } catch {} toast('Lien clients copié'); };
+    document.querySelectorAll('.store-tab').forEach((tab) => { tab.onclick = () => { if (!allowedTabs().includes(tab.dataset.store)) return; state.activeStore = tab.dataset.store; state.category = 'Tout'; renderVaultContent(); }; });
+    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderCatalog(); renderIptvLedger(); };
+    document.getElementById('btnOpenCart').onclick = openCartModal;
+    document.getElementById('btnBannerOpenCart').onclick = openCartModal;
+    document.getElementById('btnClearCart').onclick = () => { state.cart = []; saveCol(KEYS.cart, state.cart); syncCartBadges(); openCartModal(); };
+    document.getElementById('btnSendCartWa').onclick = () => {
+      if (!state.cart.length) return;
+      const phone = activeWaPhone();
+      if (!phone) { toast('Numéro WhatsApp non configuré'); return; }
+      const lines = state.cart.map((x) => `- ${x.name} (${x.qty} × ${x.price} MAD)`);
+      const total = state.cart.reduce((s, x) => s + Number(x.price || 0) * Number(x.qty || 1), 0);
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Bonjour, commande :\n${lines.join('\n')}\nTotal : ${total} MAD`)}`, '_blank', 'noopener');
+    };
 
     document.getElementById('activateGmailForm').onsubmit = (e) => {
       e.preventDefault();
-      if (!isAdminSession()) return;
       const email = document.getElementById('clientGmailInput').value.trim().toLowerCase();
-      if (!email) return;
+      if (!email.endsWith('@gmail.com')) return;
       const scope = document.getElementById('clientStoreScope').value;
       const serviceName = document.getElementById('clientServiceInput').value.trim() || scopeText(scope);
       const iconUrl = document.getElementById('clientLogoInput').value.trim();
-      const domainLabel = document.getElementById('clientDomainLabelInput').value.trim() || serviceName;
+      const domainLabel = document.getElementById('clientDomainLabelInput').value.trim();
       const domain = normalizeDomainUrl(document.getElementById('clientDomainInput').value.trim());
-      const domainLogoUrl = normalizeDomainUrl(document.getElementById('clientDomainLogoInput').value.trim()) || iconUrl;
-      const wa = cleanPhone(document.getElementById('clientWhatsappInput').value.trim());
+      const domainLogoUrl = normalizeDomainUrl(document.getElementById('clientDomainLogoInput').value.trim());
+      const whatsapp = cleanPhone(document.getElementById('clientWhatsappInput').value.trim());
+      const catalogUrl = scope === 'artisans' ? buildArtisansDirectoryUrl() : (domain || buildBuyerCatalogUrl(scope, whatsapp, serviceName, iconUrl, email, domain));
 
-      if (isAdminAccount(email)) {
-        ensureAdminInGmails();
-        renderActivatedGmails();
-        resetActivateGmailForm();
-        return;
+      if (editingActivatedEmail && editingActivatedEmail !== email) {
+        state.activatedGmails = state.activatedGmails.filter((g) => g.email !== editingActivatedEmail);
       }
 
-      const prevEmail = editingActivatedEmail;
-      state.activatedGmails = state.activatedGmails.filter((x) => x.email !== email && (!prevEmail || x.email !== prevEmail));
-      state.activatedGmails.unshift({
+      const prev = state.activatedGmails.find((g) => g.email === email) || {};
+      const entry = {
+        ...prev,
         email,
         scope,
         serviceName,
@@ -2351,33 +2663,38 @@
         domain,
         domainLabel,
         domainLogoUrl,
-        domainIcon: 'link',
-        catalogUrl: domain || '',
-        whatsapp: wa,
-        isAdmin: false
-      });
-      saveCol(KEYS.gmails, state.activatedGmails);
+        domainIcon: prev.domainIcon || 'link',
+        catalogUrl,
+        whatsapp,
+        isAdmin: isAdminAccount(email)
+      };
 
-      if (scope === 'artisans' && wa) {
-        const artId = `art-${email.replace(/[^a-z0-9]/g, '')}`;
-        state.artisans = state.artisans.filter((a) => a.id !== artId && a.email !== email && (!prevEmail || a.email !== prevEmail));
-        state.artisans.unshift({
-          id: artId,
-          email: '',
-          name: serviceName,
-          serviceName,
-          category: 'Pros',
-          whatsapp: wa,
-          iconUrl,
-          description: 'Service professionnel activé pour commande directe WhatsApp'
-        });
-        saveCol(KEYS.artisans, state.artisans);
-      }
-
+      state.activatedGmails = [entry, ...state.activatedGmails.filter((g) => g.email !== email)];
+      ensureAdminInGmails();
       resetActivateGmailForm();
       renderActivatedGmails();
       renderPlatformShowcaseBanner();
-      toast(prevEmail ? 'تم حفظ تعديلات العميل' : 'Gmail activé');
+      toast('تم حفظ وتفعيل الحساب');
+    };
+
+    document.getElementById('btnAddClient').onclick = () => openModalSolo('clientFormModal');
+    document.getElementById('clientForm').onsubmit = (e) => { e.preventDefault(); const name = document.getElementById('newClientName').value.trim(); const contact = document.getElementById('newClientContact').value.trim(); const section = document.getElementById('newClientSection').value; if (!name || !contact) return; state.clients.unshift({ id: String(Date.now()), key: `${name.toLowerCase()}|${contact.toLowerCase()}|${section}`, name, contact, section, ops: 0, totalSpent: 0 }); saveCol(KEYS.clients, state.clients); closeAllModals('clientsToolsModal'); renderClients(); };
+
+    document.getElementById('itemForm').onsubmit = (e) => {
+      e.preventDefault();
+      if (!canManageActiveStore()) return;
+      const store = state.activeStore; const id = document.getElementById('itemId').value || String(Date.now());
+      const ownerEmail = (state.isClientPortalIsolated && state.clientEmail) ? state.clientEmail : '';
+      const base = { id, ownerEmail, name: document.getElementById('itemName').value.trim(), category: document.getElementById('itemCategory').value, iconUrl: document.getElementById('itemIconUrl').value.trim(), description: document.getElementById('itemDesc').value.trim() };
+      const saveList = (list, key) => { const next = state.editingId ? list.map((x) => x.id === id ? { ...x, ...base } : x) : [base, ...list]; saveCol(key, next); return next; };
+      if (store === 'products') { base.price = Number(document.getElementById('itemPrice').value || 0); base.stock = Number(document.getElementById('itemStock').value || 0); state.products = saveList(state.products, KEYS.products); }
+      else if (store === 'iptv') { base.price = Number(document.getElementById('itemPrice').value || 0); base.duration = document.getElementById('itemDuration').value.trim() || '12 Mois'; state.iptv = saveList(state.iptv, KEYS.iptv); }
+      else if (store === 'reseller') { base.panelName = document.getElementById('itemPanelName').value.trim() || 'Panel'; base.credits = Number(document.getElementById('itemCredits').value || 0); base.price = Number(document.getElementById('itemPrice').value || 0); state.reseller = saveList(state.reseller, KEYS.reseller); }
+      else if (store === 'artisans') { base.serviceName = document.getElementById('itemService').value.trim() || base.name; base.whatsapp = cleanPhone(document.getElementById('itemWhatsapp').value.trim() || activeWaPhone()); state.artisans = saveList(state.artisans, KEYS.artisans); }
+      else if (store === 'studio') { base.meta = document.getElementById('itemMeta').value.trim() || 'APK / Web'; base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.studio = saveList(state.studio, KEYS.studio); }
+      else if (store === 'panels') { base.meta = document.getElementById('itemMeta').value.trim() || 'Admin Panel'; base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.panels = saveList(state.panels, KEYS.panels); }
+      else { base.meta = document.getElementById('itemMeta').value.trim() || 'v1.0.0'; base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; state.apps = saveList(state.apps, KEYS.apps); }
+      closeAllModals(''); renderPlatformShowcaseBanner(); renderCategories(); renderCatalog(); toast('Enregistré');
     };
 
     document.getElementById('iptvCustTotal').oninput = updateIptvCustDuePreview;
@@ -2385,17 +2702,19 @@
     document.getElementById('iptvCustomerForm').onsubmit = (e) => {
       e.preventDefault();
       if (!canManageActiveStore()) return;
-      const id = document.getElementById('iptvCustId').value.trim() || `cust-${Date.now()}`;
-      const name = document.getElementById('iptvCustName').value.trim();
-      const contact = document.getElementById('iptvCustContact').value.trim();
-      const note = document.getElementById('iptvCustNote').value.trim();
-      const total = Math.max(0, Number(document.getElementById('iptvCustTotal').value || 0));
-      const paid = Math.max(0, Number(document.getElementById('iptvCustPaid').value || 0));
-      const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || '').toLowerCase() : ADMIN_GMAIL;
-      const existingIdx = state.iptvLedger.findIndex((x) => x.id === id);
-      const record = { id, ownerEmail, name, contact, note, total, paid };
-      if (existingIdx >= 0) state.iptvLedger[existingIdx] = record;
-      else state.iptvLedger.unshift(record);
+      const id = document.getElementById('iptvCustId').value || `cust-${Date.now()}`;
+      const ownerEmail = (state.isClientPortalIsolated && state.clientEmail) ? state.clientEmail : '';
+      const entry = {
+        id,
+        ownerEmail,
+        name: document.getElementById('iptvCustName').value.trim(),
+        contact: document.getElementById('iptvCustContact').value.trim(),
+        note: document.getElementById('iptvCustNote').value.trim(),
+        total: Math.max(0, Number(document.getElementById('iptvCustTotal').value || 0)),
+        paid: Math.max(0, Number(document.getElementById('iptvCustPaid').value || 0))
+      };
+      const exists = state.iptvLedger.some((x) => x.id === id);
+      state.iptvLedger = exists ? state.iptvLedger.map((x) => x.id === id ? entry : x) : [entry, ...state.iptvLedger];
       saveCol(KEYS.iptvLedger, state.iptvLedger);
       closeAllModals('');
       renderIptvLedger();
@@ -2405,106 +2724,137 @@
     document.getElementById('iptvPaymentForm').onsubmit = (e) => {
       e.preventDefault();
       const id = document.getElementById('iptvPayCustId').value;
-      const amt = Math.max(0, Number(document.getElementById('iptvPayAmount').value || 0));
-      const item = state.iptvLedger.find((x) => x.id === id);
-      if (!item || amt <= 0) return;
-      item.paid = Number(item.paid || 0) + amt;
+      const addAmt = Math.max(0, Number(document.getElementById('iptvPayAmount').value || 0));
+      state.iptvLedger = state.iptvLedger.map((c) => {
+        if (c.id !== id) return c;
+        const total = Number(c.total || 0);
+        const paid = Math.min(total, Number(c.paid || 0) + addAmt);
+        return { ...c, paid };
+      });
       saveCol(KEYS.iptvLedger, state.iptvLedger);
       closeAllModals('');
       renderIptvLedger();
-      toast('تمت إضافة الدفعة');
+      toast('تم تسجيل الدفعة');
     };
 
     document.getElementById('actClientSelect').onchange = (e) => {
       const opt = e.target.selectedOptions[0];
       if (!opt || !opt.value) return;
-      if (opt.dataset.name) document.getElementById('actClientName').value = opt.dataset.name;
-      if (opt.dataset.contact) document.getElementById('actWhatsapp').value = opt.dataset.contact;
-      updateActivationExpiryPreview();
+      document.getElementById('actClientName').value = opt.dataset.name || '';
+      document.getElementById('actWhatsapp').value = opt.dataset.contact || '';
     };
-    document.getElementById('actDuration').onchange = updateActivationExpiryPreview;
     document.getElementById('actStartDate').onchange = updateActivationExpiryPreview;
+    document.getElementById('actDuration').onchange = updateActivationExpiryPreview;
     document.getElementById('newActivationForm').onsubmit = (e) => {
       e.preventDefault();
-      if (!canManageActiveStore()) return;
       const clientName = document.getElementById('actClientName').value.trim();
-      const wa = document.getElementById('actWhatsapp').value.trim();
+      const whatsapp = document.getElementById('actWhatsapp').value.trim();
       const mac = document.getElementById('actMac').value.trim();
       const app = document.getElementById('actApp').value;
       const duration = document.getElementById('actDuration').value;
-      const months = Number(document.getElementById('actDuration').selectedOptions[0]?.dataset.months || 12);
       const startDate = document.getElementById('actStartDate').value || todayIso();
-      const price = Math.max(0, Number(document.getElementById('actPrice').value || 0));
+      const price = Number(document.getElementById('actPrice').value || 0);
       const note = document.getElementById('actNote').value.trim();
-      const expLabel = addMonthsToDateStr(startDate, months);
-      const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || '').toLowerCase() : '';
-      state.iptv.unshift({ id: `act-${Date.now()}`, ownerEmail, name: `Activation ${app} (${duration})`, category: 'Activations', price, duration, iconUrl: IPTV_ICON_URL, description: `${mac || clientName} • Exp: ${expLabel}${note ? ` • ${note}` : ''}` });
+      const expiryStr = addMonthsToDateStr(startDate, Number(document.getElementById('actDuration').selectedOptions[0]?.dataset.months || 12));
+      const ownerEmail = (state.isClientPortalIsolated && state.clientEmail) ? state.clientEmail : '';
+
+      const newItem = {
+        id: `act-${Date.now()}`,
+        ownerEmail,
+        name: `Activation ${app} (${duration})`,
+        category: 'Activations',
+        price,
+        duration,
+        iconUrl: IPTV_ICON_URL,
+        description: `${mac ? `MAC: ${mac} • ` : ''}Exp: ${expiryStr}${note ? ` • ${note}` : ''}`
+      };
+      state.iptv = [newItem, ...state.iptv];
       saveCol(KEYS.iptv, state.iptv);
+
       closeAllModals('');
+      renderPlatformShowcaseBanner();
+      renderCategories();
       renderCatalog();
-      createAndShowIptvInvoice({ clientName, clientContact: wa || mac || '—', itemLabel: `Activation ${app} (${duration})`, total: price, metaLines: [{ label: 'MAC Address', value: mac || '—' }, { label: 'Début', value: startDate }, { label: 'Expiration', value: expLabel }] });
+      createAndShowIptvInvoice({
+        clientName,
+        clientContact: whatsapp || mac || '—',
+        itemLabel: newItem.name,
+        total: price,
+        metaLines: [
+          { label: 'Application', value: app },
+          { label: 'MAC Address', value: mac || '—' },
+          { label: 'Durée', value: duration },
+          { label: 'Expiration', value: expiryStr }
+        ]
+      });
+      toast('Playlist activée');
     };
 
     document.getElementById('subM3uUrl').oninput = parseM3uInput;
+    document.getElementById('subM3uUrl').onchange = parseM3uInput;
     document.getElementById('subClientSelect').onchange = (e) => {
       const opt = e.target.selectedOptions[0];
       if (!opt || !opt.value) return;
-      if (opt.dataset.name) document.getElementById('subClientName').value = opt.dataset.name;
-      updateSubscriptionExpiryPreview();
+      document.getElementById('subClientName').value = opt.dataset.name || '';
     };
-    document.getElementById('subDuration').onchange = updateSubscriptionExpiryPreview;
     document.getElementById('subStartDate').onchange = updateSubscriptionExpiryPreview;
+    document.getElementById('subDuration').onchange = updateSubscriptionExpiryPreview;
     document.getElementById('newSubscriptionForm').onsubmit = (e) => {
       e.preventDefault();
-      if (!canManageActiveStore()) return;
       const clientName = document.getElementById('subClientName').value.trim();
       const app = document.getElementById('subApp').value;
-      const server = document.getElementById('subServerUrl').value.trim();
-      const user = document.getElementById('subUsername').value.trim();
+      const serverUrl = document.getElementById('subServerUrl').value.trim();
+      const username = document.getElementById('subUsername').value.trim();
       const duration = document.getElementById('subDuration').value;
-      const months = Number(document.getElementById('subDuration').selectedOptions[0]?.dataset.months || 1);
       const startDate = document.getElementById('subStartDate').value || todayIso();
-      const price = Math.max(0, Number(document.getElementById('subPrice').value || 0));
+      const price = Number(document.getElementById('subPrice').value || 0);
       const note = document.getElementById('subNote').value.trim();
-      const expLabel = addMonthsToDateStr(startDate, months);
-      const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || '').toLowerCase() : '';
-      state.iptv.unshift({ id: `sub-${Date.now()}`, ownerEmail, name: `Abonnement Xtream/M3U (${duration})`, category: 'Abonnements', price, duration, iconUrl: IPTV_ICON_URL, description: `Exp: ${expLabel}${app !== 'None' ? ` • ${app}` : ''}` });
+      const expiryStr = addMonthsToDateStr(startDate, Number(document.getElementById('subDuration').selectedOptions[0]?.dataset.months || 1));
+      const ownerEmail = (state.isClientPortalIsolated && state.clientEmail) ? state.clientEmail : '';
+
+      const newItem = {
+        id: `sub-${Date.now()}`,
+        ownerEmail,
+        name: `Abonnement Xtream/M3U (${duration})`,
+        category: 'Abonnements',
+        price,
+        duration,
+        iconUrl: IPTV_ICON_URL,
+        description: `Exp: ${expiryStr}${username ? ` • User: ${username}` : ''}${note ? ` • ${note}` : ''}`
+      };
+      state.iptv = [newItem, ...state.iptv];
       saveCol(KEYS.iptv, state.iptv);
+
       closeAllModals('');
+      renderPlatformShowcaseBanner();
+      renderCategories();
       renderCatalog();
-      createAndShowIptvInvoice({ clientName, clientContact: user || server || '—', itemLabel: `Abonnement Xtream/M3U (${duration})`, total: price, metaLines: [{ label: 'Application', value: app }, { label: 'Server', value: server || '—' }, { label: 'Expiration', value: expLabel }, ...(note ? [{ label: 'Note', value: note }] : [])] });
+      createAndShowIptvInvoice({
+        clientName,
+        clientContact: username || serverUrl || '—',
+        itemLabel: newItem.name,
+        total: price,
+        metaLines: [
+          { label: 'Application', value: app },
+          { label: 'Serveur', value: serverUrl || '—' },
+          { label: 'Durée', value: duration },
+          { label: 'Expiration', value: expiryStr }
+        ]
+      });
+      toast('Abonnement créé');
     };
 
-    document.getElementById('itemForm').onsubmit = (e) => {
-      e.preventDefault(); if (!canManageActiveStore()) return; const store = state.activeStore; const id = state.editingId || `${store}-${Date.now()}`; const ownerEmail = state.isClientPortalIsolated ? (state.clientEmail || '').toLowerCase() : '';
-      const base = { id, ownerEmail, name: document.getElementById('itemName').value.trim(), category: document.getElementById('itemCategory').value, iconUrl: document.getElementById('itemIconUrl').value.trim(), description: document.getElementById('itemDesc').value.trim() };
-      const upsert = (arr) => { const i = arr.findIndex((x) => x.id === id); if (i >= 0) arr[i] = { ...arr[i], ...base }; else arr.unshift(base); };
-      if (store === 'products') { base.price = Number(document.getElementById('itemPrice').value || 0); base.stock = Number(document.getElementById('itemStock').value || 0); upsert(state.products); saveCol(KEYS.products, state.products); }
-      else if (store === 'iptv') { base.price = Number(document.getElementById('itemPrice').value || 0); base.duration = document.getElementById('itemDuration').value.trim(); upsert(state.iptv); saveCol(KEYS.iptv, state.iptv); }
-      else if (store === 'reseller') { base.panelName = document.getElementById('itemPanelName').value.trim() || 'Panel'; base.credits = Math.max(0, Number(document.getElementById('itemCredits').value || 0)); base.price = Number(document.getElementById('itemPrice').value || 0); upsert(state.reseller); saveCol(KEYS.reseller, state.reseller); }
-      else if (store === 'artisans') { base.serviceName = document.getElementById('itemService').value.trim() || base.name; base.whatsapp = cleanPhone(document.getElementById('itemWhatsapp').value.trim()); upsert(state.artisans); saveCol(KEYS.artisans, state.artisans); }
-      else if (store === 'studio') { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; upsert(state.studio); saveCol(KEYS.studio, state.studio); }
-      else if (store === 'panels') { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; upsert(state.panels); saveCol(KEYS.panels, state.panels); }
-      else { base.meta = document.getElementById('itemMeta').value.trim(); base.downloadUrl = document.getElementById('itemUrl').value.trim() || '#'; upsert(state.apps); saveCol(KEYS.apps, state.apps); }
-      closeAllModals(''); renderPlatformShowcaseBanner(); renderCategories(); renderCatalog(); toast('Enregistré');
-    };
-
-    document.getElementById('btnAddClient').onclick = () => openModalSolo('clientFormModal');
-    document.getElementById('clientForm').onsubmit = (e) => { e.preventDefault(); if (!isAdminSession()) return; const name = document.getElementById('newClientName').value.trim(); const contact = document.getElementById('newClientContact').value.trim(); const section = document.getElementById('newClientSection').value; state.clients.unshift({ id: String(Date.now()), key: `${name.toLowerCase()}|${contact.toLowerCase()}|${section}`, name, contact, section, ops: 0, totalSpent: 0 }); saveCol(KEYS.clients, state.clients); closeAllModals(''); renderClients(); };
-    document.getElementById('checkoutForm').onsubmit = (e) => { e.preventDefault(); if (!isAdminSession()) return; const kind = document.getElementById('checkoutKind').value; const itemId = document.getElementById('checkoutItemId').value; const qty = Math.max(1, Number(document.getElementById('checkoutQty').value || 1)); const unitPrice = Number(document.getElementById('checkoutUnitPrice').value || 0); const total = qty * unitPrice; const clientName = document.getElementById('clientName').value.trim(); const clientContact = document.getElementById('clientContact').value.trim(); if (kind === 'products' && itemId) { const p = state.products.find((x) => x.id === itemId); if (p) { p.stock = Math.max(0, Number(p.stock || 0) - qty); saveCol(KEYS.products, state.products); } } const inv = { id: String(Date.now()).slice(-6), date: new Date().toLocaleDateString('fr-MA'), kind, clientName, clientContact, itemLabel: document.getElementById('checkoutItemLabel').value.trim(), qty, unitPrice, total }; state.invoices.unshift(inv); saveCol(KEYS.invoices, state.invoices); upsertClientFromSale(clientName, clientContact, kind, total); closeAllModals(''); renderCatalog(); showInvoice(inv); };
-    document.getElementById('btnShareInvoiceWa').onclick = () => { const inv = state.activeInvoice; if (!inv) return; const phone = activeWaPhone(); if (!phone) { toast('Numéro WhatsApp non défini'); return; } window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`Facture #${inv.id} - ${inv.clientName} - ${inv.itemLabel} - ${inv.total} MAD`)}`, '_blank', 'noopener'); };
-    document.getElementById('passForm').onsubmit = (e) => { e.preventDefault(); if (!isAdminSession()) return; const auth = JSON.parse(localStorage.getItem(KEYS.auth) || '{"user":"admin","pass":"1234"}'); auth.pass = document.getElementById('newPass').value; localStorage.setItem(KEYS.auth, JSON.stringify(auth)); closeAllModals(''); toast('Mot de passe mis à jour'); };
+    document.getElementById('checkoutForm').onsubmit = (e) => { e.preventDefault(); const kind = document.getElementById('checkoutKind').value; const itemId = document.getElementById('checkoutItemId').value; const name = document.getElementById('clientName').value.trim(); const contact = document.getElementById('clientContact').value.trim(); const label = document.getElementById('checkoutItemLabel').value.trim(); const qty = Math.max(1, Number(document.getElementById('checkoutQty').value || 1)); const unit = Number(document.getElementById('checkoutUnitPrice').value || 0); const total = qty * unit; if (kind === 'products' && itemId) { state.products = state.products.map((p) => p.id === itemId ? { ...p, stock: Math.max(0, Number(p.stock || 0) - qty) } : p); saveCol(KEYS.products, state.products); } const inv = { id: String(Date.now()).slice(-6), date: new Date().toLocaleDateString('fr-MA'), kind, clientName: name, clientContact: contact, itemLabel: label, qty, unitPrice: unit, total }; state.invoices.unshift(inv); saveCol(KEYS.invoices, state.invoices); upsertClientFromSale(name, contact, kind, total); closeAllModals(''); renderCatalog(); showInvoice(inv); };
+    document.getElementById('btnShareInvoiceWa').onclick = () => { const inv = state.activeInvoice; if (!inv) return; const phone = activeWaPhone(); if (!phone) return; window.open(`https://wa.me/${phone}?text=${encodeURIComponent(`${PLATFORM_NAME} Facture #${inv.id}\nClient: ${inv.clientName}\nArticle: ${inv.itemLabel}\nTotal: ${inv.total} DH`)}`, '_blank', 'noopener'); };
+    document.getElementById('passForm').onsubmit = (e) => { e.preventDefault(); const pass = document.getElementById('newPass').value.trim(); if (pass.length < 4) return; localStorage.setItem(KEYS.auth, JSON.stringify({ user: 'admin', pass })); closeAllModals(''); toast('Mot de passe mis à jour'); };
     document.getElementById('btnCopyClientUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedClientUrl').value); } catch {} toast('Copié'); };
     document.getElementById('btnCopyArtisansUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedArtisansUrl').value); } catch {} toast('Copié'); };
     document.getElementById('btnCopyBannerUrl').onclick = async () => { try { await navigator.clipboard.writeText(document.getElementById('generatedBannerUrl').value); } catch {} toast('Copié'); };
-    document.querySelectorAll('.store-tab').forEach((tab) => { tab.onclick = () => { if (state.isBuyerCatalogMode) return; state.activeStore = tab.dataset.store; state.category = 'Tout'; renderVaultContent(); }; });
-    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderCatalog(); renderIptvLedger(); };
-    document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => { closeAllModals(''); }; });
+    document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => closeAllModals(''); });
+    document.querySelectorAll('.modal-backdrop').forEach((m) => { m.onclick = (e) => { if (e.target === m) closeAllModals(''); }; });
 
-    syncYear(); syncCartIcons(); syncWaIcons(); detectMode(); renderBannerDemoDock(); applyLayout();
+    syncYear(); syncCartIcons(); syncWaIcons(); detectMode(); renderBannerDemoDock(); syncScopePreviewBadge(); applyLayout();
   </script>
-
-
 
 
 </body></html>
