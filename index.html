@@ -3,14 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KAITH DIGITAL — مولّد الروابط وواجهة الإدارة</title>
+  <title>KAITH DIGITAL — بوابة الدخول ومولّد الروابط</title>
   <style>
     :root {
       --bg: #04080e;
-      --glass: rgba(12, 22, 35, 0.86);
-      --glass-strong: rgba(8, 15, 25, 0.96);
-      --line: rgba(148, 184, 212, 0.18);
-      --line-lime: rgba(168, 255, 0, 0.36);
+      --glass: rgba(12, 22, 35, 0.88);
+      --glass-strong: rgba(8, 15, 25, 0.97);
       --lime: #a8ff00;
       --emerald: #00f078;
       --cyan: #38bdf8;
@@ -21,26 +19,26 @@
       --danger: #ff4d67;
       --text: #f3f7fb;
       --muted: #8fa3b8;
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 11px;
-      --shadow: 0 22px 55px rgba(0, 0, 0, 0.48);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
     }
 
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100vh; }
+    * { box-sizing: border-box; border: none !important; outline: none !important; }
+    html, body { margin: 0; min-height: 100vh; font-size: 13px; }
     body {
       background:
-        radial-gradient(circle at 10% -6%, rgba(168, 255, 0, 0.16), transparent 36%),
-        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.15), transparent 38%),
-        radial-gradient(circle at 55% 105%, rgba(168, 85, 247, 0.11), transparent 46%),
+        radial-gradient(circle at 10% -6%, rgba(168, 255, 0, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 55% 105%, rgba(168, 85, 247, 0.1), transparent 46%),
         var(--bg);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
     }
 
     button, input, select, textarea { font: inherit; }
-    button { cursor: pointer; transition: transform .16s ease, filter .2s ease, border-color .2s ease, background .2s ease; }
+    button { cursor: pointer; transition: transform .14s ease, filter .18s ease, background .18s ease; }
     button:active { transform: scale(.98); }
     .hidden { display: none !important; }
 
@@ -49,163 +47,175 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 20px;
+      padding: 12px;
     }
     .gate-card {
       width: 100%;
-      max-width: 620px;
+      max-width: 500px;
       background: var(--glass);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--line-lime);
-      border-radius: 24px;
-      padding: 26px;
+      backdrop-filter: blur(16px);
+      border-radius: var(--radius-lg);
+      padding: 18px;
       box-shadow: var(--shadow);
     }
-    .gate-card h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--lime); }
-    .gate-sub { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
-    .g-label { display: block; margin: 12px 0 6px; font-weight: 700; font-size: 0.88rem; color: #dbeafe; }
-    .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .gate-card h1 { margin: 0 0 4px; font-size: 1.1rem; color: var(--lime); }
+    .gate-sub { margin: 0 0 10px; color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .g-label { display: block; margin: 8px 0 4px; font-weight: 700; font-size: 0.78rem; color: #dbeafe; }
+    .g-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .g-box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(6, 13, 22, 0.92);
-      border: 1px solid var(--line);
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(6, 13, 22, 0.94);
       word-break: break-all;
       display: none;
+      font-size: 12px;
     }
     .g-box.show { display: block; }
-    .g-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .g-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
     .status-banner {
-      padding: 16px;
-      border-radius: 14px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
       text-align: center;
       font-weight: 800;
-      margin-top: 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
     }
-    .status-banner.ok { background: rgba(0, 240, 120, 0.14); color: #86efac; border: 1px solid rgba(0, 240, 120, 0.45); }
-    .status-banner.err { background: rgba(255, 77, 103, 0.16); color: #fda4af; border: 1px solid rgba(255, 77, 103, 0.45); }
-    .meta-txt { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+    .status-banner.ok { background: rgba(0, 240, 120, 0.16); color: #86efac; }
+    .status-banner.err { background: rgba(255, 77, 103, 0.18); color: #fda4af; }
+    .meta-txt { color: var(--muted); font-size: 0.76rem; margin-top: 6px; }
     .client-badge {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 12px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #bae6fd; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #bae6fd; font-size: 11.5px; font-weight: 700;
     }
 
     /* LOGIN */
     .login {
       min-height: 100vh; display: flex; justify-content: center; align-items: center;
-      padding: 24px; position: relative; overflow: hidden;
+      padding: 14px; position: relative; overflow: hidden;
     }
     .login-card {
-      width: 100%; max-width: 420px; padding: 34px 30px; background: var(--glass);
-      backdrop-filter: blur(20px); border: 1px solid var(--line-lime); border-radius: 28px;
-      box-shadow: 0 28px 75px rgba(0,0,0,.65); text-align: center;
+      width: 100%; max-width: 350px; padding: 22px 20px; background: var(--glass);
+      backdrop-filter: blur(18px); border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.62); text-align: center;
     }
     .crown {
-      width: 66px; height: 66px; margin: 0 auto 14px; display: grid; place-items: center;
-      font-size: 32px; color: #071204; background: linear-gradient(135deg, var(--lime), var(--emerald));
-      border-radius: 20px; box-shadow: 0 14px 34px rgba(168,255,0,.3);
+      width: 48px; height: 48px; margin: 0 auto 10px; display: grid; place-items: center;
+      font-size: 22px; color: #071204; background: linear-gradient(135deg, var(--lime), var(--emerald));
+      border-radius: 14px; box-shadow: 0 10px 24px rgba(168,255,0,.28);
     }
-    .logo { font-size: 24px; font-weight: 900; letter-spacing: .7px; color: var(--lime); }
+    .logo { font-size: 19px; font-weight: 900; letter-spacing: .5px; color: var(--lime); }
     .logo span { color: #fff; }
-    .login-card h2 { margin: 8px 0 6px; font-size: 18px; font-weight: 700; }
-    .muted { color: var(--muted); font-size: 13px; line-height: 1.5; }
-    .field { text-align: start; margin-top: 14px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .login-card h2 { margin: 5px 0 3px; font-size: 15px; font-weight: 700; }
+    .muted { color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+    .field { text-align: start; margin-top: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
 
     input, select, textarea {
-      width: 100%; padding: 12px 14px; background: rgba(6, 13, 22, 0.88); color: var(--text);
-      border: 1px solid var(--line); border-radius: var(--radius-sm); outline: none;
+      width: 100%; padding: 9px 11px; background: rgba(6, 13, 22, 0.92); color: var(--text);
+      border-radius: var(--radius-sm); font-size: 12.5px;
+      box-shadow: inset 0 0 0 1px rgba(148,184,212,.08);
     }
-    textarea { min-height: 74px; resize: vertical; }
-    input:focus, select:focus, textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(168,255,0,.15); }
+    textarea { min-height: 58px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px rgba(168,255,0,.28); }
 
     .btn {
-      border: 1px solid transparent; border-radius: var(--radius-sm); padding: 11px 16px;
+      border-radius: var(--radius-sm); padding: 8px 12px;
       background: linear-gradient(135deg, var(--lime), var(--emerald)); color: #061206;
-      font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center;
-      gap: 7px; box-shadow: 0 10px 24px rgba(0,240,120,.2); text-decoration: none;
+      font-weight: 800; font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+      gap: 5px; box-shadow: 0 6px 16px rgba(0,240,120,.18); text-decoration: none;
     }
     .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn.full { width: 100%; margin-top: 16px; padding: 13px; }
+    .btn.full { width: 100%; margin-top: 12px; padding: 10px; }
     .btn.blue { background: linear-gradient(135deg,#0ea5e9,#2563eb); color: #fff; }
     .btn.red { background: linear-gradient(135deg,#ff4d67,#c81e3a); color: #fff; }
     .btn.redal { background: linear-gradient(135deg,#e11d48,#9f1239); color: #fff; }
     .btn.gold { background: linear-gradient(135deg,#ffd447,#f59e0b); color: #1d1300; }
-    .btn.gray { background: rgba(148,163,184,.14); color: var(--text); border-color: var(--line); box-shadow: none; }
-    .btn.small { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+    .btn.gray { background: rgba(148,163,184,.16); color: var(--text); box-shadow: none; }
+    .btn.small { padding: 5px 9px; font-size: 11px; border-radius: 7px; }
 
     .lang-switch {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px;
-      border-radius: 999px; border: 1px solid var(--line-lime); background: rgba(168,255,0,.12);
-      color: var(--lime); font-weight: 800; font-size: 12px;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 999px; background: rgba(168,255,0,.14);
+      color: var(--lime); font-weight: 800; font-size: 11px;
     }
-    .error { color: #ff7588; margin-top: 10px; font-size: 13px; min-height: 18px; }
+    .error { color: #ff7588; margin-top: 7px; font-size: 12px; min-height: 16px; }
 
     /* LAYOUT */
     .layout { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 262px; flex-shrink: 0; background: var(--glass-strong); backdrop-filter: blur(20px);
-      border-inline-end: 1px solid var(--line); padding: 24px 14px; display: flex; flex-direction: column;
+      width: 215px; flex-shrink: 0; background: var(--glass-strong); backdrop-filter: blur(18px);
+      padding: 14px 10px; display: flex; flex-direction: column;
       position: sticky; top: 0; height: 100vh;
+      box-shadow: 4px 0 24px rgba(0,0,0,.35);
     }
-    .brand { text-align: center; padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .brand .crown { width: 52px; height: 52px; font-size: 24px; border-radius: 16px; margin-bottom: 10px; }
-    .brand h2 { font-size: 17px; margin: 0; font-weight: 900; }
+    .brand { text-align: center; padding-bottom: 12px; margin-bottom: 10px; }
+    .brand .crown { width: 38px; height: 38px; font-size: 18px; border-radius: 11px; margin-bottom: 6px; }
+    .brand h2 { font-size: 13.5px; margin: 0; font-weight: 900; }
     .brand span { color: var(--lime); }
-    .brand small { color: var(--muted); font-size: 12px; }
+    .brand small { color: var(--muted); font-size: 10.5px; }
 
-    .nav-group { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .nav {
-      display: flex; align-items: center; gap: 11px; width: 100%; text-align: start;
-      padding: 12px 14px; border: 1px solid transparent; border-radius: var(--radius-sm);
-      background: transparent; color: #cbd8e5; font-weight: 700; font-size: 13.5px;
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: start;
+      padding: 9px 10px; border-radius: var(--radius-sm);
+      background: transparent; color: #cbd8e5; font-weight: 700; font-size: 12px;
     }
     .nav.active {
-      background: linear-gradient(90deg, rgba(168,255,0,.18), rgba(0,240,120,.06));
-      color: var(--lime); border-color: rgba(168,255,0,.32);
+      background: linear-gradient(90deg, rgba(168,255,0,.2), rgba(0,240,120,.07));
+      color: var(--lime);
     }
     .nav.isolated-nav {
-      margin-top: 12px; border: 1px dashed rgba(168,85,247,.46);
-      background: linear-gradient(135deg, rgba(168,85,247,.12), rgba(15,23,42,.72));
+      margin-top: 8px;
+      background: linear-gradient(135deg, rgba(168,85,247,.16), rgba(15,23,42,.78));
     }
-    .nav.logout { margin-top: 16px; background: rgba(255,77,103,.12); border-color: rgba(255,77,103,.34); color: #ff8fa0; }
+    .nav.logout { margin-top: 10px; background: rgba(255,77,103,.15); color: #ff8fa0; }
 
-    .main { flex: 1; min-width: 0; padding: 22px 26px; }
+    .main { flex: 1; min-width: 0; padding: 14px 16px; }
     .topbar {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      background: var(--glass); padding: 13px 18px; border: 1px solid var(--line);
-      border-radius: var(--radius-md); margin-bottom: 20px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--glass); padding: 9px 13px;
+      border-radius: var(--radius-md); margin-bottom: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow);
     }
     .online {
-      display: inline-flex; align-items: center; gap: 7px; color: var(--emerald);
-      font-size: 12.5px; font-weight: 700; background: rgba(0,240,120,.09);
-      border: 1px solid rgba(0,240,120,.24); padding: 6px 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 5px; color: var(--emerald);
+      font-size: 11px; font-weight: 700; background: rgba(0,240,120,.12);
+      padding: 4px 9px; border-radius: 999px;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); }
 
     .page-title {
-      background: linear-gradient(125deg, rgba(168,255,0,.18), rgba(14,165,233,.14) 52%, rgba(10,18,28,.95));
-      border: 1px solid rgba(168,255,0,.3); padding: 24px 26px; border-radius: var(--radius-lg); margin-bottom: 20px;
+      background: linear-gradient(125deg, rgba(168,255,0,.16), rgba(14,165,233,.13) 52%, rgba(10,18,28,.95));
+      padding: 14px 16px; border-radius: var(--radius-md); margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
     .page-title.isolated-title {
-      background: linear-gradient(125deg, rgba(168,85,247,.24), rgba(2,132,199,.16) 52%, rgba(10,18,28,.96));
-      border-color: rgba(168,85,247,.46);
+      background: linear-gradient(125deg, rgba(168,85,247,.22), rgba(2,132,199,.15) 52%, rgba(10,18,28,.96));
     }
-    .page-title h2 { margin: 0 0 6px; font-size: 22px; display: flex; align-items: center; gap: 10px; }
-    .page-title small { color: var(--muted); }
+    .page-title h2 { margin: 0 0 3px; font-size: 16.5px; display: flex; align-items: center; gap: 7px; }
+    .page-title small { color: var(--muted); font-size: 11.5px; }
 
-    .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
     .op-summary-grid { grid-template-columns: repeat(4,1fr); }
     .stat {
-      padding: 19px 17px; background: var(--glass); border: 1px solid var(--line);
+      padding: 12px 13px; background: var(--glass);
       border-radius: var(--radius-md); position: relative; overflow: hidden; min-width: 0;
+      box-shadow: 0 8px 22px rgba(0,0,0,.32);
     }
-    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .stat .num { font-size: 25px; font-weight: 900; margin-top: 10px; }
-    .progress { height: 6px; border-radius: 999px; background: rgba(148,163,184,.16); margin-top: 12px; overflow: hidden; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .stat .num { font-size: 18px; font-weight: 900; margin-top: 6px; }
+    .progress { height: 4px; border-radius: 999px; background: rgba(148,163,184,.16); margin-top: 8px; overflow: hidden; }
     .progress > span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg,var(--lime),var(--cyan)); }
 
     .green { color: var(--lime); }
@@ -213,81 +223,131 @@
     .goldtext { color: var(--gold); }
 
     .section {
-      margin-top: 18px; background: var(--glass); border: 1px solid var(--line);
-      border-radius: var(--radius-lg); padding: 21px;
+      margin-top: 12px; background: var(--glass);
+      border-radius: var(--radius-md); padding: 13px 14px;
+      box-shadow: var(--shadow);
     }
-    .section.isolated-section { border: 1px dashed rgba(168,85,247,.42); background: rgba(10,16,29,.9); }
-    .section h3 { margin: 0 0 14px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-    .flex { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .section.isolated-section { background: rgba(10,16,29,.92); }
+    .section h3 { margin: 0 0 10px; font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+    .flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 
-    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 5px; flex-wrap: wrap; }
     .tab {
-      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(6,13,22,.8); color: var(--muted); font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: rgba(6,13,22,.85); color: var(--muted); font-size: 11px; font-weight: 700;
     }
-    .tab.active, .tab:hover { color: #fff; border-color: var(--lime); background: rgba(168,255,0,.15); }
+    .tab.active, .tab:hover { color: #fff; background: rgba(168,255,0,.18); }
 
     .op-ico {
-      width: 36px; height: 25px; border-radius: 8px; display: inline-grid; place-items: center;
-      flex-shrink: 0; overflow: hidden; background: #fff; padding: 2px;
+      width: 28px; height: 20px; border-radius: 6px; display: inline-grid; place-items: center;
+      flex-shrink: 0; overflow: hidden; background: #fff; padding: 1px;
     }
-    .op-ico.sub-nav { background: linear-gradient(135deg,#0284c7,#7c3aed); color: #fff; width: 27px; height: 27px; padding: 0; }
-    .op-ico.all { background: linear-gradient(135deg,#1e293b,#334155); color: #f8fafc; width: 27px; height: 27px; padding: 0; }
+    .op-ico.sub-nav { background: linear-gradient(135deg,#0284c7,#7c3aed); color: #fff; width: 22px; height: 22px; padding: 0; }
+    .op-ico.all { background: linear-gradient(135deg,#1e293b,#334155); color: #f8fafc; width: 22px; height: 22px; padding: 0; }
 
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-md); background: rgba(5,11,19,.62); }
-    table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 13.5px; }
-    th, td { padding: 13px 14px; text-align: start; border-bottom: 1px solid rgba(148,184,212,.1); }
-    th { color: var(--lime); background: rgba(16,31,47,.94); font-size: 11.5px; text-transform: uppercase; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); background: rgba(5,11,19,.66); }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; font-size: 12px; }
+    th, td { padding: 8px 10px; text-align: start; }
+    tbody tr { box-shadow: inset 0 -1px 0 rgba(148,184,212,.08); }
+    th { color: var(--lime); background: rgba(16,31,47,.95); font-size: 10.5px; text-transform: uppercase; }
     .pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 700; background: rgba(148,163,184,.16); color: #cbd8e5; border: 1px solid rgba(148,163,184,.25);
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 700; background: rgba(148,163,184,.16); color: #cbd8e5;
     }
-    .pill.debt { background: rgba(255,77,103,.15); color: #ff8fa0; border-color: rgba(255,77,103,.35); }
-    .pill.paid { background: rgba(0,240,120,.14); color: var(--lime); border-color: rgba(0,240,120,.35); }
+    .pill.debt { background: rgba(255,77,103,.18); color: #ff8fa0; }
+    .pill.paid { background: rgba(0,240,120,.16); color: var(--lime); }
     .actions { white-space: nowrap; }
-    .empty { text-align: center; color: var(--muted); padding: 28px; }
-    .emp-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; margin-top: 8px; border-radius: var(--radius-sm); background: rgba(6,13,22,.76); border: 1px solid var(--line); }
+    .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 12px; }
+    .emp-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; margin-top: 6px; border-radius: var(--radius-sm); background: rgba(6,13,22,.8); font-size: 12px; }
     .mobile-menu { display: none; }
-    #balanceBox { padding: 13px 15px; border: 1px solid var(--line-lime); border-radius: var(--radius-sm); margin: 14px 0 4px; background: rgba(168,255,0,.09); display: flex; justify-content: space-between; align-items: center; }
-    .info-box { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(6,13,22,.8); margin-bottom: 10px; font-size: 13px; line-height: 1.7; }
-    .redal-banner { display: flex; align-items: center; gap: 12px; padding: 13px 15px; border-radius: 14px; background: linear-gradient(135deg,rgba(225,29,72,.2),rgba(15,23,42,.92)); border: 1px dashed rgba(251,113,133,.55); margin-bottom: 14px; }
+    #balanceBox { padding: 9px 11px; border-radius: var(--radius-sm); margin: 10px 0 2px; background: rgba(168,255,0,.11); display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .info-box { padding: 9px 11px; border-radius: var(--radius-sm); background: rgba(6,13,22,.84); margin-bottom: 8px; font-size: 12px; line-height: 1.5; }
+    .redal-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); background: linear-gradient(135deg,rgba(225,29,72,.22),rgba(15,23,42,.92)); margin-bottom: 10px; }
 
-    .modal { position: fixed; inset: 0; background: rgba(2,6,12,.82); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal-card { background: var(--glass-strong); border: 1px solid var(--line-lime); border-radius: 24px; padding: 24px; width: 100%; max-width: 540px; max-height: 90vh; overflow: auto; }
-    .modal-card.redal-card { border-color: rgba(251,113,133,.55); }
-    .modal-card h3 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
-    .modal-card label { display: block; font-size: 12.5px; color: var(--muted); margin-top: 12px; margin-bottom: 5px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    footer { text-align: center; color: var(--muted); font-size: 12px; margin: 28px 0 8px; }
+    .modal { position: fixed; inset: 0; background: rgba(2,6,12,.84); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 50; }
+    .modal-card { background: var(--glass-strong); border-radius: var(--radius-lg); padding: 16px; width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; box-shadow: var(--shadow); }
+    .modal-card h3 { margin: 0; font-size: 14.5px; display: flex; align-items: center; gap: 6px; }
+    .modal-card label { display: block; font-size: 11px; color: var(--muted); margin-top: 8px; margin-bottom: 3px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    footer { text-align: center; color: var(--muted); font-size: 11px; margin: 16px 0 4px; }
 
     @media(max-width:980px){ .grid,.op-summary-grid{ grid-template-columns: repeat(2,1fr); } }
     @media(max-width:720px){
       .layout{ display: block; }
-      .sidebar{ display: none; position: fixed; inset: 0 auto 0 0; width: 265px; z-index: 100; }
+      .sidebar{ display: none; position: fixed; inset: 0 auto 0 0; width: 220px; z-index: 100; }
       html[dir="rtl"] .sidebar{ inset: 0 0 0 auto; }
       .sidebar.open{ display: flex; }
-      .main{ padding: 14px; }
+      .main{ padding: 10px; }
       .mobile-menu{ display: inline-flex; }
       .g-row, .row-2{ grid-template-columns: 1fr; }
+      .stat .num { font-size: 15.5px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. GENERATOR / EXPIRY GATE -->
-  <div id="gateScreen" class="gate-wrap">
+  <!-- 1. ADMIN LOGIN GATE (SHOWN FIRST FOR GENERATOR / ADMIN) -->
+  <div id="loginPage" class="login">
+    <div class="login-card">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:4px">
+        <button class="lang-switch" onclick="toggleLang()">🌐 <span id="langLabelLogin">العربية</span></button>
+      </div>
+      <div id="loginBrandMark" class="crown">🔐</div>
+      <div id="loginBrandLogo" class="logo">GENERATOR <span>GATE</span></div>
+      <h2 id="loginHeading">بوابة دخول لوحة توليد الروابط</h2>
+      <p id="loginSubtitle" class="muted">أدخل بيانات الإدارة للوصول إلى مولّد روابط العملاء</p>
+      <div id="sessionClientNote" class="hidden" style="margin-top:8px;"></div>
+      <div class="field">
+        <label for="username" data-i18n="username">Username</label>
+        <input id="username" placeholder="YOUNES" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password" data-i18n="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn full" onclick="login()">➜ <span data-i18n="loginBtn">دخول</span></button>
+      <div id="loginError" class="error"></div>
+      <div id="sessionExpiryNote" class="meta-txt" style="text-align:center;"></div>
+      <p id="loginFooterNote" class="muted" style="margin-top:10px">© KAITH DIGITAL</p>
+    </div>
+  </div>
+
+  <!-- 2. GENERATOR / EXPIRY GATE (AFTER ADMIN LOGIN) -->
+  <div id="gateScreen" class="gate-wrap hidden">
     <div class="gate-card">
       <div id="generatorView">
-        <h1>لوحة توليد رابط قصير بصلاحية مشفرة</h1>
-        <p class="gate-sub">الرابط الهدف يبقى ظاهراً في <code>?u=</code> واسم العميل في <code>?client=</code> ومدة الصلاحية موقعة في <code>?e=expSec.sig</code>.</p>
+        <div class="gate-top">
+          <div>
+            <h1>لوحة توليد رابط عميل بصلاحية مشفرة</h1>
+            <p class="gate-sub" style="margin:0">يُضاف اسم العميل في <code>?client=</code>، وبيانات دخوله في <code>?cauth=</code>، والرابط الهدف في <code>?u=</code>، والصلاحية في <code>?e=expSec.sig</code>.</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button id="openAdminAppBtn" class="btn blue small" type="button">لوحة الإدارة</button>
+            <button id="gateLogoutBtn" class="btn red small" type="button">خروج</button>
+          </div>
+        </div>
 
-        <label class="g-label" for="clientName">اسم العميل (يُضاف ويُقرأ في الرابط)</label>
+        <label class="g-label" for="clientName">اسم العميل *</label>
         <input id="clientName" type="text" placeholder="مثال: عزيز أوراق / Aziz Awrag" />
+
+        <div class="g-row">
+          <div>
+            <label class="g-label" for="clientUsername">username بوابة العميل *</label>
+            <input id="clientUsername" type="text" placeholder="client_aziz" />
+          </div>
+          <div>
+            <label class="g-label" for="clientPassword">password بوابة العميل *</label>
+            <input id="clientPassword" type="text" placeholder="123456" />
+          </div>
+        </div>
+        <div style="margin-top:6px;">
+          <button id="autoCredsBtn" class="btn gray small" type="button">⚡ توليد username و password تلقائي</button>
+        </div>
 
         <label class="g-label" for="baseUrl">الرابط الأساسي (GitHub Pages)</label>
         <input id="baseUrl" type="url" placeholder="https://username.github.io/repo/index.html" />
 
-        <label class="g-label" for="targetUrl">الرابط الهدف (يظهر بوضوح)</label>
+        <label class="g-label" for="targetUrl">الرابط الهدف</label>
         <input id="targetUrl" type="url" />
 
         <div class="g-row">
@@ -308,16 +368,16 @@
         <label class="g-label" for="secretKey">المفتاح السري (SECRET_KEY)</label>
         <input id="secretKey" type="text" value="KAITH_SECRET_KEY_2027" />
 
-        <button id="genBtn" class="btn full" type="button">توليد الرابط القصير</button>
+        <button id="genBtn" class="btn full" type="button">توليد رابط العميل</button>
 
         <div id="resultBox" class="g-box">
           <div><strong>الرابط الناتج:</strong></div>
-          <div id="outUrl" style="margin-top:6px; color:#7dd3fc;"></div>
+          <div id="outUrl" style="margin-top:4px; color:#7dd3fc;"></div>
+          <div id="outCreds" class="meta-txt" style="color:#86efac;"></div>
           <div id="outMeta" class="meta-txt"></div>
           <div class="g-actions">
             <button id="copyBtn" class="btn small" type="button">نسخ</button>
             <button id="testBtn" class="btn gray small" type="button">فتح للتجربة</button>
-            <button id="openLocalAppBtn" class="btn blue small" type="button">دخول مباشر للوحة</button>
           </div>
         </div>
       </div>
@@ -330,41 +390,14 @@
     </div>
   </div>
 
-  <!-- 2. KAITH DIGITAL APP SHELL -->
+  <!-- 3. KAITH DIGITAL APP SHELL -->
   <div id="kaithShell" class="hidden">
-    <!-- LOGIN -->
-    <div id="loginPage" class="login">
-      <div class="login-card">
-        <div style="display:flex;justify-content:flex-end;margin-bottom:6px">
-          <button class="lang-switch" onclick="toggleLang()">🌐 <span id="langLabelLogin">العربية</span></button>
-        </div>
-        <div class="crown">♛</div>
-        <div class="logo">YOUNES <span>TECHNIQUE</span></div>
-        <h2 data-i18n="appTitle">Gestion Clients Pro</h2>
-        <p class="muted" data-i18n="loginSub">Connectez-vous à votre espace de gestion</p>
-        <div id="sessionClientNote" class="hidden" style="margin-top:10px;"></div>
-        <div class="field">
-          <label for="username" data-i18n="username">Nom d'utilisateur</label>
-          <input id="username" placeholder="admin" autocomplete="username">
-        </div>
-        <div class="field">
-          <label for="password" data-i18n="password">Mot de passe</label>
-          <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
-        </div>
-        <button class="btn full" onclick="login()">➜ <span data-i18n="loginBtn">Se connecter</span></button>
-        <div id="loginError" class="error"></div>
-        <div id="sessionExpiryNote" class="meta-txt" style="text-align:center;"></div>
-        <p class="muted" style="margin-top:14px">© KAITH DIGITAL</p>
-      </div>
-    </div>
-
-    <!-- APPLICATION -->
     <div id="app" class="layout hidden">
       <aside id="sidebar" class="sidebar">
         <div class="brand">
           <div class="crown">♛</div>
-          <h2>YOUNES <span>TECHNIQUE</span></h2>
-          <small data-i18n="appTitle">Gestion Clients Pro</small>
+          <h2 id="sidebarBrandName">YOUNES <span>TECHNIQUE</span></h2>
+          <small id="sidebarBrandSub" data-i18n="appTitle">Gestion Clients Pro</small>
         </div>
         <div class="nav-group">
           <button class="nav active" onclick="showPage('dashboard',this)">⌂ <span data-i18n="navDashboard">Dashboard</span></button>
@@ -373,14 +406,14 @@
           <button class="nav" onclick="backup()">⬇ <span data-i18n="navBackup">Sauvegarde</span></button>
           <button class="nav" onclick="restore()">⬆ <span data-i18n="navRestore">Restaurer</span></button>
           <button class="nav isolated-nav" onclick="showPage('subscriptions',this)"><span class="op-ico sub-nav" id="navSubIcon"></span> <span data-i18n="navSubs">Abonnements (Isolé)</span></button>
-          <button class="nav" onclick="backToGenerator()">🔗 مولّد الروابط</button>
+          <button id="navGeneratorBtn" class="nav" onclick="backToGenerator()">🔗 مولّد الروابط</button>
           <button class="nav logout" onclick="logout()">⇥ <span data-i18n="navLogout">Déconnexion</span></button>
         </div>
       </aside>
 
       <main class="main">
         <div class="topbar">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
             <button class="btn gray small mobile-menu" onclick="toggleMenu()">☰</button>
             <span class="online"><span class="dot"></span><span data-i18n="online">En ligne</span> : <span id="clock"></span></span>
             <span id="topbarClientBadge" class="client-badge hidden"></span>
@@ -392,7 +425,7 @@
         <div id="dashboard" class="page">
           <div class="page-title">
             <h2>📊 <span data-i18n="dashTitle">Tableau de Bord</span></h2>
-            <small data-i18n="dashSub">Vue d'ensemble des clients principaux (les abonnements sont isolés)</small>
+            <small data-i18n="dashSub">Vue d'ensemble des clients principaux</small>
           </div>
           <div class="grid">
             <div class="stat"><div class="stat-label">👥 <span data-i18n="totalClients">Total Clients</span></div><div class="num" id="totalClients">0</div><div class="progress"><span style="width:100%"></span></div></div>
@@ -402,9 +435,9 @@
           </div>
 
           <div class="section isolated-section">
-            <div class="flex" style="margin-bottom:10px">
+            <div class="flex" style="margin-bottom:8px">
               <h3 style="margin:0"><span class="op-ico sub-nav" id="secSubIcon"></span> <span data-i18n="isolatedBoxTitle">Module Abonnements Isolé</span></h3>
-              <button class="btn gray small" onclick="showPage('subscriptions')">➜ <span data-i18n="openIsolated">Ouvrir la section</span></button>
+              <button class="btn gray small" onclick="showPage('subscriptions')">➜ <span data-i18n="openIsolated">Ouvrir</span></button>
             </div>
             <div id="operatorSummary" class="grid op-summary-grid"></div>
           </div>
@@ -423,12 +456,12 @@
         <div id="clients" class="page hidden">
           <div class="page-title">
             <h2>👥 <span data-i18n="clientsTitle">Liste des Clients</span></h2>
-            <small data-i18n="clientsSub">💬 WhatsApp • 💳 Paiement • ＋DH Ajout • PDF Facture</small>
+            <small data-i18n="clientsSub">WhatsApp • Paiement • +DH • PDF</small>
           </div>
           <div class="section">
             <div class="flex">
-              <input id="searchClient" data-i18n-placeholder="searchClient" placeholder="⌕ Rechercher un client..." oninput="renderClients()" style="max-width:340px;margin:0">
-              <button class="btn" onclick="openClient()">＋ <span data-i18n="newClient">Ajouter un Client</span></button>
+              <input id="searchClient" data-i18n-placeholder="searchClient" placeholder="⌕ Rechercher..." oninput="renderClients()" style="max-width:260px;margin:0">
+              <button class="btn" onclick="openClient()">＋ <span data-i18n="newClient">Ajouter</span></button>
             </div>
             <div class="table-wrap">
               <table>
@@ -447,42 +480,42 @@
 
         <div id="subscriptions" class="page hidden">
           <div class="page-title isolated-title">
-            <h2><span class="op-ico sub-nav" id="pageSubIcon"></span> <span data-i18n="subsTitle">Abonnements Télécoms (Isolé)</span></h2>
-            <small data-i18n="subsSub">Base indépendante • Numéros dédiés • Paiements séparés • Backup séparé</small>
+            <h2><span class="op-ico sub-nav" id="pageSubIcon"></span> <span data-i18n="subsTitle">Abonnements Télécoms</span></h2>
+            <small data-i18n="subsSub">Base indépendante</small>
           </div>
-          <div class="grid op-summary-grid" style="margin-bottom:14px">
-            <div class="stat"><div class="stat-label"><span class="op-ico sub-nav" id="statSubCountIcon"></span> <span data-i18n="subCountLbl">Total Abonnements</span></div><div class="num" id="subStatCount">0</div></div>
-            <div class="stat"><div class="stat-label"><span class="op-ico iam" id="statSubPaidIcon"></span> <span data-i18n="subPaidLbl">Recettes Abonnements</span></div><div class="num green" id="subStatPaid">0 DH</div></div>
-            <div class="stat"><div class="stat-label"><span class="op-ico orange" id="statSubRemIcon"></span> <span data-i18n="subRemLbl">Reste Abonnements</span></div><div class="num goldtext" id="subStatRem">0 DH</div></div>
+          <div class="grid op-summary-grid" style="margin-bottom:10px">
+            <div class="stat"><div class="stat-label"><span class="op-ico sub-nav" id="statSubCountIcon"></span> <span data-i18n="subCountLbl">Total</span></div><div class="num" id="subStatCount">0</div></div>
+            <div class="stat"><div class="stat-label"><span class="op-ico iam" id="statSubPaidIcon"></span> <span data-i18n="subPaidLbl">Recettes</span></div><div class="num green" id="subStatPaid">0 DH</div></div>
+            <div class="stat"><div class="stat-label"><span class="op-ico orange" id="statSubRemIcon"></span> <span data-i18n="subRemLbl">Reste</span></div><div class="num goldtext" id="subStatRem">0 DH</div></div>
           </div>
           <div class="section isolated-section">
             <div class="flex">
               <div class="filter-tabs" id="opTabs">
                 <button class="tab active" data-op="all" onclick="setOpFilter('all',this)"><span class="op-ico all" id="tabAllIcon"></span> <span data-i18n="opAll">Tous</span></button>
-                <button class="tab" data-op="iam" onclick="setOpFilter('iam',this)"><span class="op-ico iam" id="tabIamIcon"></span> <span data-i18n="opIam">Maroc Telecom</span></button>
+                <button class="tab" data-op="iam" onclick="setOpFilter('iam',this)"><span class="op-ico iam" id="tabIamIcon"></span> <span data-i18n="opIam">IAM</span></button>
                 <button class="tab" data-op="orange" onclick="setOpFilter('orange',this)"><span class="op-ico orange" id="tabOrangeIcon"></span> <span data-i18n="opOrange">Orange</span></button>
                 <button class="tab" data-op="inwi" onclick="setOpFilter('inwi',this)"><span class="op-ico inwi" id="tabInwiIcon"></span> <span data-i18n="opInwi">Inwi</span></button>
                 <button class="tab" data-op="redal" onclick="setOpFilter('redal',this)"><span class="op-ico redal" id="tabRedalIcon"></span> <span data-i18n="opRedal">Redal</span></button>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-                <select id="iamProductFilter" onchange="renderSubscriptions()" style="width:185px;margin:0">
-                  <option value="all" data-i18n="iamFilterAll">IAM : Tous produits</option>
-                  <option value="Produit Fixe" data-i18n="prodFixe">Produit Fixe</option>
-                  <option value="Produit Mobile" data-i18n="prodMobile">Produit Mobile</option>
-                  <option value="Produit Internet" data-i18n="prodInternet">Produit Internet</option>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <select id="iamProductFilter" onchange="renderSubscriptions()" style="width:155px;margin:0">
+                  <option value="all" data-i18n="iamFilterAll">IAM : Tous</option>
+                  <option value="Produit Fixe" data-i18n="prodFixe">Fixe</option>
+                  <option value="Produit Mobile" data-i18n="prodMobile">Mobile</option>
+                  <option value="Produit Internet" data-i18n="prodInternet">Internet</option>
                 </select>
-                <input id="searchSub" data-i18n-placeholder="searchSub" placeholder="⌕ Téléphone / CIL / Type..." oninput="renderSubscriptions()" style="width:205px;margin:0">
-                <button class="btn redal" onclick="openRedalModal()"><span class="op-ico redal" id="btnRedalIcon"></span> <span data-i18n="redalBtn">Facture Redal</span></button>
-                <button class="btn" onclick="openSub()"><span class="op-ico sub-nav" id="btnSubIcon"></span> <span data-i18n="newSub">Nouvel Abonnement</span></button>
-                <button class="btn gray small" onclick="backupSubs()">⬇ <span data-i18n="subBackup">Sauvegarder</span></button>
-                <button class="btn gray small" onclick="restoreSubs()">⬆ <span data-i18n="subRestore">Restaurer</span></button>
+                <input id="searchSub" data-i18n-placeholder="searchSub" placeholder="⌕ Téléphone / CIL..." oninput="renderSubscriptions()" style="width:165px;margin:0">
+                <button class="btn redal small" onclick="openRedalModal()"><span data-i18n="redalBtn">Redal</span></button>
+                <button class="btn small" onclick="openSub()"><span data-i18n="newSub">+ Abonnement</span></button>
+                <button class="btn gray small" onclick="backupSubs()">⬇</button>
+                <button class="btn gray small" onclick="restoreSubs()">⬆</button>
               </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th data-i18n="thPhone">Téléphone / CIL</th><th data-i18n="thOperator">Type d'abonnement</th><th data-i18n="thIamProduct">Produit IAM</th>
+                    <th data-i18n="thPhone">Téléphone / CIL</th><th data-i18n="thOperator">Type</th><th data-i18n="thIamProduct">IAM</th>
                     <th data-i18n="lblChoice">Durée</th><th data-i18n="thForfait">Forfait</th><th data-i18n="thRenewal">Échéance</th>
                     <th data-i18n="thTotal">Total</th><th data-i18n="thPaid">Payé</th><th data-i18n="thRemaining">Reste</th><th data-i18n="thActions">Actions</th>
                   </tr>
@@ -492,10 +525,10 @@
             </div>
           </div>
           <div class="section isolated-section">
-            <h3>🧾 <span data-i18n="subPaymentsTitle">Paiements Abonnements (Isolé)</span></h3>
+            <h3>🧾 <span data-i18n="subPaymentsTitle">Paiements Abonnements</span></h3>
             <div class="table-wrap">
               <table>
-                <thead><tr><th data-i18n="thDate">Date</th><th data-i18n="thPhone">Téléphone / CIL</th><th data-i18n="thOperator">Type d'abonnement</th><th data-i18n="thAmount">Montant</th><th data-i18n="thNote">Note</th></tr></thead>
+                <thead><tr><th data-i18n="thDate">Date</th><th data-i18n="thPhone">Téléphone / CIL</th><th data-i18n="thOperator">Type</th><th data-i18n="thAmount">Montant</th><th data-i18n="thNote">Note</th></tr></thead>
                 <tbody id="subPaymentRows"></tbody>
               </table>
             </div>
@@ -505,7 +538,7 @@
         <div id="payments" class="page hidden">
           <div class="page-title">
             <h2>💳 <span data-i18n="paymentsTitle">Paiements & Ajouts</span></h2>
-            <small data-i18n="paymentsSub">Historique des règlements et ajouts</small>
+            <small data-i18n="paymentsSub">Historique</small>
           </div>
           <div class="section table-wrap">
             <table>
@@ -515,16 +548,16 @@
           </div>
         </div>
 
-        <footer>KAITH DIGITAL © <span data-i18n="appTitle">Gestion Clients Pro</span></footer>
+        <footer id="appFooter">KAITH DIGITAL © <span data-i18n="appTitle">Gestion Clients Pro</span></footer>
       </main>
     </div>
   </div>
 
   <!-- MODALS -->
   <div id="redalModal" class="modal hidden">
-    <div class="modal-card redal-card">
-      <div class="flex"><h3><span class="op-ico redal" id="modalRedalIcon"></span> <span data-i18n="opRedal">Redal</span></h3><button class="btn red small" onclick="closeModal('redalModal')">✕</button></div>
-      <div class="redal-banner"><span class="op-ico redal" id="bannerRedalIcon" style="width:44px;height:32px"></span><div><div class="muted" data-i18n="serviceSelectedLbl">Service sélectionné :</div><strong style="font-size:15px;color:#fff" data-i18n="serviceRedalVal">Facture Redal</strong></div></div>
+    <div class="modal-card">
+      <div class="flex"><h3><span data-i18n="opRedal">Redal</span></h3><button class="btn red small" onclick="closeModal('redalModal')">✕</button></div>
+      <div class="redal-banner"><div><div class="muted" data-i18n="serviceSelectedLbl">Service :</div><strong style="font-size:13px;color:#fff" data-i18n="serviceRedalVal">Facture Redal</strong></div></div>
       <div id="redalStep1">
         <label for="redalCil">CIL (XXXXX-XXX) *</label>
         <input id="redalCil" placeholder="XXXXX-XXX" maxlength="9" oninput="formatRedalCil()">
@@ -532,12 +565,12 @@
         <button class="btn redal full" onclick="redalNextStep()"><span data-i18n="nextBtn">SUIVANT</span> ➜</button>
       </div>
       <div id="redalStep2" class="hidden">
-        <div class="info-box"><div><span class="muted">CIL :</span> <strong id="redalCilPreview" class="green"></strong></div></div>
-        <label for="redalAmount" data-i18n="payAmountLbl">Montant payé (DH) *</label>
+        <div class="info-box"><span class="muted">CIL :</span> <strong id="redalCilPreview" class="green"></strong></div>
+        <label for="redalAmount" data-i18n="payAmountLbl">Montant (DH) *</label>
         <input id="redalAmount" type="number" min="0.01" step=".01" placeholder="250">
         <label for="redalNote" data-i18n="thNote">Note</label>
         <input id="redalNote" placeholder="Facture Redal">
-        <div class="row-2" style="margin-top:16px">
+        <div class="row-2" style="margin-top:12px">
           <button class="btn gray" onclick="redalBackStep()">← <span data-i18n="backBtn">Retour</span></button>
           <button class="btn redal" onclick="saveRedalInvoice()">✓ <span data-i18n="save">Enregistrer</span></button>
         </div>
@@ -549,37 +582,37 @@
     <div class="modal-card">
       <div class="flex"><h3 id="clientModalTitle">Ajouter un Client</h3><button class="btn red small" onclick="closeModal('clientModal')">✕</button></div>
       <input type="hidden" id="clientId">
-      <label for="cName" data-i18n="lblName">Nom du Client *</label><input id="cName">
-      <label for="cWhatsapp" data-i18n="lblWhatsapp">Numéro WhatsApp</label><input id="cWhatsapp">
+      <label for="cName" data-i18n="lblName">Nom *</label><input id="cName">
+      <label for="cWhatsapp" data-i18n="lblWhatsapp">WhatsApp</label><input id="cWhatsapp">
       <label for="cDesc" data-i18n="lblDesc">Description</label><textarea id="cDesc"></textarea>
       <div class="row-2">
-        <div><label for="cTotal" data-i18n="lblTotalOpt">Montant Total (DH)</label><input id="cTotal" type="number" min="0" step=".01" oninput="updateBalance()"></div>
-        <div><label for="cPaid" data-i18n="lblPaidOpt">Montant Payé (DH)</label><input id="cPaid" type="number" min="0" step=".01" oninput="updateBalance()"></div>
+        <div><label for="cTotal" data-i18n="lblTotalOpt">Total (DH)</label><input id="cTotal" type="number" min="0" step=".01" oninput="updateBalance()"></div>
+        <div><label for="cPaid" data-i18n="lblPaidOpt">Payé (DH)</label><input id="cPaid" type="number" min="0" step=".01" oninput="updateBalance()"></div>
       </div>
-      <div id="balanceBox"><span data-i18n="thRemaining">Reste à payer</span><strong class="green" id="balance">0 DH</strong></div>
+      <div id="balanceBox"><span data-i18n="thRemaining">Reste</span><strong class="green" id="balance">0 DH</strong></div>
       <button class="btn full" onclick="saveClient()">✓ <span data-i18n="save">Enregistrer</span></button>
     </div>
   </div>
 
   <div id="subModal" class="modal hidden">
     <div class="modal-card">
-      <div class="flex"><h3><span class="op-ico sub-nav" id="modalSubIcon"></span> <span id="subModalTitle">Nouvel Abonnement</span></h3><button class="btn red small" onclick="closeModal('subModal')">✕</button></div>
+      <div class="flex"><h3><span id="subModalTitle">Nouvel Abonnement</span></h3><button class="btn red small" onclick="closeModal('subModal')">✕</button></div>
       <input type="hidden" id="subId">
       <div class="row-2">
-        <div><label data-i18n="lblSubClientPhone">Numéro de téléphone *</label><input id="sPhone"></div>
-        <div><label data-i18n="thOperator">Type d'abonnement *</label><select id="sOperator" onchange="syncIamProductField()"><option value="iam">Maroc Telecom</option><option value="orange">Orange</option><option value="inwi">Inwi</option><option value="redal">Redal</option></select></div>
+        <div><label data-i18n="lblSubClientPhone">Téléphone *</label><input id="sPhone"></div>
+        <div><label data-i18n="thOperator">Type *</label><select id="sOperator" onchange="syncIamProductField()"><option value="iam">Maroc Telecom</option><option value="orange">Orange</option><option value="inwi">Inwi</option><option value="redal">Redal</option></select></div>
       </div>
       <div class="row-2">
-        <div id="iamProductField"><label data-i18n="lblIamProduct">Produit Maroc Telecom *</label><select id="sIamProduct"><option value="Produit Fixe">Produit Fixe</option><option value="Produit Mobile">Produit Mobile</option><option value="Produit Internet">Produit Internet</option></select></div>
+        <div id="iamProductField"><label data-i18n="lblIamProduct">Produit IAM *</label><select id="sIamProduct"><option value="Produit Fixe">Produit Fixe</option><option value="Produit Mobile">Produit Mobile</option><option value="Produit Internet">Produit Internet</option></select></div>
         <div><label data-i18n="lblChoice">Durée</label><select id="sOfferType"><option value="m1">Mois 1</option></select></div>
       </div>
       <div class="row-2">
-        <div><label data-i18n="thForfait">Forfait / Offre</label><input id="sPlan"></div>
-        <div><label data-i18n="thRenewal">Date d'échéance</label><input id="sRenewal" type="date"></div>
+        <div><label data-i18n="thForfait">Forfait</label><input id="sPlan"></div>
+        <div><label data-i18n="thRenewal">Échéance</label><input id="sRenewal" type="date"></div>
       </div>
       <div class="row-2">
-        <div><label data-i18n="lblTotalOpt">Montant Total (DH)</label><input id="sTotal" type="number" min="0" step=".01"></div>
-        <div><label data-i18n="lblPaidOpt">Montant Payé (DH)</label><input id="sPaid" type="number" min="0" step=".01"></div>
+        <div><label data-i18n="lblTotalOpt">Total (DH)</label><input id="sTotal" type="number" min="0" step=".01"></div>
+        <div><label data-i18n="lblPaidOpt">Payé (DH)</label><input id="sPaid" type="number" min="0" step=".01"></div>
       </div>
       <button class="btn full" onclick="saveSub()">✓ <span data-i18n="save">Enregistrer</span></button>
     </div>
@@ -587,30 +620,32 @@
 
   <div id="chargeModal" class="modal hidden">
     <div class="modal-card">
-      <div class="flex"><h3>＋ <span data-i18n="chargeTitle">Ajouter un montant au client</span></h3><button class="btn red small" onclick="closeModal('chargeModal')">✕</button></div>
+      <div class="flex"><h3>＋ <span data-i18n="chargeTitle">Ajouter un montant</span></h3><button class="btn red small" onclick="closeModal('chargeModal')">✕</button></div>
       <input type="hidden" id="chargeClientId">
       <div id="chargeInfo" class="info-box"></div>
-      <label data-i18n="chargeAmountLbl">Montant à ajouter (DH) *</label><input id="chargeAmount" type="number" min="0.01" step=".01">
-      <label data-i18n="chargeNoteLbl">Motif / Description</label><input id="chargeNote">
-      <button class="btn full" onclick="saveCharge()">＋ <span data-i18n="chargeConfirm">Confirmer l'ajout</span></button>
+      <label data-i18n="chargeAmountLbl">Montant (DH) *</label><input id="chargeAmount" type="number" min="0.01" step=".01">
+      <label data-i18n="chargeNoteLbl">Motif</label><input id="chargeNote">
+      <button class="btn full" onclick="saveCharge()">＋ <span data-i18n="chargeConfirm">Confirmer</span></button>
     </div>
   </div>
 
   <div id="paymentModal" class="modal hidden">
     <div class="modal-card">
-      <div class="flex"><h3>💳 <span data-i18n="payTitle">Enregistrer un paiement</span></h3><button class="btn red small" onclick="closeModal('paymentModal')">✕</button></div>
+      <div class="flex"><h3>💳 <span data-i18n="payTitle">Paiement</span></h3><button class="btn red small" onclick="closeModal('paymentModal')">✕</button></div>
       <input type="hidden" id="paymentClientId"><input type="hidden" id="paymentSubId">
       <div id="paymentInfo" class="info-box"></div>
-      <label data-i18n="payAmountLbl">Montant payé (DH) *</label><input id="paymentAmount" type="number" min="0.01" step=".01">
+      <label data-i18n="payAmountLbl">Montant (DH) *</label><input id="paymentAmount" type="number" min="0.01" step=".01">
       <label data-i18n="thNote">Note</label><input id="paymentNote">
-      <button class="btn full" onclick="savePayment()">✓ <span data-i18n="payConfirm">Confirmer paiement</span></button>
+      <button class="btn full" onclick="savePayment()">✓ <span data-i18n="payConfirm">Confirmer</span></button>
     </div>
   </div>
 
   <script>
-    /* ================= SHORT SIGNED EXPIRY LINK LOGIC ================= */
     const enc = new TextEncoder();
+    const dec = new TextDecoder();
     const clientNameEl = document.getElementById('clientName');
+    const clientUsernameEl = document.getElementById('clientUsername');
+    const clientPasswordEl = document.getElementById('clientPassword');
     const baseUrlEl = document.getElementById('baseUrl');
     const targetUrlEl = document.getElementById('targetUrl');
     const secretEl = document.getElementById('secretKey');
@@ -619,58 +654,47 @@
     baseUrlEl.value = defaultBaseUrl;
     targetUrlEl.value = defaultBaseUrl;
 
-    let activeClientName = "";
+    let activeClientSession = null;
+    let pendingExpSec = null;
+    let isIncomingClientLink = false;
 
     function sanitizeClientName(raw) {
-      return String(raw || "")
-        .replace(/[\u0000-\u001F\u007F]/g, "")
-        .trim()
-        .slice(0, 80);
+      return String(raw || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 80);
     }
-
     function readClientParam(params) {
       const raw = params.get("client") || "";
       if (!raw) return "";
-      try {
-        return sanitizeClientName(decodeURIComponent(raw));
-      } catch {
-        return sanitizeClientName(raw);
-      }
+      try { return sanitizeClientName(decodeURIComponent(raw)); } catch { return sanitizeClientName(raw); }
     }
-
-    function applyClientNameUI(name) {
-      activeClientName = sanitizeClientName(name);
-      const note = document.getElementById('sessionClientNote');
-      const badge = document.getElementById('topbarClientBadge');
-
-      if (activeClientName) {
-        note.className = 'client-badge';
-        note.textContent = '👤 العميل: ' + activeClientName;
-        badge.classList.remove('hidden');
-        badge.textContent = '👤 ' + activeClientName;
-      } else {
-        note.className = 'hidden';
-        note.textContent = '';
-        badge.classList.add('hidden');
-        badge.textContent = '';
-      }
-    }
-
     function toB64Url(bytes) {
       let s = '';
       bytes.forEach(b => s += String.fromCharCode(b));
       return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
-
-    async function signExpiry(targetUrl, expSec, secret, clientName = '') {
-      const key = await crypto.subtle.importKey(
-        'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
-      );
-      const payload = clientName ? `${targetUrl}|${expSec}|${clientName}` : `${targetUrl}|${expSec}`;
-      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(payload));
+    function fromB64Url(str) {
+      const b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const bin = atob(b64 + pad);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function encodeClientAuth(username, password) {
+      return toB64Url(enc.encode(JSON.stringify({ u: String(username || '').trim(), p: String(password || '') })));
+    }
+    function decodeClientAuth(token) {
+      if (!token) return null;
+      try {
+        const obj = JSON.parse(dec.decode(fromB64Url(token)));
+        if (!obj || typeof obj.u !== 'string' || typeof obj.p !== 'string' || !obj.u.trim() || !obj.p) return null;
+        return { username: obj.u.trim(), password: obj.p };
+      } catch { return null; }
+    }
+    async function signExpiry(targetUrl, expSec, secret, clientName = '', cauth = '') {
+      const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`${targetUrl}|${expSec}|${clientName}|${cauth}`));
       return toB64Url(new Uint8Array(sig)).slice(0, 16);
     }
-
     function timingSafeEqual(a, b) {
       if (a.length !== b.length) return false;
       let diff = 0;
@@ -678,54 +702,112 @@
       return diff === 0;
     }
 
-    function showKaithApp(expSec = null, clientName = "") {
-      applyClientNameUI(clientName);
-      document.getElementById('gateScreen').classList.add('hidden');
-      document.getElementById('kaithShell').classList.remove('hidden');
-      const note = document.getElementById('sessionExpiryNote');
-      if (expSec) {
-        note.textContent = 'صلاحية الرابط تنتهي في: ' + new Date(expSec * 1000).toLocaleString('ar');
+    function applyBrandingMode(clientSession) {
+      activeClientSession = clientSession || null;
+      const isClientGate = Boolean(activeClientSession);
+      const note = document.getElementById('sessionClientNote');
+      const badge = document.getElementById('topbarClientBadge');
+      const loginMark = document.getElementById('loginBrandMark');
+      const loginLogo = document.getElementById('loginBrandLogo');
+      const loginHeading = document.getElementById('loginHeading');
+      const loginSub = document.getElementById('loginSubtitle');
+      const loginFooter = document.getElementById('loginFooterNote');
+      const sidebarBrandName = document.getElementById('sidebarBrandName');
+      const sidebarBrandSub = document.getElementById('sidebarBrandSub');
+      const navGenBtn = document.getElementById('navGeneratorBtn');
+      const appFooter = document.getElementById('appFooter');
+
+      if (isClientGate) {
+        const cname = activeClientSession.name;
+        note.className = 'client-badge';
+        note.textContent = '👤 بوابة العميل: ' + cname;
+        badge.classList.remove('hidden');
+        badge.textContent = '👤 ' + cname;
+        loginMark.textContent = '👤';
+        loginLogo.textContent = cname;
+        loginHeading.textContent = 'بوابة دخول العميل';
+        loginSub.textContent = 'أدخل اسم المستخدم وكلمة المرور الخاصة بك';
+        loginFooter.textContent = 'بوابة خاصة • ' + cname;
+        sidebarBrandName.textContent = cname;
+        sidebarBrandSub.textContent = 'حساب العميل';
+        navGenBtn.classList.add('hidden');
+        appFooter.textContent = cname;
       } else {
-        note.textContent = 'وضع الإدارة المباشر (بدون انتهاء)';
+        note.className = 'hidden';
+        badge.classList.add('hidden');
+        loginMark.textContent = '🔐';
+        loginLogo.innerHTML = 'GENERATOR <span>GATE</span>';
+        loginHeading.textContent = 'بوابة دخول لوحة توليد الروابط';
+        loginSub.textContent = 'أدخل بيانات الإدارة للوصول إلى مولّد روابط العملاء';
+        loginFooter.textContent = '© KAITH DIGITAL';
+        sidebarBrandName.innerHTML = 'YOUNES <span>TECHNIQUE</span>';
+        sidebarBrandSub.textContent = t('appTitle');
+        navGenBtn.classList.remove('hidden');
+        appFooter.innerHTML = 'KAITH DIGITAL © <span>' + t('appTitle') + '</span>';
       }
     }
 
-    function backToGenerator() {
-      logout();
-      applyClientNameUI("");
+    function showGeneratorGate() {
+      document.getElementById('loginPage').classList.add('hidden');
       document.getElementById('kaithShell').classList.add('hidden');
+      document.getElementById('app').classList.add('hidden');
       document.getElementById('gateScreen').classList.remove('hidden');
       document.getElementById('generatorView').classList.remove('hidden');
       document.getElementById('expiryErrorView').classList.add('hidden');
     }
 
-    document.getElementById('openLocalAppBtn').addEventListener('click', () => {
-      showKaithApp(null, clientNameEl.value);
+    function showKaithApp(expSec = null, clientSession = null) {
+      applyBrandingMode(clientSession);
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('gateScreen').classList.add('hidden');
+      document.getElementById('kaithShell').classList.remove('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      document.getElementById('sessionExpiryNote').textContent = expSec
+        ? 'صلاحية الرابط تنتهي في: ' + new Date(expSec * 1000).toLocaleString('ar')
+        : 'وضع الإدارة المباشر (بدون انتهاء)';
+      showPage('dashboard');
+      refresh();
+    }
+
+    function backToGenerator() {
+      if (isIncomingClientLink) return;
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('kaithShell').classList.add('hidden');
+      showGeneratorGate();
+    }
+
+    document.getElementById('openAdminAppBtn').addEventListener('click', () => showKaithApp(pendingExpSec, null));
+    document.getElementById('gateLogoutBtn').addEventListener('click', () => logout());
+
+    document.getElementById('autoCredsBtn').addEventListener('click', () => {
+      const slug = (sanitizeClientName(clientNameEl.value) || 'client').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'client';
+      clientUsernameEl.value = `${slug}_${Math.floor(100 + Math.random() * 899)}`;
+      clientPasswordEl.value = Math.random().toString(36).slice(2, 8) + Math.floor(10 + Math.random() * 89);
     });
 
     document.getElementById('genBtn').addEventListener('click', async () => {
       const clientName = sanitizeClientName(clientNameEl.value);
+      const cUser = String(clientUsernameEl.value || '').trim();
+      const cPass = String(clientPasswordEl.value || '');
       const baseUrl = (baseUrlEl.value.trim() || defaultBaseUrl).split('?')[0];
       const targetUrl = (targetUrlEl.value.trim() || baseUrl);
       const duration = Number(document.getElementById('duration').value);
       const unit = Number(document.getElementById('unit').value);
       const secret = secretEl.value;
 
-      if (!/^https?:\/\//i.test(targetUrl) || !Number.isFinite(duration) || duration <= 0) {
-        alert('تحقق من الرابط الهدف والمدة.');
-        return;
-      }
+      if (!clientName) return alert('أدخل اسم العميل أولاً.');
+      if (!cUser || !cPass) return alert('أدخل username و password الخاصين بالعميل.');
+      if (!/^https?:\/\//i.test(targetUrl) || !Number.isFinite(duration) || duration <= 0) return alert('تحقق من الرابط والمدة.');
 
+      const cauth = encodeClientAuth(cUser, cPass);
       const expSec = Math.floor(Date.now() / 1000) + duration * unit;
-      const sig = await signExpiry(targetUrl, expSec, secret, clientName);
+      const sig = await signExpiry(targetUrl, expSec, secret, clientName, cauth);
       const sep = baseUrl.includes('?') ? '&' : '?';
-      const clientParam = clientName ? `&client=${encodeURIComponent(clientName)}` : '';
-      const shortLink = `${baseUrl}${sep}u=${encodeURIComponent(targetUrl)}${clientParam}&e=${expSec}.${sig}`;
+      const shortLink = `${baseUrl}${sep}u=${encodeURIComponent(targetUrl)}&client=${encodeURIComponent(clientName)}&cauth=${encodeURIComponent(cauth)}&e=${expSec}.${sig}`;
 
       document.getElementById('outUrl').textContent = shortLink;
-      document.getElementById('outMeta').textContent =
-        (clientName ? `العميل: ${clientName} • ` : '') +
-        'ينتهي في: ' + new Date(expSec * 1000).toLocaleString('ar');
+      document.getElementById('outCreds').textContent = `username: ${cUser} | password: ${cPass}`;
+      document.getElementById('outMeta').textContent = `العميل: ${clientName} • ينتهي في: ` + new Date(expSec * 1000).toLocaleString('ar');
       document.getElementById('resultBox').classList.add('show');
 
       document.getElementById('copyBtn').onclick = async () => {
@@ -741,8 +823,12 @@
       const u = params.get('u');
       const e = params.get('e');
       const clientName = readClientParam(params);
+      const cauth = params.get('cauth') || '';
       if (!u && !e) return;
 
+      isIncomingClientLink = true;
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('gateScreen').classList.remove('hidden');
       document.getElementById('generatorView').classList.add('hidden');
       document.getElementById('expiryErrorView').classList.remove('hidden');
 
@@ -752,238 +838,149 @@
       const expSec = Number(parts[0]);
       const sig = parts[1] || '';
 
-      if (!/^https?:\/\//i.test(u || '') || !Number.isFinite(expSec) || !sig) {
-        statusEl.textContent = 'الرابط غير صالح.';
-        return;
-      }
+      if (!/^https?:\/\//i.test(u || '') || !Number.isFinite(expSec) || !sig) { statusEl.textContent = 'الرابط غير صالح.'; return; }
+      const expected = await signExpiry(u, expSec, secretEl.value, clientName, cauth);
+      metaEl.textContent = (clientName ? `العميل: ${clientName} • ` : '') + 'الانتهاء: ' + new Date(expSec * 1000).toLocaleString('ar');
 
-      const expectedWithClient = await signExpiry(u, expSec, secretEl.value, clientName);
-      const expectedWithoutClient = await signExpiry(u, expSec, secretEl.value, '');
-      const validSig = timingSafeEqual(expectedWithClient, sig) || (!clientName && timingSafeEqual(expectedWithoutClient, sig));
+      if (!timingSafeEqual(expected, sig)) { statusEl.textContent = 'التوقيع غير صحيح.'; return; }
+      if (Math.floor(Date.now() / 1000) > expSec) { statusEl.textContent = 'انتهت صلاحية الرابط.'; return; }
 
-      metaEl.textContent =
-        (clientName ? `العميل: ${clientName} • ` : '') +
-        'تاريخ الانتهاء: ' + new Date(expSec * 1000).toLocaleString('ar');
+      const creds = decodeClientAuth(cauth);
+      const clientSession = clientName && creds ? { name: clientName, username: creds.username, password: creds.password } : null;
 
-      if (!validSig) {
-        statusEl.textContent = 'تم التلاعب بالرابط أو التوقيع غير صحيح.';
-        return;
-      }
-      if (Math.floor(Date.now() / 1000) > expSec) {
-        statusEl.textContent = 'انتهت صلاحية هذا الرابط.';
-        return;
-      }
-
-      const sameOrigin = u.split('?')[0] === defaultBaseUrl;
-      if (sameOrigin) {
-        showKaithApp(expSec, clientName);
+      if (u.split('?')[0] === defaultBaseUrl) {
+        pendingExpSec = expSec;
+        applyBrandingMode(clientSession);
+        document.getElementById('gateScreen').classList.add('hidden');
+        document.getElementById('loginPage').classList.remove('hidden');
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('sessionExpiryNote').textContent = 'صلاحية الرابط تنتهي في: ' + new Date(expSec * 1000).toLocaleString('ar');
       } else {
         const dest = new URL(u);
         if (clientName) dest.searchParams.set('client', clientName);
+        if (cauth) dest.searchParams.set('cauth', cauth);
         statusEl.className = 'status-banner ok';
         statusEl.textContent = 'الرابط ساري، جارٍ التحويل...';
         setTimeout(() => { window.location.href = dest.toString(); }, 900);
       }
     })();
 
-    /* ================= KAITH DIGITAL APP LOGIC ================= */
-    const KEY = "YT_GESTION_CLIENTS_PRO_V1";
-    const SUB_KEY = "YT_SUBSCRIPTIONS_ISOLATED_V1";
-    const LANG_KEY = "YT_LANG_V1";
-
-    const LOGOS = {
-      iam: "https://i.ibb.co/6RgtjKDQ/IMG-556346b8-983a-4d9d-9a29-9b05abce85d1.jpg",
-      orange: "https://i.ibb.co/Z1N5jtsL/IMG-fcf5607a-300e-4565-aa53-c47ff16fcb63.jpg",
-      inwi: "https://i.ibb.co/hRjf8Nf8/recharge-com-inwi-product-card.png",
-      redal: "https://i.ibb.co/gZnK3Nr3/IMG-4bf15f68-c82d-45ad-b347-0696a38ce35a.jpg"
-    };
-
-    const ICONS = {
-      sub: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.85a10 10 0 0 1 14 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`,
-      all: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`
-    };
-
-    const OPS = {
-      iam: { label: "اتصالات المغرب", frLabel: "Maroc Telecom", cls: "iam" },
-      orange: { label: "أورنج", frLabel: "Orange", cls: "orange" },
-      inwi: { label: "إنوي", frLabel: "Inwi", cls: "inwi" },
-      redal: { label: "ريضال", frLabel: "Redal", cls: "redal" }
-    };
-
+    const KEY = "YT_GESTION_CLIENTS_PRO_V1", SUB_KEY = "YT_SUBSCRIPTIONS_ISOLATED_V1", LANG_KEY = "YT_LANG_V1";
+    const LOGOS = { iam:"https://i.ibb.co/6RgtjKDQ/IMG-556346b8-983a-4d9d-9a29-9b05abce85d1.jpg", orange:"https://i.ibb.co/Z1N5jtsL/IMG-fcf5607a-300e-4565-aa53-c47ff16fcb63.jpg", inwi:"https://i.ibb.co/hRjf8Nf8/recharge-com-inwi-product-card.png", redal:"https://i.ibb.co/gZnK3Nr3/IMG-4bf15f68-c82d-45ad-b347-0696a38ce35a.jpg" };
+    const ICONS = { sub:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.85a10 10 0 0 1 14 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`, all:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>` };
+    const OPS = { iam:{label:"اتصالات المغرب",frLabel:"Maroc Telecom"}, orange:{label:"أورنج",frLabel:"Orange"}, inwi:{label:"إنوي",frLabel:"Inwi"}, redal:{label:"ريضال",frLabel:"Redal"} };
     const I18N = {
-      fr: { switchBtn:"العربية", locale:"fr-FR", appTitle:"Gestion Clients Pro", loginSub:"Connectez-vous à votre espace de gestion", username:"Nom d'utilisateur", password:"Mot de passe", loginBtn:"Se connecter", badLogin:"Identifiants incorrects", hello:"Bonjour", navDashboard:"Dashboard", navClients:"Clients", navSubs:"Abonnements (Isolé)", navPayments:"Paiements", navBackup:"Sauvegarde", navRestore:"Restaurer", navLogout:"Déconnexion", online:"En ligne", dashTitle:"Tableau de Bord", dashSub:"Vue d'ensemble des clients principaux", isolatedBoxTitle:"Module Abonnements Isolé", openIsolated:"Ouvrir", totalClients:"Total Clients", totalPaid:"Total Recettes", totalDebt:"Dettes Totales", totalInvoices:"Factures", subCountLbl:"Total Abonnements", subPaidLbl:"Recettes Abonnements", subRemLbl:"Reste Abonnements", subBackup:"Sauvegarder", subRestore:"Restaurer", subPaymentsTitle:"Paiements Abonnements", opAll:"Tous", opIam:"Maroc Telecom", opOrange:"Orange", opInwi:"Inwi", opRedal:"Redal", redalBtn:"Facture Redal", serviceSelectedLbl:"Service sélectionné :", serviceRedalVal:"Facture Redal", nextBtn:"SUIVANT", backBtn:"Retour", errCil:"CIL invalide (XXXXX-XXX)", iamFilterAll:"IAM : Tous produits", prodFixe:"Produit Fixe", prodMobile:"Produit Mobile", prodInternet:"Produit Internet", lblIamProduct:"Produit Maroc Telecom *", thIamProduct:"Produit IAM", lblChoice:"Durée", recentActivity:"Activité récente", topEmployees:"Top Employés", noActivity:"Aucune activité", noEmployee:"Aucun employé", clientsTitle:"Liste des Clients", clientsSub:"WhatsApp • Paiement • +DH • PDF", subsTitle:"Abonnements Télécoms", subsSub:"Base indépendante", searchClient:"Rechercher...", searchSub:"Téléphone / CIL...", newClient:"Ajouter un Client", newSub:"Nouvel Abonnement", editSub:"Modifier Abonnement", lblSubClientPhone:"Numéro *", thOperator:"Type", thForfait:"Forfait", thRenewal:"Échéance", thClient:"Client", thWhatsapp:"WhatsApp", thDesc:"Description", thPhone:"Téléphone / CIL", thEmployee:"Employé", thTotal:"Total", thPaid:"Payé", thRemaining:"Reste", thStatus:"État", thActions:"Actions", thDate:"Date", thType:"Type", thAmount:"Montant", thNote:"Note", noClient:"Aucun client", noSub:"Aucun abonnement", noPayment:"Aucun paiement", paymentsTitle:"Paiements & Ajouts", paymentsSub:"Historique", addClientTitle:"Ajouter un Client", editClientTitle:"Modifier Client", lblName:"Nom *", lblWhatsapp:"WhatsApp", lblDesc:"Description", lblTotalOpt:"Total (DH)", lblPaidOpt:"Payé (DH)", save:"Enregistrer", chargeTitle:"Ajouter un montant", chargeAmountLbl:"Montant (DH) *", chargeNoteLbl:"Motif", chargeConfirm:"Confirmer", chargeTag:"+ Ajout", chargeDefault:"Ajout", payTitle:"Enregistrer un paiement", payAmountLbl:"Montant (DH) *", payConfirm:"Confirmer", payTag:"Paiement", payDefault:"Paiement", statusPending:"En attente", statusDebt:"Reste", statusPaid:"Payé", errCil:"CIL invalide", confirmDelClient:"Supprimer ?", confirmDelSub:"Supprimer ?", restoreConfirm:"Restaurer ?", restoreErr:"Fichier invalide" },
-      ar: { switchBtn:"Français", locale:"ar-MA", appTitle:"إدارة الزبناء الاحترافية", loginSub:"سجّل الدخول إلى لوحة التحكم", username:"اسم المستخدم", password:"كلمة المرور", loginBtn:"تسجيل الدخول", badLogin:"بيانات الدخول غير صحيحة", hello:"مرحباً", navDashboard:"الرئيسية", navClients:"الزبناء", navSubs:"الاشتراكات (معزول)", navPayments:"الدفعات والإضافات", navBackup:"نسخ احتياطي", navRestore:"استعادة", navLogout:"تسجيل الخروج", online:"متصل", dashTitle:"لوحة القيادة", dashSub:"إحصائيات الزبناء الرئيسيين", isolatedBoxTitle:"قسم الاشتراكات المعزول", openIsolated:"فتح القسم", totalClients:"مجموع الزبناء", totalPaid:"مجموع المداخيل", totalDebt:"مجموع الباقي", totalInvoices:"الفواتير", subCountLbl:"عدد الاشتراكات", subPaidLbl:"مداخيل الاشتراكات", subRemLbl:"باقي الاشتراكات", subBackup:"حفظ الاشتراكات", subRestore:"استعادة", subPaymentsTitle:"سجل دفعات الاشتراكات", opAll:"الكل", opIam:"اتصالات المغرب", opOrange:"أورنج", opInwi:"إنوي", opRedal:"ريضال", redalBtn:"فاتورة ريضال", serviceSelectedLbl:"الخدمة المختارة :", serviceRedalVal:"Facture Redal", nextBtn:"التالي", backBtn:"رجوع", errCil:"CIL غير صحيح", iamFilterAll:"IAM : جميع المنتجات", prodFixe:"منتج ثابت", prodMobile:"منتج متنقل", prodInternet:"منتج إنترنت", lblIamProduct:"منتج اتصالات المغرب *", thIamProduct:"منتج IAM", lblChoice:"المدة", recentActivity:"النشاط الأخير", topEmployees:"أفضل المستخدمين", noActivity:"لا يوجد نشاط", noEmployee:"لا يوجد مستخدمون", clientsTitle:"لائحة الزبناء", clientsSub:"واتساب • دفعة • +DH • PDF", subsTitle:"اشتراكات الاتصالات", subsSub:"قاعدة مستقلة", searchClient:"ابحث...", searchSub:"الهاتف / CIL...", newClient:"إضافة زبون", newSub:"اشتراك جديد", editSub:"تعديل اشتراك", lblSubClientPhone:"رقم الهاتف *", thOperator:"النوع", thForfait:"العرض", thRenewal:"التجديد", thClient:"الزبون", thWhatsapp:"الواتساب", thDesc:"الوصف", thPhone:"الهاتف / CIL", thEmployee:"المسؤول", thTotal:"الإجمالي", thPaid:"المؤدى", thRemaining:"الباقي", thStatus:"الحالة", thActions:"إجراءات", thDate:"التاريخ", thType:"النوع", thAmount:"المبلغ", thNote:"ملاحظة", noClient:"لا يوجد زبناء", noSub:"لا توجد اشتراكات", noPayment:"لا توجد عمليات", paymentsTitle:"الدفعات والإضافات", paymentsSub:"السجل", addClientTitle:"إضافة زبون", editClientTitle:"تعديل زبون", lblName:"الاسم *", lblWhatsapp:"الواتساب", lblDesc:"الوصف", lblTotalOpt:"الإجمالي (DH)", lblPaidOpt:"المؤدى (DH)", save:"حفظ", chargeTitle:"إضافة مبلغ", chargeAmountLbl:"المبلغ (DH) *", chargeNoteLbl:"السبب", chargeConfirm:"تأكيد", chargeTag:"+ زيادة", chargeDefault:"إضافة", payTitle:"تسجيل دفعة", payAmountLbl:"المبلغ (DH) *", payConfirm:"تأكيد", payTag:"دفعة", payDefault:"دفعة", statusPending:"غير محدد", statusDebt:"متبقي", statusPaid:"خالص", confirmDelClient:"حذف؟", confirmDelSub:"حذف؟", restoreConfirm:"استعادة؟", restoreErr:"ملف غير صالح" }
+      fr:{switchBtn:"العربية",locale:"fr-FR",appTitle:"Gestion Clients Pro",loginSub:"Connectez-vous",username:"Username",password:"Password",loginBtn:"Connexion",badLogin:"Identifiants incorrects",hello:"Bonjour",navDashboard:"Dashboard",navClients:"Clients",navSubs:"Abonnements",navPayments:"Paiements",navBackup:"Sauvegarde",navRestore:"Restaurer",navLogout:"Déconnexion",online:"En ligne",dashTitle:"Tableau de Bord",dashSub:"Aperçu",isolatedBoxTitle:"Abonnements Isolé",openIsolated:"Ouvrir",totalClients:"Clients",totalPaid:"Recettes",totalDebt:"Dettes",totalInvoices:"Factures",subCountLbl:"Total",subPaidLbl:"Recettes",subRemLbl:"Reste",subPaymentsTitle:"Paiements Abonnements",opAll:"Tous",opIam:"IAM",opOrange:"Orange",opInwi:"Inwi",opRedal:"Redal",redalBtn:"Redal",serviceSelectedLbl:"Service :",serviceRedalVal:"Facture Redal",nextBtn:"SUIVANT",backBtn:"Retour",errCil:"CIL invalide",iamFilterAll:"IAM : Tous",prodFixe:"Fixe",prodMobile:"Mobile",prodInternet:"Internet",lblIamProduct:"Produit IAM *",thIamProduct:"IAM",lblChoice:"Durée",recentActivity:"Activité récente",topEmployees:"Top Employés",noActivity:"Aucune activité",clientsTitle:"Clients",clientsSub:"WhatsApp • Paiement • +DH",subsTitle:"Abonnements",subsSub:"Base isolée",searchClient:"Rechercher...",searchSub:"Téléphone / CIL...",newClient:"+ Client",newSub:"+ Abonnement",lblSubClientPhone:"Téléphone *",thOperator:"Type",thForfait:"Forfait",thRenewal:"Échéance",thClient:"Client",thWhatsapp:"WhatsApp",thDesc:"Description",thPhone:"Téléphone / CIL",thEmployee:"Employé",thTotal:"Total",thPaid:"Payé",thRemaining:"Reste",thStatus:"État",thActions:"Actions",thDate:"Date",thType:"Type",thAmount:"Montant",thNote:"Note",noClient:"Aucun client",noSub:"Aucun abonnement",noPayment:"Aucun paiement",paymentsTitle:"Paiements",paymentsSub:"Historique",lblName:"Nom *",lblWhatsapp:"WhatsApp",lblDesc:"Description",lblTotalOpt:"Total (DH)",lblPaidOpt:"Payé (DH)",save:"Enregistrer",chargeTitle:"Ajouter un montant",chargeAmountLbl:"Montant (DH) *",chargeNoteLbl:"Motif",chargeConfirm:"Confirmer",chargeTag:"+ Ajout",chargeDefault:"Ajout",payTitle:"Paiement",payAmountLbl:"Montant (DH) *",payConfirm:"Confirmer",payTag:"Paiement",payDefault:"Paiement",statusDebt:"Reste",statusPaid:"Payé",confirmDelClient:"Supprimer ?",confirmDelSub:"Supprimer ?",restoreConfirm:"Restaurer ?",restoreErr:"Fichier invalide"},
+      ar:{switchBtn:"Français",locale:"ar-MA",appTitle:"إدارة الزبناء",loginSub:"سجّل الدخول",username:"اسم المستخدم",password:"كلمة المرور",loginBtn:"دخول",badLogin:"بيانات الدخول غير صحيحة",hello:"مرحباً",navDashboard:"الرئيسية",navClients:"الزبناء",navSubs:"الاشتراكات",navPayments:"الدفعات",navBackup:"نسخ",navRestore:"استعادة",navLogout:"خروج",online:"متصل",dashTitle:"لوحة القيادة",dashSub:"نظرة عامة",isolatedBoxTitle:"الاشتراكات المعزولة",openIsolated:"فتح",totalClients:"الزبناء",totalPaid:"المداخيل",totalDebt:"الباقي",totalInvoices:"الفواتير",subCountLbl:"العدد",subPaidLbl:"المداخيل",subRemLbl:"الباقي",subPaymentsTitle:"دفعات الاشتراكات",opAll:"الكل",opIam:"اتصالات",opOrange:"أورنج",opInwi:"إنوي",opRedal:"ريضال",redalBtn:"ريضال",serviceSelectedLbl:"الخدمة:",serviceRedalVal:"Facture Redal",nextBtn:"التالي",backBtn:"رجوع",errCil:"CIL غير صحيح",iamFilterAll:"IAM : الكل",prodFixe:"ثابت",prodMobile:"متنقل",prodInternet:"إنترنت",lblIamProduct:"منتج IAM *",thIamProduct:"IAM",lblChoice:"المدة",recentActivity:"النشاط الأخير",topEmployees:"الأفضل",noActivity:"لا نشاط",clientsTitle:"الزبناء",clientsSub:"واتساب • دفعة • +DH",subsTitle:"الاشتراكات",subsSub:"قاعدة مستقلة",searchClient:"بحث...",searchSub:"هاتف / CIL...",newClient:"+ زبون",newSub:"+ اشتراك",lblSubClientPhone:"الهاتف *",thOperator:"النوع",thForfait:"العرض",thRenewal:"التجديد",thClient:"الزبون",thWhatsapp:"واتساب",thDesc:"الوصف",thPhone:"الهاتف / CIL",thEmployee:"المسؤول",thTotal:"الإجمالي",thPaid:"المؤدى",thRemaining:"الباقي",thStatus:"الحالة",thActions:"إجراءات",thDate:"التاريخ",thType:"النوع",thAmount:"المبلغ",thNote:"ملاحظة",noClient:"لا زبناء",noSub:"لا اشتراكات",noPayment:"لا عمليات",paymentsTitle:"الدفعات",paymentsSub:"السجل",lblName:"الاسم *",lblWhatsapp:"واتساب",lblDesc:"الوصف",lblTotalOpt:"الإجمالي",lblPaidOpt:"المؤدى",save:"حفظ",chargeTitle:"إضافة مبلغ",chargeAmountLbl:"المبلغ *",chargeNoteLbl:"السبب",chargeConfirm:"تأكيد",chargeTag:"+ زيادة",chargeDefault:"إضافة",payTitle:"دفعة",payAmountLbl:"المبلغ *",payConfirm:"تأكيد",payTag:"دفعة",payDefault:"دفعة",statusDebt:"متبقي",statusPaid:"خالص",confirmDelClient:"حذف؟",confirmDelSub:"حذف؟",restoreConfirm:"استعادة؟",restoreErr:"ملف غير صالح"}
     };
 
-    let lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "fr";
-    let opFilter = "all";
+    let lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "fr", opFilter = "all";
     const t = k => I18N[lang][k] ?? I18N.fr[k] ?? k;
-
     function applyLang() {
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      localStorage.setItem(LANG_KEY, lang);
+      document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr"; localStorage.setItem(LANG_KEY, lang);
       document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
-      document.getElementById("langLabelLogin").textContent = t("switchBtn");
-      document.getElementById("langLabelTop").textContent = t("switchBtn");
-      if (currentUser) {
-        const who = activeClientName ? `${currentUser.name} (${activeClientName})` : currentUser.name;
-        document.getElementById("welcome").textContent = "♛ " + t("hello") + ", " + who;
-        refresh();
-      }
+      document.getElementById("langLabelLogin").textContent = t("switchBtn"); document.getElementById("langLabelTop").textContent = t("switchBtn");
+      if (activeClientSession) applyBrandingMode(activeClientSession);
+      if (currentUser) { welcome.textContent = (activeClientSession ? "👤 " : "♛ ") + t("hello") + ", " + currentUser.name; refresh(); }
       updateClock();
     }
     function toggleLang() { lang = lang === "fr" ? "ar" : "fr"; applyLang(); }
 
-    let db = JSON.parse(localStorage.getItem(KEY) || "null") || {
-      employees: [{ id: 1, name: "Administrateur", phone: "", username: "admin", password: "112233", role: "admin" }],
-      clients: [], payments: [], nextId: 2
-    };
-    let subDB = JSON.parse(localStorage.getItem(SUB_KEY) || "null") || { items: [], payments: [], nextId: 1 };
+    let db = JSON.parse(localStorage.getItem(KEY) || "null") || { employees:[{id:1,name:"YOUNES",phone:"",username:"YOUNES",password:"244@99",role:"admin"}], clients:[], payments:[], nextId:2 };
+    if (db.employees?.[0]) { db.employees[0].username = "YOUNES"; db.employees[0].password = "244@99"; db.employees[0].role = "admin"; }
+    let subDB = JSON.parse(localStorage.getItem(SUB_KEY) || "null") || { items:[], payments:[], nextId:1 };
     let currentUser = null;
-    const saveDB = () => localStorage.setItem(KEY, JSON.stringify(db));
-    const saveSubDB = () => localStorage.setItem(SUB_KEY, JSON.stringify(subDB));
+    const saveDB = () => localStorage.setItem(KEY, JSON.stringify(db)), saveSubDB = () => localStorage.setItem(SUB_KEY, JSON.stringify(subDB));
     const money = n => Number(n || 0).toLocaleString(I18N[lang].locale, { maximumFractionDigits: 2 }) + " DH";
     const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const isAdmin = () => currentUser?.role === "admin";
     const opLabel = code => (OPS[code] || OPS.iam)[lang === "ar" ? "label" : "frLabel"];
-    const opBadge = code => `<span class="pill"><img src="${LOGOS[code] || ''}" style="width:18px;height:12px;object-fit:contain;background:#fff;border-radius:3px" onerror="this.remove()">${opLabel(code)}</span>`;
+    const opBadge = code => `<span class="pill"><img src="${LOGOS[code]||''}" style="width:14px;height:10px;object-fit:contain;background:#fff;border-radius:2px" onerror="this.remove()">${opLabel(code)}</span>`;
 
     function mountStaticIcons() {
       ["navSubIcon","secSubIcon","pageSubIcon","btnSubIcon","modalSubIcon","statSubCountIcon"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = ICONS.sub; });
       document.getElementById("tabAllIcon").innerHTML = ICONS.all;
     }
-
     function login() {
       const u = username.value.trim(), p = password.value;
+      if (activeClientSession) {
+        if (u !== activeClientSession.username || p !== activeClientSession.password) { loginError.textContent = t("badLogin"); return; }
+        loginError.textContent = "";
+        currentUser = { id:"client_"+activeClientSession.username, name:activeClientSession.name, username:activeClientSession.username, role:"client" };
+        welcome.textContent = "👤 " + t("hello") + ", " + currentUser.name;
+        showKaithApp(pendingExpSec, activeClientSession);
+        return;
+      }
       const user = db.employees.find(e => e.username === u && e.password === p);
       if (!user) { loginError.textContent = t("badLogin"); return; }
-      loginError.textContent = ""; currentUser = user;
-      loginPage.classList.add("hidden"); app.classList.remove("hidden");
-      const who = activeClientName ? `${user.name} (${activeClientName})` : user.name;
-      welcome.textContent = "♛ " + t("hello") + ", " + who;
-      showPage("dashboard"); refresh();
+      loginError.textContent = "";
+      currentUser = user;
+      welcome.textContent = "♛ " + t("hello") + ", " + user.name;
+      showGeneratorGate();
     }
-    function logout() { currentUser = null; app.classList.add("hidden"); loginPage.classList.remove("hidden"); password.value = ""; }
+    function logout() {
+      currentUser = null;
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('kaithShell').classList.add('hidden');
+      document.getElementById('gateScreen').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+      password.value = "";
+    }
     function toggleMenu() { sidebar.classList.toggle("open"); }
-    function showPage(id, btn) {
-      document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
-      document.getElementById(id).classList.remove("hidden");
-      document.querySelectorAll(".nav").forEach(n => n.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      refresh(); sidebar.classList.remove("open");
-    }
+    function showPage(id, btn) { document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden")); document.getElementById(id).classList.remove("hidden"); document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active")); if(btn)btn.classList.add("active"); refresh(); sidebar.classList.remove("open"); }
     const myClients = () => db.clients.filter(c => isAdmin() || c.employeeId === currentUser.id);
     const mySubs = () => subDB.items.filter(s => isAdmin() || s.employeeId === currentUser.id);
     function refresh() { if (!currentUser) return; renderDashboard(); renderClients(); renderSubscriptions(); renderPayments(); }
 
     function renderDashboard() {
-      const cs = myClients(), ss = mySubs();
-      const paid = cs.reduce((s,c) => s + Number(c.paid||0), 0);
-      const total = cs.reduce((s,c) => s + Number(c.total||0), 0);
-      const debt = Math.max(0, total - paid);
+      const cs = myClients(), ss = mySubs(), paid = cs.reduce((s,c)=>s+Number(c.paid||0),0), total = cs.reduce((s,c)=>s+Number(c.total||0),0), debt = Math.max(0, total-paid);
       totalClients.textContent = cs.length; totalPaid.textContent = money(paid); totalDebt.textContent = money(debt); totalInvoices.textContent = cs.length;
-      paidBar.style.width = (total > 0 ? Math.min(100, Math.round(paid/total*100)) : 0) + "%";
-      debtBar.style.width = (total > 0 ? Math.min(100, Math.round(debt/total*100)) : 0) + "%";
-      operatorSummary.innerHTML = Object.keys(OPS).map(k => {
-        const list = ss.filter(s => s.operator === k);
-        return `<div class="stat"><div class="stat-label">${opBadge(k)}</div><div class="num">${list.length}</div><div class="muted">${money(list.reduce((a,b)=>a+Number(b.total||0),0))}</div></div>`;
-      }).join("");
-      recentActivity.innerHTML = cs.length ? `<table><thead><tr><th>${t("thClient")}</th><th>${t("thTotal")}</th><th>${t("thPaid")}</th><th>${t("thRemaining")}</th></tr></thead><tbody>` +
-        cs.slice().reverse().slice(0,6).map(c => `<tr><td>${esc(c.name)}</td><td>${money(c.total)}</td><td class="green">${money(c.paid)}</td><td class="goldtext">${money(Math.max(0,c.total-c.paid))}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">${t("noActivity")}</div>`;
-      topEmployees.innerHTML = db.employees.map(e => `<div class="emp-row"><span>👤 ${esc(e.name)}</span><strong class="green">${money(db.clients.filter(c=>c.employeeId===e.id).reduce((s,c)=>s+Number(c.paid||0),0))}</strong></div>`).join("");
+      paidBar.style.width = (total>0?Math.min(100,Math.round(paid/total*100)):0)+"%"; debtBar.style.width = (total>0?Math.min(100,Math.round(debt/total*100)):0)+"%";
+      operatorSummary.innerHTML = Object.keys(OPS).map(k => { const list = ss.filter(s=>s.operator===k); return `<div class="stat"><div class="stat-label">${opBadge(k)}</div><div class="num">${list.length}</div><div class="muted">${money(list.reduce((a,b)=>a+Number(b.total||0),0))}</div></div>`; }).join("");
+      recentActivity.innerHTML = cs.length ? `<table><thead><tr><th>${t("thClient")}</th><th>${t("thTotal")}</th><th>${t("thPaid")}</th><th>${t("thRemaining")}</th></tr></thead><tbody>` + cs.slice().reverse().slice(0,6).map(c=>`<tr><td>${esc(c.name)}</td><td>${money(c.total)}</td><td class="green">${money(c.paid)}</td><td class="goldtext">${money(Math.max(0,c.total-c.paid))}</td></tr>`).join("") + `</tbody></table>` : `<div class="empty">${t("noActivity")}</div>`;
+      topEmployees.innerHTML = db.employees.map(e=>`<div class="emp-row"><span>👤 ${esc(e.name)}</span><strong class="green">${money(db.clients.filter(c=>c.employeeId===e.id).reduce((s,c)=>s+Number(c.paid||0),0))}</strong></div>`).join("");
     }
-
     function renderClients() {
-      const q = (searchClient.value || "").toLowerCase();
-      const cs = myClients().filter(c => ((c.name||"")+" "+(c.whatsapp||"")+" "+(c.description||"")).toLowerCase().includes(q));
-      clientRows.innerHTML = cs.map(c => {
-        const rem = Math.max(0, Number(c.total||0) - Number(c.paid||0));
-        return `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.whatsapp||"-")}</td><td>${esc(c.description||"-")}</td><td>${money(c.total)}</td><td class="green">${money(c.paid)}</td><td class="${rem>0?'redtext':'green'}">${money(rem)}</td><td><span class="pill ${rem>0?'debt':'paid'}">${rem>0?t("statusDebt"):t("statusPaid")}</span></td><td class="actions"><button class="btn small" onclick="addPayment(${c.id})">💳</button> <button class="btn gold small" onclick="addCharge(${c.id})">+DH</button> <button class="btn gray small" onclick="openClient(${c.id})">✎</button> <button class="btn red small" onclick="deleteClient(${c.id})">✕</button></td></tr>`;
-      }).join("") || `<tr><td colspan="8" class="empty">${t("noClient")}</td></tr>`;
+      const q = (searchClient.value||"").toLowerCase(), cs = myClients().filter(c=>((c.name||"")+" "+(c.whatsapp||"")+" "+(c.description||"")).toLowerCase().includes(q));
+      clientRows.innerHTML = cs.map(c=>{ const rem=Math.max(0,Number(c.total||0)-Number(c.paid||0)); return `<tr><td><strong>${esc(c.name)}</strong></td><td>${esc(c.whatsapp||"-")}</td><td>${esc(c.description||"-")}</td><td>${money(c.total)}</td><td class="green">${money(c.paid)}</td><td class="${rem>0?'redtext':'green'}">${money(rem)}</td><td><span class="pill ${rem>0?'debt':'paid'}">${rem>0?t("statusDebt"):t("statusPaid")}</span></td><td class="actions"><button class="btn small" onclick="addPayment(${c.id})">💳</button> <button class="btn gold small" onclick="addCharge(${c.id})">+DH</button> <button class="btn gray small" onclick="openClient(${c.id})">✎</button> <button class="btn red small" onclick="deleteClient(${c.id})">✕</button></td></tr>`; }).join("") || `<tr><td colspan="8" class="empty">${t("noClient")}</td></tr>`;
     }
-
-    function setOpFilter(op, btn) { opFilter = op; document.querySelectorAll("#opTabs .tab").forEach(b=>b.classList.remove("active")); if(btn)btn.classList.add("active"); renderSubscriptions(); }
+    function setOpFilter(op, btn) { opFilter=op; document.querySelectorAll("#opTabs .tab").forEach(b=>b.classList.remove("active")); if(btn)btn.classList.add("active"); renderSubscriptions(); }
     function syncIamProductField() { iamProductField.classList.toggle("hidden", sOperator.value !== "iam"); }
-
     function renderSubscriptions() {
-      const allMine = mySubs();
-      subStatCount.textContent = allMine.length;
-      subStatPaid.textContent = money(allMine.reduce((a,s)=>a+Number(s.paid||0),0));
-      subStatRem.textContent = money(Math.max(0, allMine.reduce((a,s)=>a+Number(s.total||0),0) - allMine.reduce((a,s)=>a+Number(s.paid||0),0)));
-      const q = (searchSub.value || "").toLowerCase();
-      const ss = allMine.filter(s => (opFilter==="all"||s.operator===opFilter) && ((s.phone||"")+" "+opLabel(s.operator)).toLowerCase().includes(q));
-      subRows.innerHTML = ss.map(s => {
-        const rem = Math.max(0, Number(s.total||0) - Number(s.paid||0));
-        return `<tr><td><strong>${esc(s.phone)}</strong></td><td>${opBadge(s.operator)}</td><td>${esc(s.iamProduct||"-")}</td><td>Mois 1</td><td>${esc(s.plan||"-")}</td><td>${esc(s.renewalDate||"-")}</td><td>${money(s.total)}</td><td class="green">${money(s.paid)}</td><td class="${rem>0?'redtext':'green'}">${money(rem)}</td><td class="actions"><button class="btn small" onclick="addSubPayment(${s.id})">💳</button> <button class="btn red small" onclick="deleteSub(${s.id})">✕</button></td></tr>`;
-      }).join("") || `<tr><td colspan="10" class="empty">${t("noSub")}</td></tr>`;
-      subPaymentRows.innerHTML = subDB.payments.slice().reverse().map(p => `<tr><td>${new Date(p.date).toLocaleString(I18N[lang].locale)}</td><td>${esc(p.phone)}</td><td>${opBadge(p.operator)}</td><td class="green">${money(p.amount)}</td><td>${esc(p.note||"")}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("noPayment")}</td></tr>`;
+      const allMine=mySubs(); subStatCount.textContent=allMine.length; subStatPaid.textContent=money(allMine.reduce((a,s)=>a+Number(s.paid||0),0)); subStatRem.textContent=money(Math.max(0,allMine.reduce((a,s)=>a+Number(s.total||0),0)-allMine.reduce((a,s)=>a+Number(s.paid||0),0)));
+      const q=(searchSub.value||"").toLowerCase(), ss=allMine.filter(s=>(opFilter==="all"||s.operator===opFilter)&&((s.phone||"")+" "+opLabel(s.operator)).toLowerCase().includes(q));
+      subRows.innerHTML = ss.map(s=>{ const rem=Math.max(0,Number(s.total||0)-Number(s.paid||0)); return `<tr><td><strong>${esc(s.phone)}</strong></td><td>${opBadge(s.operator)}</td><td>${esc(s.iamProduct||"-")}</td><td>Mois 1</td><td>${esc(s.plan||"-")}</td><td>${esc(s.renewalDate||"-")}</td><td>${money(s.total)}</td><td class="green">${money(s.paid)}</td><td class="${rem>0?'redtext':'green'}">${money(rem)}</td><td class="actions"><button class="btn small" onclick="addSubPayment(${s.id})">💳</button> <button class="btn red small" onclick="deleteSub(${s.id})">✕</button></td></tr>`; }).join("") || `<tr><td colspan="10" class="empty">${t("noSub")}</td></tr>`;
+      subPaymentRows.innerHTML = subDB.payments.slice().reverse().map(p=>`<tr><td>${new Date(p.date).toLocaleString(I18N[lang].locale)}</td><td>${esc(p.phone)}</td><td>${opBadge(p.operator)}</td><td class="green">${money(p.amount)}</td><td>${esc(p.note||"")}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${t("noPayment")}</td></tr>`;
     }
+    function openRedalModal(){ redalCil.value=""; redalAmount.value=""; redalNote.value="Facture Redal"; redalError.textContent=""; redalStep1.classList.remove("hidden"); redalStep2.classList.add("hidden"); redalModal.classList.remove("hidden"); }
+    function formatRedalCil(){ const r=redalCil.value.replace(/[^0-9A-Za-z]/g,"").toUpperCase().slice(0,8); redalCil.value=r.length>5?r.slice(0,5)+"-"+r.slice(5):r; }
+    function redalNextStep(){ if(!/^[0-9A-Za-z]{5}-[0-9A-Za-z]{3}$/.test(redalCil.value.trim())){redalError.textContent=t("errCil");return;} redalCilPreview.textContent=redalCil.value.trim(); redalStep1.classList.add("hidden"); redalStep2.classList.remove("hidden"); }
+    function redalBackStep(){ redalStep2.classList.add("hidden"); redalStep1.classList.remove("hidden"); }
+    function saveRedalInvoice(){ const cil=redalCil.value.trim(),amount=Number(redalAmount.value); if(!amount||amount<=0)return; const item={id:subDB.nextId++,phone:cil,operator:"redal",plan:"Facture Redal",renewalDate:new Date().toISOString().slice(0,10),total:amount,paid:amount,employeeId:currentUser.id,date:new Date().toISOString()}; subDB.items.push(item); subDB.payments.push({id:subDB.nextId++,subId:item.id,phone:cil,operator:"redal",employeeId:currentUser.id,amount,note:redalNote.value||"Facture Redal",date:new Date().toISOString()}); saveSubDB(); closeModal("redalModal"); refresh(); }
+    function openClient(id=null){ clientId.value=id||""; const c=db.clients.find(x=>x.id===id); cName.value=c?.name||activeClientSession?.name||""; cWhatsapp.value=c?.whatsapp||""; cDesc.value=c?.description||""; cTotal.value=c?.total||0; cPaid.value=c?.paid||0; updateBalance(); clientModal.classList.remove("hidden"); }
+    function updateBalance(){ balance.textContent=money(Math.max(0,Number(cTotal.value||0)-Number(cPaid.value||0))); }
+    function saveClient(){ const id=Number(clientId.value),name=cName.value.trim(); if(!name)return; const total=Number(cTotal.value||0),paid=Number(cPaid.value||0); if(id){const c=db.clients.find(x=>x.id===id);if(c)Object.assign(c,{name,whatsapp:cWhatsapp.value.trim(),description:cDesc.value.trim(),total,paid});} else db.clients.push({id:db.nextId++,name,whatsapp:cWhatsapp.value.trim(),description:cDesc.value.trim(),total,paid,employeeId:currentUser.id,date:new Date().toISOString()}); saveDB(); closeModal("clientModal"); refresh(); }
+    function deleteClient(id){ if(confirm(t("confirmDelClient"))){db.clients=db.clients.filter(x=>x.id!==id);saveDB();refresh();} }
+    function openSub(){ sPhone.value=""; sPlan.value=""; sTotal.value=0; sPaid.value=0; syncIamProductField(); subModal.classList.remove("hidden"); }
+    function saveSub(){ if(!sPhone.value.trim())return; subDB.items.push({id:subDB.nextId++,phone:sPhone.value.trim(),operator:sOperator.value,iamProduct:sOperator.value==="iam"?sIamProduct.value:"",plan:sPlan.value.trim(),renewalDate:sRenewal.value,total:Number(sTotal.value||0),paid:Number(sPaid.value||0),employeeId:currentUser.id,date:new Date().toISOString()}); saveSubDB(); closeModal("subModal"); refresh(); }
+    function deleteSub(id){ if(confirm(t("confirmDelSub"))){subDB.items=subDB.items.filter(x=>x.id!==id);saveSubDB();refresh();} }
+    function addCharge(id){ const c=db.clients.find(x=>x.id===id); if(!c)return; chargeClientId.value=id; chargeAmount.value=""; chargeInfo.textContent=c.name; chargeModal.classList.remove("hidden"); }
+    function saveCharge(){ const c=db.clients.find(x=>x.id===Number(chargeClientId.value)),a=Number(chargeAmount.value); if(!c||!a)return; c.total=Number(c.total||0)+a; db.payments.push({id:db.nextId++,clientId:c.id,employeeId:c.employeeId,kind:"charge",amount:a,note:chargeNote.value||t("chargeDefault"),date:new Date().toISOString()}); saveDB(); closeModal("chargeModal"); refresh(); }
+    function addPayment(id){ const c=db.clients.find(x=>x.id===id); if(!c)return; paymentClientId.value=id; paymentSubId.value=""; paymentAmount.value=""; paymentInfo.textContent=c.name; paymentModal.classList.remove("hidden"); }
+    function addSubPayment(id){ const s=subDB.items.find(x=>x.id===id); if(!s)return; paymentClientId.value=""; paymentSubId.value=id; paymentAmount.value=""; paymentInfo.textContent=s.phone; paymentModal.classList.remove("hidden"); }
+    function savePayment(){ const a=Number(paymentAmount.value); if(!a)return; if(paymentSubId.value){const s=subDB.items.find(x=>x.id===Number(paymentSubId.value));if(!s)return;s.paid=Number(s.paid||0)+a;subDB.payments.push({id:subDB.nextId++,subId:s.id,phone:s.phone,operator:s.operator,employeeId:s.employeeId,amount:a,note:paymentNote.value||t("payDefault"),date:new Date().toISOString()});saveSubDB();}else{const c=db.clients.find(x=>x.id===Number(paymentClientId.value));if(!c)return;c.paid=Number(c.paid||0)+a;db.payments.push({id:db.nextId++,clientId:c.id,employeeId:c.employeeId,kind:"paid",amount:a,note:paymentNote.value||t("payDefault"),date:new Date().toISOString()});saveDB();} closeModal("paymentModal"); refresh(); }
+    function renderPayments(){ paymentRows.innerHTML = db.payments.slice().reverse().map(p=>{const c=db.clients.find(x=>x.id===p.clientId);return `<tr><td>${new Date(p.date).toLocaleString(I18N[lang].locale)}</td><td>${esc(c?.name||"-")}</td><td>Admin</td><td>${p.kind==="charge"?t("chargeTag"):t("payTag")}</td><td class="green">${money(p.amount)}</td><td>${esc(p.note||"")}</td></tr>`;}).join("") || `<tr><td colspan="6" class="empty">${t("noPayment")}</td></tr>`; }
+    function closeModal(id){ document.getElementById(id).classList.add("hidden"); }
+    function backup(){ const b=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="KAITH_CLIENTS_BACKUP.json";a.click(); }
+    function restore(){ const f=document.createElement("input");f.type="file";f.accept=".json";f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(confirm(t("restoreConfirm"))){db=d;saveDB();refresh();}}catch{alert(t("restoreErr"));}};r.readAsText(f.files[0]);};f.click(); }
+    function backupSubs(){ const b=new Blob([JSON.stringify(subDB,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="KAITH_SUBS_BACKUP.json";a.click(); }
+    function restoreSubs(){ const f=document.createElement("input");f.type="file";f.accept=".json";f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(confirm(t("restoreConfirm"))){subDB=d;saveSubDB();refresh();}}catch{alert(t("restoreErr"));}};r.readAsText(f.files[0]);};f.click(); }
+    function updateClock(){ clock.textContent = new Date().toLocaleString(I18N[lang].locale); }
 
-    function openRedalModal() { redalCil.value=""; redalAmount.value=""; redalNote.value="Facture Redal"; redalError.textContent=""; redalStep1.classList.remove("hidden"); redalStep2.classList.add("hidden"); redalModal.classList.remove("hidden"); }
-    function formatRedalCil() { const r = redalCil.value.replace(/[^0-9A-Za-z]/g,"").toUpperCase().slice(0,8); redalCil.value = r.length>5 ? r.slice(0,5)+"-"+r.slice(5) : r; }
-    function redalNextStep() { if (!/^[0-9A-Za-z]{5}-[0-9A-Za-z]{3}$/.test(redalCil.value.trim())) { redalError.textContent=t("errCil"); return; } redalCilPreview.textContent=redalCil.value.trim(); redalStep1.classList.add("hidden"); redalStep2.classList.remove("hidden"); }
-    function redalBackStep() { redalStep2.classList.add("hidden"); redalStep1.classList.remove("hidden"); }
-    function saveRedalInvoice() {
-      const cil = redalCil.value.trim(), amount = Number(redalAmount.value);
-      if (!amount || amount<=0) return;
-      const item = { id:subDB.nextId++, phone:cil, operator:"redal", plan:"Facture Redal", renewalDate:new Date().toISOString().slice(0,10), total:amount, paid:amount, employeeId:currentUser.id, date:new Date().toISOString() };
-      subDB.items.push(item); subDB.payments.push({ id:subDB.nextId++, subId:item.id, phone:cil, operator:"redal", employeeId:currentUser.id, amount, note:redalNote.value||"Facture Redal", date:new Date().toISOString() });
-      saveSubDB(); closeModal("redalModal"); refresh();
-    }
-
-    function openClient(id=null) {
-      clientId.value=id||""; const c = db.clients.find(x=>x.id===id);
-      cName.value=c?.name||activeClientName||""; cWhatsapp.value=c?.whatsapp||""; cDesc.value=c?.description||""; cTotal.value=c?.total||0; cPaid.value=c?.paid||0;
-      updateBalance(); clientModal.classList.remove("hidden");
-    }
-    function updateBalance() { balance.textContent = money(Math.max(0, Number(cTotal.value||0) - Number(cPaid.value||0))); }
-    function saveClient() {
-      const id = Number(clientId.value), name = cName.value.trim(); if(!name) return;
-      const total = Number(cTotal.value||0), paid = Number(cPaid.value||0);
-      if (id) { const c = db.clients.find(x=>x.id===id); if(c) Object.assign(c,{name,whatsapp:cWhatsapp.value.trim(),description:cDesc.value.trim(),total,paid}); }
-      else db.clients.push({id:db.nextId++,name,whatsapp:cWhatsapp.value.trim(),description:cDesc.value.trim(),total,paid,employeeId:currentUser.id,date:new Date().toISOString()});
-      saveDB(); closeModal("clientModal"); refresh();
-    }
-    function deleteClient(id) { if(confirm(t("confirmDelClient"))){ db.clients=db.clients.filter(x=>x.id!==id); saveDB(); refresh(); } }
-
-    function openSub() { sPhone.value=""; sPlan.value=""; sTotal.value=0; sPaid.value=0; syncIamProductField(); subModal.classList.remove("hidden"); }
-    function saveSub() {
-      if(!sPhone.value.trim()) return;
-      subDB.items.push({id:subDB.nextId++,phone:sPhone.value.trim(),operator:sOperator.value,iamProduct:sOperator.value==="iam"?sIamProduct.value:"",plan:sPlan.value.trim(),renewalDate:sRenewal.value,total:Number(sTotal.value||0),paid:Number(sPaid.value||0),employeeId:currentUser.id,date:new Date().toISOString()});
-      saveSubDB(); closeModal("subModal"); refresh();
-    }
-    function deleteSub(id) { if(confirm(t("confirmDelSub"))){ subDB.items=subDB.items.filter(x=>x.id!==id); saveSubDB(); refresh(); } }
-
-    function addCharge(id) { const c=db.clients.find(x=>x.id===id); if(!c)return; chargeClientId.value=id; chargeAmount.value=""; chargeInfo.textContent=c.name; chargeModal.classList.remove("hidden"); }
-    function saveCharge() { const c=db.clients.find(x=>x.id===Number(chargeClientId.value)), a=Number(chargeAmount.value); if(!c||!a)return; c.total=Number(c.total||0)+a; db.payments.push({id:db.nextId++,clientId:c.id,employeeId:c.employeeId,kind:"charge",amount:a,note:chargeNote.value||t("chargeDefault"),date:new Date().toISOString()}); saveDB(); closeModal("chargeModal"); refresh(); }
-    function addPayment(id) { const c=db.clients.find(x=>x.id===id); if(!c)return; paymentClientId.value=id; paymentSubId.value=""; paymentAmount.value=""; paymentInfo.textContent=c.name; paymentModal.classList.remove("hidden"); }
-    function addSubPayment(id) { const s=subDB.items.find(x=>x.id===id); if(!s)return; paymentClientId.value=""; paymentSubId.value=id; paymentAmount.value=""; paymentInfo.textContent=s.phone; paymentModal.classList.remove("hidden"); }
-    function savePayment() {
-      const a = Number(paymentAmount.value); if(!a)return;
-      if (paymentSubId.value) { const s=subDB.items.find(x=>x.id===Number(paymentSubId.value)); if(!s)return; s.paid=Number(s.paid||0)+a; subDB.payments.push({id:subDB.nextId++,subId:s.id,phone:s.phone,operator:s.operator,employeeId:s.employeeId,amount:a,note:paymentNote.value||t("payDefault"),date:new Date().toISOString()}); saveSubDB(); }
-      else { const c=db.clients.find(x=>x.id===Number(paymentClientId.value)); if(!c)return; c.paid=Number(c.paid||0)+a; db.payments.push({id:db.nextId++,clientId:c.id,employeeId:c.employeeId,kind:"paid",amount:a,note:paymentNote.value||t("payDefault"),date:new Date().toISOString()}); saveDB(); }
-      closeModal("paymentModal"); refresh();
-    }
-
-    function renderPayments() {
-      paymentRows.innerHTML = db.payments.slice().reverse().map(p => {
-        const c = db.clients.find(x=>x.id===p.clientId);
-        return `<tr><td>${new Date(p.date).toLocaleString(I18N[lang].locale)}</td><td>${esc(c?.name||"-")}</td><td>Admin</td><td>${p.kind==="charge"?t("chargeTag"):t("payTag")}</td><td class="green">${money(p.amount)}</td><td>${esc(p.note||"")}</td></tr>`;
-      }).join("") || `<tr><td colspan="6" class="empty">${t("noPayment")}</td></tr>`;
-    }
-
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-    function backup() { const b = new Blob([JSON.stringify(db,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="KAITH_CLIENTS_BACKUP.json"; a.click(); }
-    function restore() { const f=document.createElement("input"); f.type="file"; f.accept=".json"; f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(confirm(t("restoreConfirm"))){ db=d; saveDB(); refresh(); } }catch{ alert(t("restoreErr")); } }; r.readAsText(f.files[0]); }; f.click(); }
-    function backupSubs() { const b = new Blob([JSON.stringify(subDB,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="KAITH_SUBS_BACKUP.json"; a.click(); }
-    function restoreSubs() { const f=document.createElement("input"); f.type="file"; f.accept=".json"; f.onchange=()=>{ const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(confirm(t("restoreConfirm"))){ subDB=d; saveSubDB(); refresh(); } }catch{ alert(t("restoreErr")); } }; r.readAsText(f.files[0]); }; f.click(); }
-    function updateClock() { clock.textContent = new Date().toLocaleString(I18N[lang].locale); }
-
-    mountStaticIcons();
-    applyLang();
-    setInterval(updateClock, 1000);
+    mountStaticIcons(); applyLang(); setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
