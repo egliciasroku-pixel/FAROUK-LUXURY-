@@ -51,7 +51,7 @@
     }
     .gate-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 680px;
       background: var(--glass);
       backdrop-filter: blur(16px);
       border-radius: var(--radius-lg);
@@ -98,6 +98,47 @@
       background: rgba(56, 189, 248, 0.16);
       color: #bae6fd; font-size: 11.5px; font-weight: 700;
     }
+
+    /* GENERATED CLIENTS LOG */
+    .log-panel {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 13, 22, 0.85);
+    }
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .log-head h2 { margin: 0; font-size: 0.95rem; color: var(--cyan); }
+    .log-list { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+    .log-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 25, 42, 0.92);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .log-item.banned { background: rgba(127, 29, 29, 0.34); }
+    .log-main { min-width: 0; flex: 1; }
+    .log-title { font-weight: 800; font-size: 12.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .log-sub { font-size: 11px; color: var(--muted); margin-top: 3px; word-break: break-all; }
+    .state-tag {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .state-tag.active { background: rgba(0, 240, 120, 0.16); color: #86efac; }
+    .state-tag.banned { background: rgba(255, 77, 103, 0.24); color: #fda4af; }
+    .log-btns { display: flex; gap: 5px; flex-wrap: wrap; }
 
     /* LOGIN */
     .login {
@@ -286,7 +327,7 @@
 </head>
 <body>
 
-  <!-- 1. ADMIN LOGIN GATE (SHOWN FIRST FOR GENERATOR / ADMIN) -->
+  <!-- 1. ADMIN LOGIN GATE -->
   <div id="loginPage" class="login">
     <div class="login-card">
       <div style="display:flex;justify-content:flex-end;margin-bottom:4px">
@@ -299,11 +340,11 @@
       <div id="sessionClientNote" class="hidden" style="margin-top:8px;"></div>
       <div class="field">
         <label for="username" data-i18n="username">Username</label>
-        <input id="username" placeholder="YOUNES" autocomplete="username">
+        <input id="username" autocomplete="username">
       </div>
       <div class="field">
         <label for="password" data-i18n="password">Password</label>
-        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+        <input id="password" type="password" autocomplete="current-password">
       </div>
       <button class="btn full" onclick="login()">➜ <span data-i18n="loginBtn">دخول</span></button>
       <div id="loginError" class="error"></div>
@@ -312,7 +353,7 @@
     </div>
   </div>
 
-  <!-- 2. GENERATOR / EXPIRY GATE (AFTER ADMIN LOGIN) -->
+  <!-- 2. GENERATOR / EXPIRY GATE -->
   <div id="gateScreen" class="gate-wrap hidden">
     <div class="gate-card">
       <div id="generatorView">
@@ -321,23 +362,24 @@
             <h1>لوحة توليد رابط عميل بصلاحية مشفرة</h1>
             <p class="gate-sub" style="margin:0">يُضاف اسم العميل في <code>?client=</code>، وبيانات دخوله في <code>?cauth=</code>، والرابط الهدف في <code>?u=</code>، والصلاحية في <code>?e=expSec.sig</code>.</p>
           </div>
-          <div style="display:flex;gap:6px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="copyFullHtmlBtn" class="btn gold small" type="button">📋 نسخ الكود كامل لـ GitHub</button>
             <button id="openAdminAppBtn" class="btn blue small" type="button">لوحة الإدارة</button>
             <button id="gateLogoutBtn" class="btn red small" type="button">خروج</button>
           </div>
         </div>
 
         <label class="g-label" for="clientName">اسم العميل *</label>
-        <input id="clientName" type="text" placeholder="مثال: عزيز أوراق / Aziz Awrag" />
+        <input id="clientName" type="text" />
 
         <div class="g-row">
           <div>
             <label class="g-label" for="clientUsername">username بوابة العميل *</label>
-            <input id="clientUsername" type="text" placeholder="client_aziz" />
+            <input id="clientUsername" type="text" />
           </div>
           <div>
             <label class="g-label" for="clientPassword">password بوابة العميل *</label>
-            <input id="clientPassword" type="text" placeholder="123456" />
+            <input id="clientPassword" type="text" />
           </div>
         </div>
         <div style="margin-top:6px;">
@@ -345,7 +387,7 @@
         </div>
 
         <label class="g-label" for="baseUrl">الرابط الأساسي (GitHub Pages)</label>
-        <input id="baseUrl" type="url" placeholder="https://username.github.io/repo/index.html" />
+        <input id="baseUrl" type="url" />
 
         <label class="g-label" for="targetUrl">الرابط الهدف</label>
         <input id="targetUrl" type="url" />
@@ -379,6 +421,15 @@
             <button id="copyBtn" class="btn small" type="button">نسخ</button>
             <button id="testBtn" class="btn gray small" type="button">فتح للتجربة</button>
           </div>
+        </div>
+
+        <!-- سجل العملاء المولّدة روابطهم -->
+        <div class="log-panel">
+          <div class="log-head">
+            <h2>📋 سجل العملاء المولّدة روابطهم (<span id="genLogCount">0</span>)</h2>
+            <input id="genLogSearch" oninput="renderGeneratedClientsLog()" style="max-width:210px;margin:0;padding:6px 10px;font-size:11.5px;">
+          </div>
+          <div id="genLogList" class="log-list"></div>
         </div>
       </div>
 
@@ -460,7 +511,7 @@
           </div>
           <div class="section">
             <div class="flex">
-              <input id="searchClient" data-i18n-placeholder="searchClient" placeholder="⌕ Rechercher..." oninput="renderClients()" style="max-width:260px;margin:0">
+              <input id="searchClient" data-i18n-placeholder="searchClient" oninput="renderClients()" style="max-width:260px;margin:0">
               <button class="btn" onclick="openClient()">＋ <span data-i18n="newClient">Ajouter</span></button>
             </div>
             <div class="table-wrap">
@@ -504,7 +555,7 @@
                   <option value="Produit Mobile" data-i18n="prodMobile">Mobile</option>
                   <option value="Produit Internet" data-i18n="prodInternet">Internet</option>
                 </select>
-                <input id="searchSub" data-i18n-placeholder="searchSub" placeholder="⌕ Téléphone / CIL..." oninput="renderSubscriptions()" style="width:165px;margin:0">
+                <input id="searchSub" data-i18n-placeholder="searchSub" oninput="renderSubscriptions()" style="width:165px;margin:0">
                 <button class="btn redal small" onclick="openRedalModal()"><span data-i18n="redalBtn">Redal</span></button>
                 <button class="btn small" onclick="openSub()"><span data-i18n="newSub">+ Abonnement</span></button>
                 <button class="btn gray small" onclick="backupSubs()">⬇</button>
@@ -554,22 +605,56 @@
   </div>
 
   <!-- MODALS -->
+  <div id="editGenClientModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="flex"><h3>✎ تعديل عميل الرابط</h3><button class="btn red small" onclick="closeModal('editGenClientModal')">✕</button></div>
+      <input type="hidden" id="editGenId">
+      <label for="editGenName">اسم العميل *</label>
+      <input id="editGenName" type="text">
+      <div class="row-2">
+        <div>
+          <label for="editGenUser">username *</label>
+          <input id="editGenUser" type="text">
+        </div>
+        <div>
+          <label for="editGenPass">password *</label>
+          <input id="editGenPass" type="text">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label for="editGenDuration">مدة صلاحية جديدة</label>
+          <input id="editGenDuration" type="number" min="1" value="30">
+        </div>
+        <div>
+          <label for="editGenUnit">الوحدة</label>
+          <select id="editGenUnit">
+            <option value="60">دقائق</option>
+            <option value="3600">ساعات</option>
+            <option value="86400">أيام</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn full" type="button" onclick="saveEditedGenClient()">✓ حفظ وتحديث الرابط</button>
+    </div>
+  </div>
+
   <div id="redalModal" class="modal hidden">
     <div class="modal-card">
       <div class="flex"><h3><span data-i18n="opRedal">Redal</span></h3><button class="btn red small" onclick="closeModal('redalModal')">✕</button></div>
       <div class="redal-banner"><div><div class="muted" data-i18n="serviceSelectedLbl">Service :</div><strong style="font-size:13px;color:#fff" data-i18n="serviceRedalVal">Facture Redal</strong></div></div>
       <div id="redalStep1">
         <label for="redalCil">CIL (XXXXX-XXX) *</label>
-        <input id="redalCil" placeholder="XXXXX-XXX" maxlength="9" oninput="formatRedalCil()">
+        <input id="redalCil" maxlength="9" oninput="formatRedalCil()">
         <div id="redalError" class="error"></div>
         <button class="btn redal full" onclick="redalNextStep()"><span data-i18n="nextBtn">SUIVANT</span> ➜</button>
       </div>
       <div id="redalStep2" class="hidden">
         <div class="info-box"><span class="muted">CIL :</span> <strong id="redalCilPreview" class="green"></strong></div>
         <label for="redalAmount" data-i18n="payAmountLbl">Montant (DH) *</label>
-        <input id="redalAmount" type="number" min="0.01" step=".01" placeholder="250">
+        <input id="redalAmount" type="number" min="0.01" step=".01">
         <label for="redalNote" data-i18n="thNote">Note</label>
-        <input id="redalNote" placeholder="Facture Redal">
+        <input id="redalNote">
         <div class="row-2" style="margin-top:12px">
           <button class="btn gray" onclick="redalBackStep()">← <span data-i18n="backBtn">Retour</span></button>
           <button class="btn redal" onclick="saveRedalInvoice()">✓ <span data-i18n="save">Enregistrer</span></button>
@@ -643,6 +728,7 @@
   <script>
     const enc = new TextEncoder();
     const dec = new TextDecoder();
+    const GEN_LOG_KEY = "KAITH_GENERATED_CLIENTS_V1";
     const clientNameEl = document.getElementById('clientName');
     const clientUsernameEl = document.getElementById('clientUsername');
     const clientPasswordEl = document.getElementById('clientPassword');
@@ -657,6 +743,117 @@
     let activeClientSession = null;
     let pendingExpSec = null;
     let isIncomingClientLink = false;
+    let genClientsLog = JSON.parse(localStorage.getItem(GEN_LOG_KEY) || "[]");
+
+    function saveGenClientsLog() {
+      localStorage.setItem(GEN_LOG_KEY, JSON.stringify(genClientsLog));
+    }
+    function isClientBanned(name, username) {
+      const n = String(name || '').trim().toLowerCase();
+      const u = String(username || '').trim().toLowerCase();
+      return genClientsLog.some(item => item.banned && (
+        (u && String(item.username || '').toLowerCase() === u) ||
+        (n && String(item.name || '').toLowerCase() === n)
+      ));
+    }
+    function renderGeneratedClientsLog() {
+      const q = (document.getElementById('genLogSearch')?.value || '').trim().toLowerCase();
+      const list = genClientsLog.filter(item =>
+        !q ||
+        String(item.name || '').toLowerCase().includes(q) ||
+        String(item.username || '').toLowerCase().includes(q)
+      );
+      document.getElementById('genLogCount').textContent = genClientsLog.length;
+      const container = document.getElementById('genLogList');
+      if (!list.length) {
+        container.innerHTML = '<div class="empty">لا يوجد عملاء في السجل بعد.</div>';
+        return;
+      }
+      container.innerHTML = list.map(item => `
+        <div class="log-item ${item.banned ? 'banned' : ''}">
+          <div class="log-main">
+            <div class="log-title">
+              <span>${esc(item.name)}</span>
+              <span class="state-tag ${item.banned ? 'banned' : 'active'}">${item.banned ? 'محظور' : 'نشط'}</span>
+            </div>
+            <div class="log-sub">user: <strong>${esc(item.username)}</strong> • pass: <strong>${esc(item.password)}</strong> • ينتهي: ${new Date(item.expSec * 1000).toLocaleString('ar')}</div>
+            <div class="log-sub">${esc(item.url)}</div>
+          </div>
+          <div class="log-btns">
+            <button class="btn small" type="button" onclick="copyGenLink('${item.id}')">نسخ</button>
+            <button class="btn gold small" type="button" onclick="openEditGenClient('${item.id}')">✎ تعديل</button>
+            <button class="btn ${item.banned ? 'blue' : 'red'} small" type="button" onclick="toggleBanGenClient('${item.id}')">${item.banned ? '✓ فك الحظر' : '🚫 حظر'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function copyGenLink(id) {
+      const item = genClientsLog.find(x => x.id === id);
+      if (!item) return;
+      navigator.clipboard.writeText(item.url);
+    }
+    function toggleBanGenClient(id) {
+      const item = genClientsLog.find(x => x.id === id);
+      if (!item) return;
+      item.banned = !item.banned;
+      saveGenClientsLog();
+      renderGeneratedClientsLog();
+    }
+    function openEditGenClient(id) {
+      const item = genClientsLog.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('editGenId').value = item.id;
+      document.getElementById('editGenName').value = item.name;
+      document.getElementById('editGenUser').value = item.username;
+      document.getElementById('editGenPass').value = item.password;
+      document.getElementById('editGenDuration').value = item.duration || 30;
+      document.getElementById('editGenUnit').value = item.unit || 86400;
+      document.getElementById('editGenClientModal').classList.remove('hidden');
+    }
+    async function saveEditedGenClient() {
+      const id = document.getElementById('editGenId').value;
+      const item = genClientsLog.find(x => x.id === id);
+      if (!item) return;
+      const name = sanitizeClientName(document.getElementById('editGenName').value);
+      const username = String(document.getElementById('editGenUser').value || '').trim();
+      const password = String(document.getElementById('editGenPass').value || '');
+      const duration = Math.max(1, Number(document.getElementById('editGenDuration').value) || 30);
+      const unit = Number(document.getElementById('editGenUnit').value) || 86400;
+      if (!name || !username || !password) return alert('أدخل الاسم و username و password.');
+
+      const cauth = encodeClientAuth(username, password);
+      const expSec = Math.floor(Date.now() / 1000) + duration * unit;
+      const sig = await signExpiry(item.targetUrl, expSec, secretEl.value, name, cauth);
+      const sep = item.baseUrl.includes('?') ? '&' : '?';
+      const url = `${item.baseUrl}${sep}u=${encodeURIComponent(item.targetUrl)}&client=${encodeURIComponent(name)}&cauth=${encodeURIComponent(cauth)}&e=${expSec}.${sig}`;
+
+      Object.assign(item, { name, username, password, duration, unit, expSec, url });
+      saveGenClientsLog();
+      renderGeneratedClientsLog();
+      closeModal('editGenClientModal');
+    }
+
+    async function copyFullHtmlForGitHub() {
+      const btn = document.getElementById('copyFullHtmlBtn');
+      const fullHtml = '<!doctype html>\n' + document.documentElement.outerHTML;
+      try {
+        await navigator.clipboard.writeText(fullHtml);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = fullHtml;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = '✓ تم نسخ الكود كامل';
+        setTimeout(() => { btn.textContent = prev; }, 1800);
+      }
+    }
 
     function sanitizeClientName(raw) {
       return String(raw || "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, 80);
@@ -754,6 +951,7 @@
       document.getElementById('gateScreen').classList.remove('hidden');
       document.getElementById('generatorView').classList.remove('hidden');
       document.getElementById('expiryErrorView').classList.add('hidden');
+      renderGeneratedClientsLog();
     }
 
     function showKaithApp(expSec = null, clientSession = null) {
@@ -776,6 +974,7 @@
       showGeneratorGate();
     }
 
+    document.getElementById('copyFullHtmlBtn').addEventListener('click', copyFullHtmlForGitHub);
     document.getElementById('openAdminAppBtn').addEventListener('click', () => showKaithApp(pendingExpSec, null));
     document.getElementById('gateLogoutBtn').addEventListener('click', () => logout());
 
@@ -804,6 +1003,25 @@
       const sig = await signExpiry(targetUrl, expSec, secret, clientName, cauth);
       const sep = baseUrl.includes('?') ? '&' : '?';
       const shortLink = `${baseUrl}${sep}u=${encodeURIComponent(targetUrl)}&client=${encodeURIComponent(clientName)}&cauth=${encodeURIComponent(cauth)}&e=${expSec}.${sig}`;
+
+      const existingIdx = genClientsLog.findIndex(x => x.username.toLowerCase() === cUser.toLowerCase() || x.name.toLowerCase() === clientName.toLowerCase());
+      const entry = {
+        id: existingIdx >= 0 ? genClientsLog[existingIdx].id : String(Date.now() + Math.random()),
+        name: clientName,
+        username: cUser,
+        password: cPass,
+        baseUrl,
+        targetUrl,
+        duration,
+        unit,
+        expSec,
+        url: shortLink,
+        banned: existingIdx >= 0 ? genClientsLog[existingIdx].banned : false
+      };
+      if (existingIdx >= 0) genClientsLog[existingIdx] = entry;
+      else genClientsLog.unshift(entry);
+      saveGenClientsLog();
+      renderGeneratedClientsLog();
 
       document.getElementById('outUrl').textContent = shortLink;
       document.getElementById('outCreds').textContent = `username: ${cUser} | password: ${cPass}`;
@@ -846,6 +1064,11 @@
       if (Math.floor(Date.now() / 1000) > expSec) { statusEl.textContent = 'انتهت صلاحية الرابط.'; return; }
 
       const creds = decodeClientAuth(cauth);
+      if (isClientBanned(clientName, creds?.username)) {
+        statusEl.textContent = 'تم حظر هذا الحساب من الوصول.';
+        return;
+      }
+
       const clientSession = clientName && creds ? { name: clientName, username: creds.username, password: creds.password } : null;
 
       if (u.split('?')[0] === defaultBaseUrl) {
@@ -872,8 +1095,8 @@
     const ICONS = { sub:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.85a10 10 0 0 1 14 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`, all:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>` };
     const OPS = { iam:{label:"اتصالات المغرب",frLabel:"Maroc Telecom"}, orange:{label:"أورنج",frLabel:"Orange"}, inwi:{label:"إنوي",frLabel:"Inwi"}, redal:{label:"ريضال",frLabel:"Redal"} };
     const I18N = {
-      fr:{switchBtn:"العربية",locale:"fr-FR",appTitle:"Gestion Clients Pro",loginSub:"Connectez-vous",username:"Username",password:"Password",loginBtn:"Connexion",badLogin:"Identifiants incorrects",hello:"Bonjour",navDashboard:"Dashboard",navClients:"Clients",navSubs:"Abonnements",navPayments:"Paiements",navBackup:"Sauvegarde",navRestore:"Restaurer",navLogout:"Déconnexion",online:"En ligne",dashTitle:"Tableau de Bord",dashSub:"Aperçu",isolatedBoxTitle:"Abonnements Isolé",openIsolated:"Ouvrir",totalClients:"Clients",totalPaid:"Recettes",totalDebt:"Dettes",totalInvoices:"Factures",subCountLbl:"Total",subPaidLbl:"Recettes",subRemLbl:"Reste",subPaymentsTitle:"Paiements Abonnements",opAll:"Tous",opIam:"IAM",opOrange:"Orange",opInwi:"Inwi",opRedal:"Redal",redalBtn:"Redal",serviceSelectedLbl:"Service :",serviceRedalVal:"Facture Redal",nextBtn:"SUIVANT",backBtn:"Retour",errCil:"CIL invalide",iamFilterAll:"IAM : Tous",prodFixe:"Fixe",prodMobile:"Mobile",prodInternet:"Internet",lblIamProduct:"Produit IAM *",thIamProduct:"IAM",lblChoice:"Durée",recentActivity:"Activité récente",topEmployees:"Top Employés",noActivity:"Aucune activité",clientsTitle:"Clients",clientsSub:"WhatsApp • Paiement • +DH",subsTitle:"Abonnements",subsSub:"Base isolée",searchClient:"Rechercher...",searchSub:"Téléphone / CIL...",newClient:"+ Client",newSub:"+ Abonnement",lblSubClientPhone:"Téléphone *",thOperator:"Type",thForfait:"Forfait",thRenewal:"Échéance",thClient:"Client",thWhatsapp:"WhatsApp",thDesc:"Description",thPhone:"Téléphone / CIL",thEmployee:"Employé",thTotal:"Total",thPaid:"Payé",thRemaining:"Reste",thStatus:"État",thActions:"Actions",thDate:"Date",thType:"Type",thAmount:"Montant",thNote:"Note",noClient:"Aucun client",noSub:"Aucun abonnement",noPayment:"Aucun paiement",paymentsTitle:"Paiements",paymentsSub:"Historique",lblName:"Nom *",lblWhatsapp:"WhatsApp",lblDesc:"Description",lblTotalOpt:"Total (DH)",lblPaidOpt:"Payé (DH)",save:"Enregistrer",chargeTitle:"Ajouter un montant",chargeAmountLbl:"Montant (DH) *",chargeNoteLbl:"Motif",chargeConfirm:"Confirmer",chargeTag:"+ Ajout",chargeDefault:"Ajout",payTitle:"Paiement",payAmountLbl:"Montant (DH) *",payConfirm:"Confirmer",payTag:"Paiement",payDefault:"Paiement",statusDebt:"Reste",statusPaid:"Payé",confirmDelClient:"Supprimer ?",confirmDelSub:"Supprimer ?",restoreConfirm:"Restaurer ?",restoreErr:"Fichier invalide"},
-      ar:{switchBtn:"Français",locale:"ar-MA",appTitle:"إدارة الزبناء",loginSub:"سجّل الدخول",username:"اسم المستخدم",password:"كلمة المرور",loginBtn:"دخول",badLogin:"بيانات الدخول غير صحيحة",hello:"مرحباً",navDashboard:"الرئيسية",navClients:"الزبناء",navSubs:"الاشتراكات",navPayments:"الدفعات",navBackup:"نسخ",navRestore:"استعادة",navLogout:"خروج",online:"متصل",dashTitle:"لوحة القيادة",dashSub:"نظرة عامة",isolatedBoxTitle:"الاشتراكات المعزولة",openIsolated:"فتح",totalClients:"الزبناء",totalPaid:"المداخيل",totalDebt:"الباقي",totalInvoices:"الفواتير",subCountLbl:"العدد",subPaidLbl:"المداخيل",subRemLbl:"الباقي",subPaymentsTitle:"دفعات الاشتراكات",opAll:"الكل",opIam:"اتصالات",opOrange:"أورنج",opInwi:"إنوي",opRedal:"ريضال",redalBtn:"ريضال",serviceSelectedLbl:"الخدمة:",serviceRedalVal:"Facture Redal",nextBtn:"التالي",backBtn:"رجوع",errCil:"CIL غير صحيح",iamFilterAll:"IAM : الكل",prodFixe:"ثابت",prodMobile:"متنقل",prodInternet:"إنترنت",lblIamProduct:"منتج IAM *",thIamProduct:"IAM",lblChoice:"المدة",recentActivity:"النشاط الأخير",topEmployees:"الأفضل",noActivity:"لا نشاط",clientsTitle:"الزبناء",clientsSub:"واتساب • دفعة • +DH",subsTitle:"الاشتراكات",subsSub:"قاعدة مستقلة",searchClient:"بحث...",searchSub:"هاتف / CIL...",newClient:"+ زبون",newSub:"+ اشتراك",lblSubClientPhone:"الهاتف *",thOperator:"النوع",thForfait:"العرض",thRenewal:"التجديد",thClient:"الزبون",thWhatsapp:"واتساب",thDesc:"الوصف",thPhone:"الهاتف / CIL",thEmployee:"المسؤول",thTotal:"الإجمالي",thPaid:"المؤدى",thRemaining:"الباقي",thStatus:"الحالة",thActions:"إجراءات",thDate:"التاريخ",thType:"النوع",thAmount:"المبلغ",thNote:"ملاحظة",noClient:"لا زبناء",noSub:"لا اشتراكات",noPayment:"لا عمليات",paymentsTitle:"الدفعات",paymentsSub:"السجل",lblName:"الاسم *",lblWhatsapp:"واتساب",lblDesc:"الوصف",lblTotalOpt:"الإجمالي",lblPaidOpt:"المؤدى",save:"حفظ",chargeTitle:"إضافة مبلغ",chargeAmountLbl:"المبلغ *",chargeNoteLbl:"السبب",chargeConfirm:"تأكيد",chargeTag:"+ زيادة",chargeDefault:"إضافة",payTitle:"دفعة",payAmountLbl:"المبلغ *",payConfirm:"تأكيد",payTag:"دفعة",payDefault:"دفعة",statusDebt:"متبقي",statusPaid:"خالص",confirmDelClient:"حذف؟",confirmDelSub:"حذف؟",restoreConfirm:"استعادة؟",restoreErr:"ملف غير صالح"}
+      fr:{switchBtn:"العربية",locale:"fr-FR",appTitle:"Gestion Clients Pro",loginSub:"Connectez-vous",username:"Username",password:"Password",loginBtn:"Connexion",badLogin:"Identifiants incorrects",hello:"Bonjour",navDashboard:"Dashboard",navClients:"Clients",navSubs:"Abonnements",navPayments:"Paiements",navBackup:"Sauvegarde",navRestore:"Restaurer",navLogout:"Déconnexion",online:"En ligne",dashTitle:"Tableau de Bord",dashSub:"Aperçu",isolatedBoxTitle:"Abonnements Isolé",openIsolated:"Ouvrir",totalClients:"Clients",totalPaid:"Recettes",totalDebt:"Dettes",totalInvoices:"Factures",subCountLbl:"Total",subPaidLbl:"Recettes",subRemLbl:"Reste",subPaymentsTitle:"Paiements Abonnements",opAll:"Tous",opIam:"IAM",opOrange:"Orange",opInwi:"Inwi",opRedal:"Redal",redalBtn:"Redal",serviceSelectedLbl:"Service :",serviceRedalVal:"Facture Redal",nextBtn:"SUIVANT",backBtn:"Retour",errCil:"CIL invalide",iamFilterAll:"IAM : Tous",prodFixe:"Fixe",prodMobile:"Mobile",prodInternet:"Internet",lblIamProduct:"Produit IAM *",thIamProduct:"IAM",lblChoice:"Durée",recentActivity:"Activité récente",topEmployees:"Top Employés",noActivity:"Aucune activité",clientsTitle:"Clients",clientsSub:"WhatsApp • Paiement • +DH",subsTitle:"Abonnements",subsSub:"Base isolée",searchClient:"",searchSub:"",newClient:"+ Client",newSub:"+ Abonnement",lblSubClientPhone:"Téléphone *",thOperator:"Type",thForfait:"Forfait",thRenewal:"Échéance",thClient:"Client",thWhatsapp:"WhatsApp",thDesc:"Description",thPhone:"Téléphone / CIL",thEmployee:"Employé",thTotal:"Total",thPaid:"Payé",thRemaining:"Reste",thStatus:"État",thActions:"Actions",thDate:"Date",thType:"Type",thAmount:"Montant",thNote:"Note",noClient:"Aucun client",noSub:"Aucun abonnement",noPayment:"Aucun paiement",paymentsTitle:"Paiements",paymentsSub:"Historique",lblName:"Nom *",lblWhatsapp:"WhatsApp",lblDesc:"Description",lblTotalOpt:"Total (DH)",lblPaidOpt:"Payé (DH)",save:"Enregistrer",chargeTitle:"Ajouter un montant",chargeAmountLbl:"Montant (DH) *",chargeNoteLbl:"Motif",chargeConfirm:"Confirmer",chargeTag:"+ Ajout",chargeDefault:"Ajout",payTitle:"Paiement",payAmountLbl:"Montant (DH) *",payConfirm:"Confirmer",payTag:"Paiement",payDefault:"Paiement",statusDebt:"Reste",statusPaid:"Payé",confirmDelClient:"Supprimer ?",confirmDelSub:"Supprimer ?",restoreConfirm:"Restaurer ?",restoreErr:"Fichier invalide"},
+      ar:{switchBtn:"Français",locale:"ar-MA",appTitle:"إدارة الزبناء",loginSub:"سجّل الدخول",username:"اسم المستخدم",password:"كلمة المرور",loginBtn:"دخول",badLogin:"بيانات الدخول غير صحيحة",hello:"مرحباً",navDashboard:"الرئيسية",navClients:"الزبناء",navSubs:"الاشتراكات",navPayments:"الدفعات",navBackup:"نسخ",navRestore:"استعادة",navLogout:"خروج",online:"متصل",dashTitle:"لوحة القيادة",dashSub:"نظرة عامة",isolatedBoxTitle:"الاشتراكات المعزولة",openIsolated:"فتح",totalClients:"الزبناء",totalPaid:"المداخيل",totalDebt:"الباقي",totalInvoices:"الفواتير",subCountLbl:"العدد",subPaidLbl:"المداخيل",subRemLbl:"الباقي",subPaymentsTitle:"دفعات الاشتراكات",opAll:"الكل",opIam:"اتصالات",opOrange:"أورنج",opInwi:"إنوي",opRedal:"ريضال",redalBtn:"ريضال",serviceSelectedLbl:"الخدمة:",serviceRedalVal:"Facture Redal",nextBtn:"التالي",backBtn:"رجوع",errCil:"CIL غير صحيح",iamFilterAll:"IAM : الكل",prodFixe:"ثابت",prodMobile:"متنقل",prodInternet:"إنترنت",lblIamProduct:"منتج IAM *",thIamProduct:"IAM",lblChoice:"المدة",recentActivity:"النشاط الأخير",topEmployees:"الأفضل",noActivity:"لا نشاط",clientsTitle:"الزبناء",clientsSub:"واتساب • دفعة • +DH",subsTitle:"الاشتراكات",subsSub:"قاعدة مستقلة",searchClient:"",searchSub:"",newClient:"+ زبون",newSub:"+ اشتراك",lblSubClientPhone:"الهاتف *",thOperator:"النوع",thForfait:"العرض",thRenewal:"التجديد",thClient:"الزبون",thWhatsapp:"واتساب",thDesc:"الوصف",thPhone:"الهاتف / CIL",thEmployee:"المسؤول",thTotal:"الإجمالي",thPaid:"المؤدى",thRemaining:"الباقي",thStatus:"الحالة",thActions:"إجراءات",thDate:"التاريخ",thType:"النوع",thAmount:"المبلغ",thNote:"ملاحظة",noClient:"لا زبناء",noSub:"لا اشتراكات",noPayment:"لا عمليات",paymentsTitle:"الدفعات",paymentsSub:"السجل",lblName:"الاسم *",lblWhatsapp:"واتساب",lblDesc:"الوصف",lblTotalOpt:"الإجمالي",lblPaidOpt:"المؤدى",save:"حفظ",chargeTitle:"إضافة مبلغ",chargeAmountLbl:"المبلغ *",chargeNoteLbl:"السبب",chargeConfirm:"تأكيد",chargeTag:"+ زيادة",chargeDefault:"إضافة",payTitle:"دفعة",payAmountLbl:"المبلغ *",payConfirm:"تأكيد",payTag:"دفعة",payDefault:"دفعة",statusDebt:"متبقي",statusPaid:"خالص",confirmDelClient:"حذف؟",confirmDelSub:"حذف؟",restoreConfirm:"استعادة؟",restoreErr:"ملف غير صالح"}
     };
 
     let lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "fr", opFilter = "all";
@@ -907,6 +1130,7 @@
     function login() {
       const u = username.value.trim(), p = password.value;
       if (activeClientSession) {
+        if (isClientBanned(activeClientSession.name, u)) { loginError.textContent = "تم حظر هذا الحساب."; return; }
         if (u !== activeClientSession.username || p !== activeClientSession.password) { loginError.textContent = t("badLogin"); return; }
         loginError.textContent = "";
         currentUser = { id:"client_"+activeClientSession.username, name:activeClientSession.name, username:activeClientSession.username, role:"client" };
@@ -980,7 +1204,7 @@
     function restoreSubs(){ const f=document.createElement("input");f.type="file";f.accept=".json";f.onchange=()=>{const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(confirm(t("restoreConfirm"))){subDB=d;saveSubDB();refresh();}}catch{alert(t("restoreErr"));}};r.readAsText(f.files[0]);};f.click(); }
     function updateClock(){ clock.textContent = new Date().toLocaleString(I18N[lang].locale); }
 
-    mountStaticIcons(); applyLang(); setInterval(updateClock, 1000);
+    mountStaticIcons(); applyLang(); renderGeneratedClientsLog(); setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
