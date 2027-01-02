@@ -86,6 +86,12 @@
     .status-banner.ok { background: rgba(0, 240, 120, 0.14); color: #86efac; border: 1px solid rgba(0, 240, 120, 0.45); }
     .status-banner.err { background: rgba(255, 77, 103, 0.16); color: #fda4af; border: 1px solid rgba(255, 77, 103, 0.45); }
     .meta-txt { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
+    .client-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd; font-size: 12.5px; font-weight: 700;
+    }
 
     /* LOGIN */
     .login {
@@ -125,7 +131,6 @@
     .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn.full { width: 100%; margin-top: 16px; padding: 13px; }
     .btn.blue { background: linear-gradient(135deg,#0ea5e9,#2563eb); color: #fff; }
-    .btn.wa { background: linear-gradient(135deg,#16a34a,#15803d); color: #fff; }
     .btn.red { background: linear-gradient(135deg,#ff4d67,#c81e3a); color: #fff; }
     .btn.redal { background: linear-gradient(135deg,#e11d48,#9f1239); color: #fff; }
     .btn.gold { background: linear-gradient(135deg,#ffd447,#f59e0b); color: #1d1300; }
@@ -226,7 +231,6 @@
       width: 36px; height: 25px; border-radius: 8px; display: inline-grid; place-items: center;
       flex-shrink: 0; overflow: hidden; background: #fff; padding: 2px;
     }
-    .op-ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .op-ico.sub-nav { background: linear-gradient(135deg,#0284c7,#7c3aed); color: #fff; width: 27px; height: 27px; padding: 0; }
     .op-ico.all { background: linear-gradient(135deg,#1e293b,#334155); color: #f8fafc; width: 27px; height: 27px; padding: 0; }
 
@@ -238,10 +242,8 @@
       display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
       font-size: 11.5px; font-weight: 700; background: rgba(148,163,184,.16); color: #cbd8e5; border: 1px solid rgba(148,163,184,.25);
     }
-    .pill.pending { background: rgba(255,201,40,.14); color: var(--gold); border-color: rgba(255,201,40,.35); }
     .pill.debt { background: rgba(255,77,103,.15); color: #ff8fa0; border-color: rgba(255,77,103,.35); }
     .pill.paid { background: rgba(0,240,120,.14); color: var(--lime); border-color: rgba(0,240,120,.35); }
-    .pill.prod { background: rgba(56,189,248,.16); color: #bae6fd; border-color: rgba(56,189,248,.38); }
     .actions { white-space: nowrap; }
     .empty { text-align: center; color: var(--muted); padding: 28px; }
     .emp-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; margin-top: 8px; border-radius: var(--radius-sm); background: rgba(6,13,22,.76); border: 1px solid var(--line); }
@@ -277,7 +279,10 @@
     <div class="gate-card">
       <div id="generatorView">
         <h1>لوحة توليد رابط قصير بصلاحية مشفرة</h1>
-        <p class="gate-sub">الرابط الهدف يبقى ظاهراً في <code>?u=</code> ومدة الصلاحية موقعة لوحدها في <code>?e=expSec.sig</code>.</p>
+        <p class="gate-sub">الرابط الهدف يبقى ظاهراً في <code>?u=</code> واسم العميل في <code>?client=</code> ومدة الصلاحية موقعة في <code>?e=expSec.sig</code>.</p>
+
+        <label class="g-label" for="clientName">اسم العميل (يُضاف ويُقرأ في الرابط)</label>
+        <input id="clientName" type="text" placeholder="مثال: عزيز أوراق / Aziz Awrag" />
 
         <label class="g-label" for="baseUrl">الرابط الأساسي (GitHub Pages)</label>
         <input id="baseUrl" type="url" placeholder="https://username.github.io/repo/index.html" />
@@ -325,7 +330,7 @@
     </div>
   </div>
 
-  <!-- 2. KAITH DIGITAL APP SHELL (HIDDEN UNTIL VALID LINK OR DIRECT ADMIN OPEN) -->
+  <!-- 2. KAITH DIGITAL APP SHELL -->
   <div id="kaithShell" class="hidden">
     <!-- LOGIN -->
     <div id="loginPage" class="login">
@@ -337,6 +342,7 @@
         <div class="logo">YOUNES <span>TECHNIQUE</span></div>
         <h2 data-i18n="appTitle">Gestion Clients Pro</h2>
         <p class="muted" data-i18n="loginSub">Connectez-vous à votre espace de gestion</p>
+        <div id="sessionClientNote" class="hidden" style="margin-top:10px;"></div>
         <div class="field">
           <label for="username" data-i18n="username">Nom d'utilisateur</label>
           <input id="username" placeholder="admin" autocomplete="username">
@@ -377,6 +383,7 @@
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
             <button class="btn gray small mobile-menu" onclick="toggleMenu()">☰</button>
             <span class="online"><span class="dot"></span><span data-i18n="online">En ligne</span> : <span id="clock"></span></span>
+            <span id="topbarClientBadge" class="client-badge hidden"></span>
             <button class="lang-switch" onclick="toggleLang()">🌐 <span id="langLabelTop">العربية</span></button>
           </div>
           <strong id="welcome">♛ Bonjour</strong>
@@ -603,6 +610,7 @@
   <script>
     /* ================= SHORT SIGNED EXPIRY LINK LOGIC ================= */
     const enc = new TextEncoder();
+    const clientNameEl = document.getElementById('clientName');
     const baseUrlEl = document.getElementById('baseUrl');
     const targetUrlEl = document.getElementById('targetUrl');
     const secretEl = document.getElementById('secretKey');
@@ -611,17 +619,55 @@
     baseUrlEl.value = defaultBaseUrl;
     targetUrlEl.value = defaultBaseUrl;
 
+    let activeClientName = "";
+
+    function sanitizeClientName(raw) {
+      return String(raw || "")
+        .replace(/[\u0000-\u001F\u007F]/g, "")
+        .trim()
+        .slice(0, 80);
+    }
+
+    function readClientParam(params) {
+      const raw = params.get("client") || "";
+      if (!raw) return "";
+      try {
+        return sanitizeClientName(decodeURIComponent(raw));
+      } catch {
+        return sanitizeClientName(raw);
+      }
+    }
+
+    function applyClientNameUI(name) {
+      activeClientName = sanitizeClientName(name);
+      const note = document.getElementById('sessionClientNote');
+      const badge = document.getElementById('topbarClientBadge');
+
+      if (activeClientName) {
+        note.className = 'client-badge';
+        note.textContent = '👤 العميل: ' + activeClientName;
+        badge.classList.remove('hidden');
+        badge.textContent = '👤 ' + activeClientName;
+      } else {
+        note.className = 'hidden';
+        note.textContent = '';
+        badge.classList.add('hidden');
+        badge.textContent = '';
+      }
+    }
+
     function toB64Url(bytes) {
       let s = '';
       bytes.forEach(b => s += String.fromCharCode(b));
       return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    async function signExpiry(targetUrl, expSec, secret) {
+    async function signExpiry(targetUrl, expSec, secret, clientName = '') {
       const key = await crypto.subtle.importKey(
         'raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
       );
-      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`${targetUrl}|${expSec}`));
+      const payload = clientName ? `${targetUrl}|${expSec}|${clientName}` : `${targetUrl}|${expSec}`;
+      const sig = await crypto.subtle.sign('HMAC', key, enc.encode(payload));
       return toB64Url(new Uint8Array(sig)).slice(0, 16);
     }
 
@@ -632,7 +678,8 @@
       return diff === 0;
     }
 
-    function showKaithApp(expSec = null) {
+    function showKaithApp(expSec = null, clientName = "") {
+      applyClientNameUI(clientName);
       document.getElementById('gateScreen').classList.add('hidden');
       document.getElementById('kaithShell').classList.remove('hidden');
       const note = document.getElementById('sessionExpiryNote');
@@ -645,15 +692,19 @@
 
     function backToGenerator() {
       logout();
+      applyClientNameUI("");
       document.getElementById('kaithShell').classList.add('hidden');
       document.getElementById('gateScreen').classList.remove('hidden');
       document.getElementById('generatorView').classList.remove('hidden');
       document.getElementById('expiryErrorView').classList.add('hidden');
     }
 
-    document.getElementById('openLocalAppBtn').addEventListener('click', () => showKaithApp(null));
+    document.getElementById('openLocalAppBtn').addEventListener('click', () => {
+      showKaithApp(null, clientNameEl.value);
+    });
 
     document.getElementById('genBtn').addEventListener('click', async () => {
+      const clientName = sanitizeClientName(clientNameEl.value);
       const baseUrl = (baseUrlEl.value.trim() || defaultBaseUrl).split('?')[0];
       const targetUrl = (targetUrlEl.value.trim() || baseUrl);
       const duration = Number(document.getElementById('duration').value);
@@ -666,12 +717,15 @@
       }
 
       const expSec = Math.floor(Date.now() / 1000) + duration * unit;
-      const sig = await signExpiry(targetUrl, expSec, secret);
+      const sig = await signExpiry(targetUrl, expSec, secret, clientName);
       const sep = baseUrl.includes('?') ? '&' : '?';
-      const shortLink = `${baseUrl}${sep}u=${encodeURIComponent(targetUrl)}&e=${expSec}.${sig}`;
+      const clientParam = clientName ? `&client=${encodeURIComponent(clientName)}` : '';
+      const shortLink = `${baseUrl}${sep}u=${encodeURIComponent(targetUrl)}${clientParam}&e=${expSec}.${sig}`;
 
       document.getElementById('outUrl').textContent = shortLink;
-      document.getElementById('outMeta').textContent = 'ينتهي في: ' + new Date(expSec * 1000).toLocaleString('ar');
+      document.getElementById('outMeta').textContent =
+        (clientName ? `العميل: ${clientName} • ` : '') +
+        'ينتهي في: ' + new Date(expSec * 1000).toLocaleString('ar');
       document.getElementById('resultBox').classList.add('show');
 
       document.getElementById('copyBtn').onclick = async () => {
@@ -686,6 +740,7 @@
       const params = new URLSearchParams(window.location.search);
       const u = params.get('u');
       const e = params.get('e');
+      const clientName = readClientParam(params);
       if (!u && !e) return;
 
       document.getElementById('generatorView').classList.add('hidden');
@@ -702,11 +757,16 @@
         return;
       }
 
-      const expected = await signExpiry(u, expSec, secretEl.value);
-      metaEl.textContent = 'تاريخ الانتهاء: ' + new Date(expSec * 1000).toLocaleString('ar');
+      const expectedWithClient = await signExpiry(u, expSec, secretEl.value, clientName);
+      const expectedWithoutClient = await signExpiry(u, expSec, secretEl.value, '');
+      const validSig = timingSafeEqual(expectedWithClient, sig) || (!clientName && timingSafeEqual(expectedWithoutClient, sig));
 
-      if (!timingSafeEqual(expected, sig)) {
-        statusEl.textContent = 'تم التلاعب بمدة الصلاحية أو التوقيع غير صحيح.';
+      metaEl.textContent =
+        (clientName ? `العميل: ${clientName} • ` : '') +
+        'تاريخ الانتهاء: ' + new Date(expSec * 1000).toLocaleString('ar');
+
+      if (!validSig) {
+        statusEl.textContent = 'تم التلاعب بالرابط أو التوقيع غير صحيح.';
         return;
       }
       if (Math.floor(Date.now() / 1000) > expSec) {
@@ -716,11 +776,13 @@
 
       const sameOrigin = u.split('?')[0] === defaultBaseUrl;
       if (sameOrigin) {
-        showKaithApp(expSec);
+        showKaithApp(expSec, clientName);
       } else {
+        const dest = new URL(u);
+        if (clientName) dest.searchParams.set('client', clientName);
         statusEl.className = 'status-banner ok';
         statusEl.textContent = 'الرابط ساري، جارٍ التحويل...';
-        setTimeout(() => { window.location.href = u; }, 900);
+        setTimeout(() => { window.location.href = dest.toString(); }, 900);
       }
     })();
 
@@ -738,8 +800,7 @@
 
     const ICONS = {
       sub: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.85a10 10 0 0 1 14 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>`,
-      all: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`,
-      iam: `<span>IAM</span>`, orange: `<span>ORG</span>`, inwi: `<span>INW</span>`, redal: `<span>RDL</span>`
+      all: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>`
     };
 
     const OPS = {
@@ -750,8 +811,8 @@
     };
 
     const I18N = {
-      fr: { switchBtn:"العربية", locale:"fr-FR", appTitle:"Gestion Clients Pro", loginSub:"Connectez-vous à votre espace de gestion", username:"Nom d'utilisateur", password:"Mot de passe", loginBtn:"Se connecter", badLogin:"Identifiants incorrects", hello:"Bonjour", navDashboard:"Dashboard", navClients:"Clients", navSubs:"Abonnements (Isolé)", navPayments:"Paiements", navBackup:"Sauvegarde", navRestore:"Restaurer", navLogout:"Déconnexion", online:"En ligne", dashTitle:"Tableau de Bord", dashSub:"Vue d'ensemble des clients principaux", isolatedBoxTitle:"Module Abonnements Isolé", openIsolated:"Ouvrir", totalClients:"Total Clients", totalPaid:"Total Recettes", totalDebt:"Dettes Totales", totalInvoices:"Factures", subCountLbl:"Total Abonnements", subPaidLbl:"Recettes Abonnements", subRemLbl:"Reste Abonnements", subBackup:"Sauvegarder", subRestore:"Restaurer", subPaymentsTitle:"Paiements Abonnements", opAll:"Tous", opIam:"Maroc Telecom", opOrange:"Orange", opInwi:"Inwi", opRedal:"Redal", redalBtn:"Facture Redal", serviceSelectedLbl:"Service sélectionné :", serviceRedalVal:"Facture Redal", nextBtn:"SUIVANT", backBtn:"Retour", errCil:"CIL invalide (XXXXX-XXX)", iamFilterAll:"IAM : Tous produits", prodFixe:"Produit Fixe", prodMobile:"Produit Mobile", prodInternet:"Produit Internet", lblIamProduct:"Produit Maroc Telecom *", thIamProduct:"Produit IAM", lblChoice:"Durée", recentActivity:"Activité récente", topEmployees:"Top Employés", noActivity:"Aucune activité", noEmployee:"Aucun employé", clientsTitle:"Liste des Clients", clientsSub:"WhatsApp • Paiement • +DH • PDF", subsTitle:"Abonnements Télécoms", subsSub:"Base indépendante", searchClient:"Rechercher...", searchSub:"Téléphone / CIL...", newClient:"Ajouter un Client", newSub:"Nouvel Abonnement", editSub:"Modifier Abonnement", lblSubClientPhone:"Numéro *", thOperator:"Type", thForfait:"Forfait", thRenewal:"Échéance", thClient:"Client", thWhatsapp:"WhatsApp", thDesc:"Description", thPhone:"Téléphone / CIL", thEmployee:"Employé", thTotal:"Total", thPaid:"Payé", thRemaining:"Reste", thStatus:"État", thActions:"Actions", thDate:"Date", thType:"Type", thAmount:"Montant", thNote:"Note", noClient:"Aucun client", noSub:"Aucun abonnement", noPayment:"Aucun paiement", paymentsTitle:"Paiements & Ajouts", paymentsSub:"Historique", addClientTitle:"Ajouter un Client", editClientTitle:"Modifier Client", lblName:"Nom *", lblWhatsapp:"WhatsApp", lblDesc:"Description", lblTotalOpt:"Total (DH)", lblPaidOpt:"Payé (DH)", save:"Enregistrer", chargeTitle:"Ajouter un montant", chargeAmountLbl:"Montant (DH) *", chargeNoteLbl:"Motif", chargeConfirm:"Confirmer", chargeTag:"+ Ajout", chargeDefault:"Ajout", payTitle:"Enregistrer un paiement", payAmountLbl:"Montant (DH) *", payConfirm:"Confirmer", payTag:"Paiement", payDefault:"Paiement", statusPending:"En attente", statusDebt:"Reste", statusPaid:"Payé", clientLbl:"Client", totalLbl:"Total", paidLbl:"Payé", remLbl:"Reste", errName:"Nom requis", errPhone:"Téléphone requis", errAmount:"Montant invalide", errPaidTooHigh:"Payé > Total", errRemTooHigh:"Montant > Reste", confirmDelClient:"Supprimer ?", confirmDelSub:"Supprimer ?", restoreConfirm:"Restaurer ?", restoreOk:"Restauré", restoreErr:"Fichier invalide", modPay:"Modification", initPay:"Initial", renewNote:"Renouvellement", invTitle:"FACTURE N°", invThanks:"Merci !" },
-      ar: { switchBtn:"Français", locale:"ar-MA", appTitle:"إدارة الزبناء الاحترافية", loginSub:"سجّل الدخول إلى لوحة التحكم", username:"اسم المستخدم", password:"كلمة المرور", loginBtn:"تسجيل الدخول", badLogin:"بيانات الدخول غير صحيحة", hello:"مرحباً", navDashboard:"الرئيسية", navClients:"الزبناء", navSubs:"الاشتراكات (معزول)", navPayments:"الدفعات والإضافات", navBackup:"نسخ احتياطي", navRestore:"استعادة", navLogout:"تسجيل الخروج", online:"متصل", dashTitle:"لوحة القيادة", dashSub:"إحصائيات الزبناء الرئيسيين", isolatedBoxTitle:"قسم الاشتراكات المعزول", openIsolated:"فتح القسم", totalClients:"مجموع الزبناء", totalPaid:"مجموع المداخيل", totalDebt:"مجموع الباقي", totalInvoices:"الفواتير", subCountLbl:"عدد الاشتراكات", subPaidLbl:"مداخيل الاشتراكات", subRemLbl:"باقي الاشتراكات", subBackup:"حفظ الاشتراكات", subRestore:"استعادة", subPaymentsTitle:"سجل دفعات الاشتراكات", opAll:"الكل", opIam:"اتصالات المغرب", opOrange:"أورنج", opInwi:"إنوي", opRedal:"ريضال", redalBtn:"فاتورة ريضال", serviceSelectedLbl:"الخدمة المختارة :", serviceRedalVal:"Facture Redal", nextBtn:"التالي", backBtn:"رجوع", errCil:"CIL غير صحيح", iamFilterAll:"IAM : جميع المنتجات", prodFixe:"منتج ثابت", prodMobile:"منتج متنقل", prodInternet:"منتج إنترنت", lblIamProduct:"منتج اتصالات المغرب *", thIamProduct:"منتج IAM", lblChoice:"المدة", recentActivity:"النشاط الأخير", topEmployees:"أفضل المستخدمين", noActivity:"لا يوجد نشاط", noEmployee:"لا يوجد مستخدمون", clientsTitle:"لائحة الزبناء", clientsSub:"واتساب • دفعة • +DH • PDF", subsTitle:"اشتراكات الاتصالات", subsSub:"قاعدة مستقلة", searchClient:"ابحث...", searchSub:"الهاتف / CIL...", newClient:"إضافة زبون", newSub:"اشتراك جديد", editSub:"تعديل اشتراك", lblSubClientPhone:"رقم الهاتف *", thOperator:"النوع", thForfait:"العرض", thRenewal:"التجديد", thClient:"الزبون", thWhatsapp:"الواتساب", thDesc:"الوصف", thPhone:"الهاتف / CIL", thEmployee:"المسؤول", thTotal:"الإجمالي", thPaid:"المؤدى", thRemaining:"الباقي", thStatus:"الحالة", thActions:"إجراءات", thDate:"التاريخ", thType:"النوع", thAmount:"المبلغ", thNote:"ملاحظة", noClient:"لا يوجد زبناء", noSub:"لا توجد اشتراكات", noPayment:"لا توجد عمليات", paymentsTitle:"الدفعات والإضافات", paymentsSub:"السجل", addClientTitle:"إضافة زبون", editClientTitle:"تعديل زبون", lblName:"الاسم *", lblWhatsapp:"الواتساب", lblDesc:"الوصف", lblTotalOpt:"الإجمالي (DH)", lblPaidOpt:"المؤدى (DH)", save:"حفظ", chargeTitle:"إضافة مبلغ", chargeAmountLbl:"المبلغ (DH) *", chargeNoteLbl:"السبب", chargeConfirm:"تأكيد", chargeTag:"+ زيادة", chargeDefault:"إضافة", payTitle:"تسجيل دفعة", payAmountLbl:"المبلغ (DH) *", payConfirm:"تأكيد", payTag:"دفعة", payDefault:"دفعة", statusPending:"غير محدد", statusDebt:"متبقي", statusPaid:"خالص", clientLbl:"الزبون", totalLbl:"الإجمالي", paidLbl:"المؤدى", remLbl:"الباقي", errName:"الاسم مطلوب", errPhone:"الهاتف مطلوب", errAmount:"مبلغ غير صالح", errPaidTooHigh:"المؤدى أكبر من الإجمالي", errRemTooHigh:"المبلغ أكبر من الباقي", confirmDelClient:"حذف؟", confirmDelSub:"حذف؟", restoreConfirm:"استعادة؟", restoreOk:"تمت الاستعادة", restoreErr:"ملف غير صالح", modPay:"تعديل", initPay:"أولية", renewNote:"تجديد", invTitle:"فاتورة رقم", invThanks:"شكراً لثقتكم!" }
+      fr: { switchBtn:"العربية", locale:"fr-FR", appTitle:"Gestion Clients Pro", loginSub:"Connectez-vous à votre espace de gestion", username:"Nom d'utilisateur", password:"Mot de passe", loginBtn:"Se connecter", badLogin:"Identifiants incorrects", hello:"Bonjour", navDashboard:"Dashboard", navClients:"Clients", navSubs:"Abonnements (Isolé)", navPayments:"Paiements", navBackup:"Sauvegarde", navRestore:"Restaurer", navLogout:"Déconnexion", online:"En ligne", dashTitle:"Tableau de Bord", dashSub:"Vue d'ensemble des clients principaux", isolatedBoxTitle:"Module Abonnements Isolé", openIsolated:"Ouvrir", totalClients:"Total Clients", totalPaid:"Total Recettes", totalDebt:"Dettes Totales", totalInvoices:"Factures", subCountLbl:"Total Abonnements", subPaidLbl:"Recettes Abonnements", subRemLbl:"Reste Abonnements", subBackup:"Sauvegarder", subRestore:"Restaurer", subPaymentsTitle:"Paiements Abonnements", opAll:"Tous", opIam:"Maroc Telecom", opOrange:"Orange", opInwi:"Inwi", opRedal:"Redal", redalBtn:"Facture Redal", serviceSelectedLbl:"Service sélectionné :", serviceRedalVal:"Facture Redal", nextBtn:"SUIVANT", backBtn:"Retour", errCil:"CIL invalide (XXXXX-XXX)", iamFilterAll:"IAM : Tous produits", prodFixe:"Produit Fixe", prodMobile:"Produit Mobile", prodInternet:"Produit Internet", lblIamProduct:"Produit Maroc Telecom *", thIamProduct:"Produit IAM", lblChoice:"Durée", recentActivity:"Activité récente", topEmployees:"Top Employés", noActivity:"Aucune activité", noEmployee:"Aucun employé", clientsTitle:"Liste des Clients", clientsSub:"WhatsApp • Paiement • +DH • PDF", subsTitle:"Abonnements Télécoms", subsSub:"Base indépendante", searchClient:"Rechercher...", searchSub:"Téléphone / CIL...", newClient:"Ajouter un Client", newSub:"Nouvel Abonnement", editSub:"Modifier Abonnement", lblSubClientPhone:"Numéro *", thOperator:"Type", thForfait:"Forfait", thRenewal:"Échéance", thClient:"Client", thWhatsapp:"WhatsApp", thDesc:"Description", thPhone:"Téléphone / CIL", thEmployee:"Employé", thTotal:"Total", thPaid:"Payé", thRemaining:"Reste", thStatus:"État", thActions:"Actions", thDate:"Date", thType:"Type", thAmount:"Montant", thNote:"Note", noClient:"Aucun client", noSub:"Aucun abonnement", noPayment:"Aucun paiement", paymentsTitle:"Paiements & Ajouts", paymentsSub:"Historique", addClientTitle:"Ajouter un Client", editClientTitle:"Modifier Client", lblName:"Nom *", lblWhatsapp:"WhatsApp", lblDesc:"Description", lblTotalOpt:"Total (DH)", lblPaidOpt:"Payé (DH)", save:"Enregistrer", chargeTitle:"Ajouter un montant", chargeAmountLbl:"Montant (DH) *", chargeNoteLbl:"Motif", chargeConfirm:"Confirmer", chargeTag:"+ Ajout", chargeDefault:"Ajout", payTitle:"Enregistrer un paiement", payAmountLbl:"Montant (DH) *", payConfirm:"Confirmer", payTag:"Paiement", payDefault:"Paiement", statusPending:"En attente", statusDebt:"Reste", statusPaid:"Payé", errCil:"CIL invalide", confirmDelClient:"Supprimer ?", confirmDelSub:"Supprimer ?", restoreConfirm:"Restaurer ?", restoreErr:"Fichier invalide" },
+      ar: { switchBtn:"Français", locale:"ar-MA", appTitle:"إدارة الزبناء الاحترافية", loginSub:"سجّل الدخول إلى لوحة التحكم", username:"اسم المستخدم", password:"كلمة المرور", loginBtn:"تسجيل الدخول", badLogin:"بيانات الدخول غير صحيحة", hello:"مرحباً", navDashboard:"الرئيسية", navClients:"الزبناء", navSubs:"الاشتراكات (معزول)", navPayments:"الدفعات والإضافات", navBackup:"نسخ احتياطي", navRestore:"استعادة", navLogout:"تسجيل الخروج", online:"متصل", dashTitle:"لوحة القيادة", dashSub:"إحصائيات الزبناء الرئيسيين", isolatedBoxTitle:"قسم الاشتراكات المعزول", openIsolated:"فتح القسم", totalClients:"مجموع الزبناء", totalPaid:"مجموع المداخيل", totalDebt:"مجموع الباقي", totalInvoices:"الفواتير", subCountLbl:"عدد الاشتراكات", subPaidLbl:"مداخيل الاشتراكات", subRemLbl:"باقي الاشتراكات", subBackup:"حفظ الاشتراكات", subRestore:"استعادة", subPaymentsTitle:"سجل دفعات الاشتراكات", opAll:"الكل", opIam:"اتصالات المغرب", opOrange:"أورنج", opInwi:"إنوي", opRedal:"ريضال", redalBtn:"فاتورة ريضال", serviceSelectedLbl:"الخدمة المختارة :", serviceRedalVal:"Facture Redal", nextBtn:"التالي", backBtn:"رجوع", errCil:"CIL غير صحيح", iamFilterAll:"IAM : جميع المنتجات", prodFixe:"منتج ثابت", prodMobile:"منتج متنقل", prodInternet:"منتج إنترنت", lblIamProduct:"منتج اتصالات المغرب *", thIamProduct:"منتج IAM", lblChoice:"المدة", recentActivity:"النشاط الأخير", topEmployees:"أفضل المستخدمين", noActivity:"لا يوجد نشاط", noEmployee:"لا يوجد مستخدمون", clientsTitle:"لائحة الزبناء", clientsSub:"واتساب • دفعة • +DH • PDF", subsTitle:"اشتراكات الاتصالات", subsSub:"قاعدة مستقلة", searchClient:"ابحث...", searchSub:"الهاتف / CIL...", newClient:"إضافة زبون", newSub:"اشتراك جديد", editSub:"تعديل اشتراك", lblSubClientPhone:"رقم الهاتف *", thOperator:"النوع", thForfait:"العرض", thRenewal:"التجديد", thClient:"الزبون", thWhatsapp:"الواتساب", thDesc:"الوصف", thPhone:"الهاتف / CIL", thEmployee:"المسؤول", thTotal:"الإجمالي", thPaid:"المؤدى", thRemaining:"الباقي", thStatus:"الحالة", thActions:"إجراءات", thDate:"التاريخ", thType:"النوع", thAmount:"المبلغ", thNote:"ملاحظة", noClient:"لا يوجد زبناء", noSub:"لا توجد اشتراكات", noPayment:"لا توجد عمليات", paymentsTitle:"الدفعات والإضافات", paymentsSub:"السجل", addClientTitle:"إضافة زبون", editClientTitle:"تعديل زبون", lblName:"الاسم *", lblWhatsapp:"الواتساب", lblDesc:"الوصف", lblTotalOpt:"الإجمالي (DH)", lblPaidOpt:"المؤدى (DH)", save:"حفظ", chargeTitle:"إضافة مبلغ", chargeAmountLbl:"المبلغ (DH) *", chargeNoteLbl:"السبب", chargeConfirm:"تأكيد", chargeTag:"+ زيادة", chargeDefault:"إضافة", payTitle:"تسجيل دفعة", payAmountLbl:"المبلغ (DH) *", payConfirm:"تأكيد", payTag:"دفعة", payDefault:"دفعة", statusPending:"غير محدد", statusDebt:"متبقي", statusPaid:"خالص", confirmDelClient:"حذف؟", confirmDelSub:"حذف؟", restoreConfirm:"استعادة؟", restoreErr:"ملف غير صالح" }
     };
 
     let lang = localStorage.getItem(LANG_KEY) === "ar" ? "ar" : "fr";
@@ -766,7 +827,11 @@
       document.querySelectorAll("[data-i18n-placeholder]").forEach(el => el.placeholder = t(el.dataset.i18nPlaceholder));
       document.getElementById("langLabelLogin").textContent = t("switchBtn");
       document.getElementById("langLabelTop").textContent = t("switchBtn");
-      if (currentUser) { document.getElementById("welcome").textContent = "♛ " + t("hello") + ", " + currentUser.name; refresh(); }
+      if (currentUser) {
+        const who = activeClientName ? `${currentUser.name} (${activeClientName})` : currentUser.name;
+        document.getElementById("welcome").textContent = "♛ " + t("hello") + ", " + who;
+        refresh();
+      }
       updateClock();
     }
     function toggleLang() { lang = lang === "fr" ? "ar" : "fr"; applyLang(); }
@@ -796,7 +861,8 @@
       if (!user) { loginError.textContent = t("badLogin"); return; }
       loginError.textContent = ""; currentUser = user;
       loginPage.classList.add("hidden"); app.classList.remove("hidden");
-      welcome.textContent = "♛ " + t("hello") + ", " + user.name;
+      const who = activeClientName ? `${user.name} (${activeClientName})` : user.name;
+      welcome.textContent = "♛ " + t("hello") + ", " + who;
       showPage("dashboard"); refresh();
     }
     function logout() { currentUser = null; app.classList.add("hidden"); loginPage.classList.remove("hidden"); password.value = ""; }
@@ -869,7 +935,7 @@
 
     function openClient(id=null) {
       clientId.value=id||""; const c = db.clients.find(x=>x.id===id);
-      cName.value=c?.name||""; cWhatsapp.value=c?.whatsapp||""; cDesc.value=c?.description||""; cTotal.value=c?.total||0; cPaid.value=c?.paid||0;
+      cName.value=c?.name||activeClientName||""; cWhatsapp.value=c?.whatsapp||""; cDesc.value=c?.description||""; cTotal.value=c?.total||0; cPaid.value=c?.paid||0;
       updateBalance(); clientModal.classList.remove("hidden");
     }
     function updateBalance() { balance.textContent = money(Math.max(0, Number(cTotal.value||0) - Number(cPaid.value||0))); }
